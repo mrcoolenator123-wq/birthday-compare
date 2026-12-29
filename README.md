@@ -1,3 +1,16 @@
-# birthday-compare
-Test prototype: compare estimated children's party costs. Prices are from venue brochures and websites (December 2026) and are not confirmed with venues.
-Parent answers are stored only on the phone that runs it. Do not commit feedback or private research here.
+# Birthday Platform (test)
+Helps parents in Dubai discover, compare and cost children's parties. Test version: venue details come from brochures and websites (December 2026) and are **not confirmed** with venues.
+
+- App: https://mrcoolenator123-wq.github.io/birthday-compare/
+- Admin: add `admin.html` to that address
+
+| Folder | What is in it |
+|---|---|
+| `data/venues.json` | All venues and packages, with source and status |
+| `js/core.js` | Cost rules and data checks |
+| `js/app.js`, `css/`, `index.html` | The app |
+| `js/invite.js`, `art/` | Invite maker |
+| `tests/` | `node tests/test.js`, also run by GitHub on each change |
+| `docs/` | How to update data, and what comes next |
+
+**This repository is public.** Never commit parent feedback, private research, planning estimates, or a child's details.

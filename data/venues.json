@@ -1,0 +1,1558 @@
+{
+ "currency": "AED",
+ "updated": "2026-12-29",
+ "venues": [
+  {
+   "id": "kidzpalooza",
+   "name": "Kidzpalooza",
+   "area": "Ibn Battuta Mall",
+   "address": null,
+   "website": null,
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Brochure and listing sites. Own cake is based on a parent review.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null
+  },
+  {
+   "id": "x-strike",
+   "name": "X-Strike",
+   "area": "Festival City",
+   "address": null,
+   "website": null,
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Brochure and websites.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null
+  },
+  {
+   "id": "woo-hoo",
+   "name": "woo-hoo!",
+   "area": "Festival City",
+   "address": null,
+   "website": null,
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Brochure and websites.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null
+  },
+  {
+   "id": "dare",
+   "name": "DARE",
+   "area": "Festival City",
+   "address": null,
+   "website": null,
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Brochure and websites.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null
+  },
+  {
+   "id": "air-maniax",
+   "name": "Air Maniax",
+   "area": "Motor City",
+   "address": null,
+   "website": null,
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Flyer and venue website.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null
+  },
+  {
+   "id": "inflatable-giant",
+   "name": "Inflatable Giant",
+   "area": "Al Barsha South",
+   "address": null,
+   "website": null,
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Flyer and venue website.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null
+  },
+  {
+   "id": "like-bricks",
+   "name": "Like Bricks",
+   "area": "Ibn Battuta Mall",
+   "address": null,
+   "website": null,
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Printed leaflet and venue website.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null
+  },
+  {
+   "id": "zamania",
+   "name": "Zamania",
+   "area": "Ibn Battuta Mall",
+   "address": null,
+   "website": null,
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Zamania flyer and adult food menu.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null
+  }
+ ],
+ "packages": [
+  {
+   "id": "kidzpalooza-purple",
+   "venueId": "kidzpalooza",
+   "name": "Purple (Mon–Thu only)",
+   "ageMin": 3,
+   "ageMax": 9,
+   "priceType": "per_child",
+   "weekday": 125,
+   "weekend": null,
+   "minChildren": 15,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0.1,
+   "socksPerChild": 0,
+   "vat": "add_5",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "show": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play"
+   ],
+   "partyTime": "2 hours",
+   "playAccess": "play area included, length not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "parents' lounge; cafe menu paid separately",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Brochure and listing sites. Own cake is based on a parent review.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "kidzpalooza-gold",
+   "venueId": "kidzpalooza",
+   "name": "Gold",
+   "ageMin": 3,
+   "ageMax": 9,
+   "priceType": "per_child",
+   "weekday": 155,
+   "weekend": 155,
+   "minChildren": 15,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0.1,
+   "socksPerChild": 0,
+   "vat": "add_5",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "show": [
+     "inc"
+    ],
+    "face": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "art"
+   ],
+   "partyTime": "2 hours",
+   "playAccess": "play area included, length not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "parents' lounge; cafe menu paid separately",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Brochure and listing sites. Own cake is based on a parent review.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "kidzpalooza-themed",
+   "venueId": "kidzpalooza",
+   "name": "Themed",
+   "ageMin": 3,
+   "ageMax": 9,
+   "priceType": "per_child",
+   "weekday": 170,
+   "weekend": 170,
+   "minChildren": 15,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0.1,
+   "socksPerChild": 0,
+   "vat": "add_5",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "show": [
+     "inc"
+    ],
+    "face": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "art"
+   ],
+   "partyTime": "2 hours",
+   "playAccess": "play area included, length not stated",
+   "fullDay": false,
+   "themes": [
+    "Dinosaur",
+    "Jungle",
+    "Flower tea",
+    "Princess",
+    "Superhero",
+    "Secret agent",
+    "Rockstar"
+   ],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "parents' lounge; cafe menu paid separately",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Brochure and listing sites. Own cake is based on a parent review.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "kidzpalooza-canvas-painting",
+   "venueId": "kidzpalooza",
+   "name": "Canvas Painting",
+   "ageMin": 3,
+   "ageMax": 9,
+   "priceType": "per_child",
+   "weekday": 170,
+   "weekend": 170,
+   "minChildren": 15,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0.1,
+   "socksPerChild": 0,
+   "vat": "add_5",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "show": [
+     "inc"
+    ],
+    "face": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "art"
+   ],
+   "partyTime": "2 hours",
+   "playAccess": "play area included, length not stated",
+   "fullDay": false,
+   "themes": [
+    "Art"
+   ],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "parents' lounge; cafe menu paid separately",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Brochure and listing sites. Own cake is based on a parent review.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "kidzpalooza-ceramic-brass",
+   "venueId": "kidzpalooza",
+   "name": "Ceramic Brass",
+   "ageMin": 3,
+   "ageMax": 9,
+   "priceType": "per_child",
+   "weekday": 155,
+   "weekend": 155,
+   "minChildren": 15,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0.1,
+   "socksPerChild": 0,
+   "vat": "add_5",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "show": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "art"
+   ],
+   "partyTime": "2 hours",
+   "playAccess": "play area included, length not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "parents' lounge; cafe menu paid separately",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Brochure and listing sites. Own cake is based on a parent review.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "kidzpalooza-ceramic-bronze",
+   "venueId": "kidzpalooza",
+   "name": "Ceramic Bronze",
+   "ageMin": 3,
+   "ageMax": 9,
+   "priceType": "per_child",
+   "weekday": 175,
+   "weekend": 175,
+   "minChildren": 15,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0.1,
+   "socksPerChild": 0,
+   "vat": "add_5",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "show": [
+     "inc"
+    ],
+    "face": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "art"
+   ],
+   "partyTime": "2 hours",
+   "playAccess": "play area included, length not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "parents' lounge; cafe menu paid separately",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Brochure and listing sites. Own cake is based on a parent review.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "kidzpalooza-spa",
+   "venueId": "kidzpalooza",
+   "name": "Spa",
+   "ageMin": 3,
+   "ageMax": 9,
+   "priceType": "per_child",
+   "weekday": 175,
+   "weekend": 175,
+   "minChildren": 15,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0.1,
+   "socksPerChild": 0,
+   "vat": "add_5",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "show": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "spa",
+    "art",
+    "play"
+   ],
+   "partyTime": "2 hours",
+   "playAccess": "play area included, length not stated",
+   "fullDay": false,
+   "themes": [
+    "Spa"
+   ],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "parents' lounge; cafe menu paid separately",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Brochure and listing sites. Own cake is based on a parent review.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "x-strike-boots-on-the-ground",
+   "venueId": "x-strike",
+   "name": "Boots on the Ground",
+   "ageMin": 5,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 175,
+   "weekend": 190,
+   "minChildren": 10,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": true,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "assumed_included",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "opt",
+     250,
+     "flat",
+     true
+    ],
+    "bags": [
+     "opt",
+     16,
+     "child",
+     true
+    ]
+   },
+   "activities": [
+    "action"
+   ],
+   "partyTime": "30 min room",
+   "playAccess": "6 missions plus 15 min briefing",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Brochure and websites.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "x-strike-bite-the-bullet",
+   "venueId": "x-strike",
+   "name": "Bite the Bullet",
+   "ageMin": 5,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 195,
+   "weekend": 210,
+   "minChildren": 10,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": true,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "assumed_included",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "opt",
+     250,
+     "flat",
+     true
+    ],
+    "bags": [
+     "opt",
+     16,
+     "child",
+     true
+    ]
+   },
+   "activities": [
+    "action"
+   ],
+   "partyTime": "30 min room",
+   "playAccess": "6 missions plus 15 min briefing",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": "1 large pizza for parents",
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Brochure and websites.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "woo-hoo-classic",
+   "venueId": "woo-hoo",
+   "name": "Classic",
+   "ageMin": 1,
+   "ageMax": 12,
+   "priceType": "per_child",
+   "weekday": 140,
+   "weekend": 160,
+   "minChildren": 10,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": true,
+   "weekdayDiscount": 0,
+   "socksPerChild": 10,
+   "vat": "assumed_included",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "opt",
+     250,
+     "flat",
+     true
+    ],
+    "face": [
+     "opt",
+     30,
+     "child",
+     false
+    ],
+    "bags": [
+     "opt",
+     15,
+     "child",
+     true
+    ]
+   },
+   "activities": [
+    "play",
+    "science"
+   ],
+   "partyTime": "30 min room",
+   "playAccess": "90 min gallery",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": "kids",
+   "adultFreeExtra": 0,
+   "adultFee": 29,
+   "adultNote": "1 adult per child, extra AED 29",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": "A listing site offers 10% off Mon–Thu.",
+   "source": "Brochure and websites.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "woo-hoo-premium",
+   "venueId": "woo-hoo",
+   "name": "Premium",
+   "ageMin": 1,
+   "ageMax": 12,
+   "priceType": "per_child",
+   "weekday": 180,
+   "weekend": 200,
+   "minChildren": 10,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": true,
+   "weekdayDiscount": 0,
+   "socksPerChild": 10,
+   "vat": "assumed_included",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "opt",
+     250,
+     "flat",
+     true
+    ],
+    "face": [
+     "opt",
+     30,
+     "child",
+     false
+    ],
+    "bags": [
+     "opt",
+     15,
+     "child",
+     true
+    ]
+   },
+   "activities": [
+    "play",
+    "science",
+    "art"
+   ],
+   "partyTime": "30 min room",
+   "playAccess": "60 min gallery",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": "kids",
+   "adultFreeExtra": 3,
+   "adultFee": null,
+   "adultNote": "1 adult per child, plus 3 extra free",
+   "adultIncluded": "1 large pizza for parents",
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": "A listing site offers 10% off Mon–Thu.",
+   "source": "Brochure and websites.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "woo-hoo-ultimate-bash",
+   "venueId": "woo-hoo",
+   "name": "Ultimate Bash",
+   "ageMin": 1,
+   "ageMax": 12,
+   "priceType": "per_child",
+   "weekday": 220,
+   "weekend": 240,
+   "minChildren": 10,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": true,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "assumed_included",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "face": [
+     "opt",
+     30,
+     "child",
+     false
+    ],
+    "bags": [
+     "opt",
+     15,
+     "child",
+     true
+    ]
+   },
+   "activities": [
+    "play",
+    "science",
+    "art"
+   ],
+   "partyTime": "30 min room",
+   "playAccess": "60 min gallery",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": "kids",
+   "adultFreeExtra": 5,
+   "adultFee": null,
+   "adultNote": "1 adult per child, plus 5 extra free",
+   "adultIncluded": "1 large pizza for parents",
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": "A listing site offers 10% off Mon–Thu.",
+   "source": "Brochure and websites.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "dare-mission-party",
+   "venueId": "dare",
+   "name": "Mission Party",
+   "ageMin": 5,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 179,
+   "weekend": 199,
+   "minChildren": 1,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": true,
+   "weekdayDiscount": 0,
+   "socksPerChild": 10,
+   "vat": "assumed_included",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "opt",
+     250,
+     "flat",
+     true
+    ],
+    "bags": [
+     "opt",
+     15,
+     "child",
+     true
+    ]
+   },
+   "activities": [
+    "action",
+    "play"
+   ],
+   "partyTime": "30 min room",
+   "playAccess": "90 min",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Brochure and websites.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "dare-ultimate-quest",
+   "venueId": "dare",
+   "name": "Ultimate Quest",
+   "ageMin": 5,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 229,
+   "weekend": 249,
+   "minChildren": 1,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": true,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "assumed_included",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "bags": [
+     "opt",
+     15,
+     "child",
+     true
+    ]
+   },
+   "activities": [
+    "action",
+    "play"
+   ],
+   "partyTime": "30 min room",
+   "playAccess": "90 min",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": "1 large pizza for parents",
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Brochure and websites.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "air-maniax-silver",
+   "venueId": "air-maniax",
+   "name": "Silver",
+   "ageMin": 3,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 103,
+   "weekend": 129,
+   "minChildren": 8,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "assumed_included",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ],
+    "bags": [
+     "opt",
+     50,
+     "child",
+     false
+    ],
+    "decor": [
+     "opt",
+     25,
+     "child",
+     false
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "30 min room",
+   "playAccess": "60 min jumping",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": 2,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "2 non-jumping adults free",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": "Flyer marks the kids' meal 'TBC'. Deposit is non-refundable.",
+   "source": "Flyer and venue website.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "air-maniax-gold",
+   "venueId": "air-maniax",
+   "name": "Gold",
+   "ageMin": 3,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 135,
+   "weekend": 169,
+   "minChildren": 8,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "assumed_included",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ],
+    "decor": [
+     "opt",
+     25,
+     "child",
+     false
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "30 min room",
+   "playAccess": "60 min jumping",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": 2,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "2 non-jumping adults free",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": "Flyer marks the kids' meal 'TBC'. Deposit is non-refundable.",
+   "source": "Flyer and venue website.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "air-maniax-diamond",
+   "venueId": "air-maniax",
+   "name": "Diamond",
+   "ageMin": 3,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 167,
+   "weekend": 209,
+   "minChildren": 8,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "assumed_included",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "30 min room",
+   "playAccess": "90 min jumping",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": 2,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "2 non-jumping adults free",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": "Flyer marks the kids' meal 'TBC'. Deposit is non-refundable.",
+   "source": "Flyer and venue website.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "inflatable-giant-tier-3-giant-vip",
+   "venueId": "inflatable-giant",
+   "name": "Tier 3 Giant VIP",
+   "ageMin": 4,
+   "ageMax": 13,
+   "priceType": "package",
+   "weekday": 5685,
+   "weekend": 5685,
+   "minChildren": 15,
+   "maxChildren": null,
+   "extraChild": 209,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "assumed_included",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "show": [
+     "inc"
+    ],
+    "face": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "jump",
+    "play"
+   ],
+   "partyTime": "not stated",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [
+    "Princess",
+    "Superhero"
+   ],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": "Adult catering",
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": "Includes adult catering. Cheaper tiers exist; a news report says from AED 169 per child.",
+   "source": "Flyer and venue website.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "like-bricks-play-party",
+   "venueId": "like-bricks",
+   "name": "Play Party",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 145,
+   "weekend": 165,
+   "minChildren": 8,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "assumed_included",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play"
+   ],
+   "partyTime": "2 hours",
+   "playAccess": "not broken out from party time",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Printed leaflet and venue website.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "like-bricks-themed-party",
+   "venueId": "like-bricks",
+   "name": "Themed Party",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 195,
+   "weekend": 230,
+   "minChildren": 12,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": true,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "assumed_included",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play"
+   ],
+   "partyTime": "2.5 hours",
+   "playAccess": "not broken out from party time",
+   "fullDay": false,
+   "themes": [
+    "Lego",
+    "Minecraft",
+    "Avengers",
+    "Dinosaur",
+    "Football",
+    "Unicorn",
+    "Barbie",
+    "Princess"
+   ],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Printed leaflet and venue website.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "like-bricks-vip-party",
+   "venueId": "like-bricks",
+   "name": "VIP Party",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 265,
+   "weekend": 305,
+   "minChildren": 15,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": true,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "assumed_included",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "face": [
+     "inc"
+    ],
+    "show": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play"
+   ],
+   "partyTime": "3 hours",
+   "playAccess": "not broken out from party time",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Printed leaflet and venue website.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "zamania-ninja",
+   "venueId": "zamania",
+   "name": "Ninja",
+   "ageMin": 1,
+   "ageMax": 4,
+   "priceType": "package",
+   "weekday": 2340,
+   "weekend": 2340,
+   "minChildren": 7,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "assumed_included",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "show": [
+     "inc"
+    ],
+    "cake": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "jump"
+   ],
+   "partyTime": "not stated on flyer",
+   "playAccess": "full day, whole park",
+   "fullDay": true,
+   "themes": [],
+   "adultFree": "kids",
+   "adultFreeExtra": 0,
+   "adultFee": 35,
+   "adultNote": "1 adult free per child, extra adults AED 35",
+   "adultIncluded": null,
+   "adultFoodPrice": 590,
+   "outsideCake": null,
+   "outsideFood": null,
+   "cakeNote": "2 kg cake or 20 cupcakes included",
+   "notes": null,
+   "source": "Zamania flyer and adult food menu.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "zamania-master",
+   "venueId": "zamania",
+   "name": "Master (Mon–Thu)",
+   "ageMin": 5,
+   "ageMax": null,
+   "priceType": "package",
+   "weekday": 2690,
+   "weekend": null,
+   "minChildren": 10,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "assumed_included",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "show": [
+     "opt",
+     850,
+     "flat",
+     true
+    ],
+    "cake": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "jump",
+    "action"
+   ],
+   "partyTime": "not stated on flyer",
+   "playAccess": "full day, whole park",
+   "fullDay": true,
+   "themes": [],
+   "adultFree": "kids",
+   "adultFreeExtra": 0,
+   "adultFee": 35,
+   "adultNote": "1 adult free per child, extra adults AED 35",
+   "adultIncluded": null,
+   "adultFoodPrice": 590,
+   "outsideCake": null,
+   "outsideFood": null,
+   "cakeNote": "2 kg cake or 20 cupcakes included",
+   "notes": null,
+   "source": "Zamania flyer and adult food menu.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  },
+  {
+   "id": "zamania-zip",
+   "venueId": "zamania",
+   "name": "Zip (Fri–Sun)",
+   "ageMin": 5,
+   "ageMax": null,
+   "priceType": "package",
+   "weekday": null,
+   "weekend": 3580,
+   "minChildren": 10,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "assumed_included",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "show": [
+     "opt",
+     850,
+     "flat",
+     true
+    ],
+    "cake": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "jump",
+    "action"
+   ],
+   "partyTime": "not stated on flyer",
+   "playAccess": "full day, whole park",
+   "fullDay": true,
+   "themes": [],
+   "adultFree": "kids",
+   "adultFreeExtra": 0,
+   "adultFee": 35,
+   "adultNote": "1 adult free per child, extra adults AED 35",
+   "adultIncluded": null,
+   "adultFoodPrice": 590,
+   "outsideCake": null,
+   "outsideFood": null,
+   "cakeNote": "2 kg cake or 20 cupcakes included",
+   "notes": null,
+   "source": "Zamania flyer and adult food menu.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": []
+  }
+ ]
+}
