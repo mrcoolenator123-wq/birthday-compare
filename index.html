@@ -2,18 +2,19 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Birthday Platform</title>
 <meta name="description" content="Compare children's birthday party packages and costs in Dubai. Test version.">
-<meta name="theme-color" content="#FAF8F4"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#FAF8F4"><link rel="manifest" href="manifest.json"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@700;800&family=Inter:wght@400;600&family=Chewy&family=Fredoka:wght@700&family=Lilita+One&family=Luckiest+Guy&family=Pacifico&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
+<script src="js/ui.js"></script>
 </head><body>
-<div class="demo"><b>Test version 20.</b> Venue details were collected from brochures and websites (Dec 2026) and are not confirmed. Check with the venue before booking.</div>
+<div class="demo"><b>Test version 21.</b> Venue details were collected from brochures and websites (Dec 2026) and are not confirmed. Check with the venue before booking.</div>
 <div class="wrap">
-<header><a class="brand" href="#home"><svg role="img" aria-label="Birthday Platform" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120"><defs><linearGradient id="g"><stop stop-color="#7657E8"/><stop offset="1" stop-color="#B9A9F5"/></linearGradient></defs><rect x="12" y="12" width="96" height="96" rx="28" fill="#F1ECFF"/><path d="M60 27l8 23 23 8-23 8-8 23-8-23-23-8 23-8z" fill="url(#g)"/><circle cx="88" cy="32" r="6" fill="#FF8C83"/><circle cx="34" cy="88" r="5" fill="#9EDBC8"/><text x="128" y="77" font-family="Nunito,Inter,Arial,sans-serif" font-size="43" font-weight="750" fill="#20243A">Birthday Platform</text></svg></a><nav class="topnav" id="topnav"></nav><a class="invlink" href="#invite">Invite</a></header>
+<header><a class="brand" href="#home"><svg role="img" aria-label="Birthday Platform" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120"><defs><linearGradient id="g"><stop stop-color="#7657E8"/><stop offset="1" stop-color="#B9A9F5"/></linearGradient></defs><rect x="12" y="12" width="96" height="96" rx="28" fill="#F1ECFF"/><path d="M60 27l8 23 23 8-23 8-8 23-8-23-23-8 23-8z" fill="url(#g)"/><circle cx="88" cy="32" r="6" fill="#FF8C83"/><circle cx="34" cy="88" r="5" fill="#9EDBC8"/><text x="128" y="77" font-family="Nunito,Inter,Arial,sans-serif" font-size="43" font-weight="750" fill="#20243A">Birthday Platform</text></svg></a><nav class="topnav" id="topnav"></nav><span class="hbtns"><a class="invlink" href="#invite" data-icon="mail">Invite</a><a class="invlink gear" href="#settings" data-icon="settings" aria-label="Appearance settings"></a></span></header>
 <main id="main"><div id="page" aria-live="polite"><p class="card">Loading venues…</p></div>
 <div id="v-invite" hidden></div>
 <div id="v-feedback" hidden>
 <section class="card">
-<a class="back" href="#home">← Home</a>
+<a class="back" href="#home" data-icon="back">Home</a>
 <h1>Tell us what you think</h1>
 <p class="small" id="count"></p>
 <label>How useful was this? (1 = not at all, 5 = very)<select id="useful"><option>-</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
@@ -25,14 +26,14 @@
 <label>How did you plan your last party, and what was hardest?<textarea id="last" rows="2"></textarea></label>
 <p class="small">Please don't include your child's name or contact details.</p>
 <label class="check"><input type="checkbox" id="wipe"><span>Then clear shortlist, notes and invite for the next parent</span></label>
-<button type="button" id="save">Save answers</button> <button type="button" id="send">Send answers</button>
+<button type="button" id="save" data-icon="check">Save answers</button> <button type="button" id="send" data-icon="share">Send answers</button>
 <p class="small" id="msg" role="status">Answers stay on this phone until you copy or share them.</p>
-<p><button type="button" id="all">Copy all saved answers</button></p>
+<p><button type="button" id="all" data-icon="copy">Copy all saved answers</button></p>
 <textarea id="out" rows="6" hidden readonly aria-label="Text to copy"></textarea>
 </section>
 </div>
 </main>
-<footer>Birthday Platform test. No paid rankings or sponsored results. <a href="#about">How we treat information</a> · <a href="#feedback">Give feedback</a></footer>
+<footer>Birthday Platform test. No paid rankings or sponsored results. <a href="#settings">Appearance</a> · <a href="#about">How we treat information</a> · <a href="#feedback">Give feedback</a></footer>
 </div>
 <nav class="bar" id="bar" aria-label="Main"></nav>
 <div id="tray"></div>
