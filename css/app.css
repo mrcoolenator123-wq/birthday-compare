@@ -210,16 +210,6 @@ figure{margin:0;flex:none;text-align:center}figure img{display:block;width:112px
 .brand .mark{width:40px;height:40px;flex:none}.brand span{display:block;min-width:0}
 .brand b{display:block;font:700 calc(22px*var(--fs))/1.05 "Fredoka",Nunito,system-ui,sans-serif;letter-spacing:.5px}
 .brand small{display:block;font-size:calc(10px*var(--fs));color:var(--muted);line-height:1.2}
-/* one faint party picture behind everything; cards stay solid */
-html{background:var(--bg)}body{background:transparent}
-body::before{content:"";position:fixed;left:-12px;right:-12px;top:-12px;height:calc(100vh + 24px);height:calc(100lvh + 24px);z-index:-1;pointer-events:none;background:center/cover no-repeat;opacity:.09;filter:blur(2px) saturate(.55)}
-html[data-backdrop=setup] body::before{background-image:url(../assets/photo/back_setup.webp)}
-html[data-backdrop=kids] body::before{background-image:url(../assets/photo/back_kids.webp)}
-html[data-backdrop=venue] body::before{background-image:url(../assets/photo/back_venue.webp)}
-html[data-theme=dark] body::before{opacity:.1;filter:blur(3px) saturate(.45) brightness(.8)}
-.seg[aria-label="Party backdrop"]{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.seg[aria-label="Party backdrop"] img{width:100%;aspect-ratio:1;height:auto;object-fit:cover;border-radius:10px}
-.seg .o-none{justify-content:center}
 .arow>span{width:64px;height:64px;overflow:hidden}.arow>span img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
 .arow{min-height:84px}.arow div{min-width:0}
 .plan summary{display:block;list-style:none;cursor:pointer;min-height:44px}.plan summary::-webkit-details-marker{display:none}
@@ -228,3 +218,45 @@ html[data-theme=dark] body::before{opacity:.1;filter:blur(3px) saturate(.45) bri
 .plan .meter{display:block;height:6px;border-radius:6px;background:var(--tint);margin-top:10px;overflow:hidden}.plan .meter i{display:block;height:100%;background:var(--violet)}
 .plan[open] summary{margin-bottom:8px}.plan .todo input{width:20px;height:20px;accent-color:var(--violet)}
 .blank{text-align:center}.emptypic{margin:0 auto 10px;width:128px}.emptypic img{width:128px}
+
+/* version 26: visible party backdrop (one at a time) */
+:root{--muted:#474c66;--veil:.22}html[data-theme=dark]{--muted:#c9c5e2;--veil:.18}
+html{background:var(--bg)}body{background:transparent}
+body::before,.pv::before{content:"";pointer-events:none;background:center/cover no-repeat;background-image:var(--pic,none);opacity:var(--veil);filter:saturate(.85) blur(1px)}
+body::before{position:fixed;z-index:-1;left:-6px;right:-6px;top:-6px;height:calc(100vh + 12px);height:calc(100lvh + 12px)}
+html[data-theme=dark] body::before,html[data-theme=dark] .pv::before{filter:saturate(.7) blur(1px) brightness(.8)}
+html[data-backdrop=setup]{--pic:url(../assets/photo/launch_1.webp)}html[data-backdrop=kids]{--pic:url(../assets/photo/launch_2.webp)}
+html[data-backdrop=venue]{--pic:url(../assets/photo/launch_3.webp)}html[data-backdrop=funparty]{--pic:url(../assets/photo/fun_party.webp)}html[data-backdrop=funplay]{--pic:url(../assets/photo/fun_play.webp)}
+/* a soft halo keeps the few lines that sit straight on the picture easy to read */
+#page>h1,#page>h2,#page>p,#page>.lead p,footer,.picnote{text-shadow:0 0 4px var(--bg),0 0 8px var(--bg),0 0 12px var(--bg)}
+.seg[aria-label="Party backdrop"]{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg[aria-label="Party backdrop"] button{display:flex;flex-direction:column;justify-content:flex-start;gap:6px;padding:6px 6px 8px;min-width:0}
+.seg[aria-label="Party backdrop"] img,.nopic{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:10px;display:block}
+.nopic{display:flex;align-items:center;justify-content:center;background:var(--tint);color:var(--accent)}
+.pv{position:relative;isolation:isolate;border-radius:18px;overflow:hidden;background:var(--bg);border:1px solid var(--line);padding:56px 14px 14px}
+.pv::before{position:absolute;inset:0;z-index:-1}.pv h3,.pv p{margin-top:0}
+.brand img.mark{width:40px;height:40px;flex:none}
+/* comparison empty state: two package cards */
+.duo{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 12px}.duo span{font:800 calc(14px*var(--fs)) var(--head);color:var(--muted)}
+.duo i{width:84px;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);display:grid;gap:7px;font-style:normal}
+.duo em{font:800 calc(15px*var(--fs)) var(--head);font-style:normal;color:var(--accent)}.duo b{height:6px;border-radius:6px;background:var(--tint)}.duo b:last-child{width:60%;background:var(--violet)}
+/* invitation: one button height, clear primary and secondary, colours on one row */
+#v-invite .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#v-invite .actions button,#v-invite #make,#v-invite #prompt{width:100%;min-height:52px;padding:6px 12px;line-height:1.2;text-align:center}
+#v-invite #sendcard{grid-column:1/-1}
+#v-invite #prompt,#v-invite #ikeep,#v-invite #iforget,#v-invite #ipng,#v-invite #ipdf{background:var(--surface);color:var(--accent);border:1px solid var(--lav)}
+#v-invite #inks{display:grid;grid-template-columns:repeat(7,minmax(0,40px));justify-content:space-between;gap:4px}#v-invite #inks button{width:100%;height:auto;aspect-ratio:1}
+footer a{white-space:nowrap}
+/* first-launch intro */
+html.intro-on{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:50;background:#3d0850;color:#fff;transition:opacity .35s}.intro.out{opacity:0;pointer-events:none}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .5s;overflow:hidden}.scene.on,.intro>.scene.end:only-of-type{opacity:1}
+.scene.pic img{width:100%;height:100%;object-fit:cover}.scene.pic.on img{animation:drift 2.4s ease-out both}@keyframes drift{from{transform:scale(1)}to{transform:scale(1.06)}}
+.scene.pic::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(32,8,48,.88))}
+.scene.pic p,.scene.pic small{position:absolute;left:24px;right:24px;z-index:1}
+.scene.pic p{bottom:calc(52px + env(safe-area-inset-bottom));margin:0;font:800 calc(26px*var(--fs))/1.25 var(--head)}
+.scene.pic small{bottom:calc(20px + env(safe-area-inset-bottom));font-size:11px;opacity:.85}
+.scene.end{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:24px}
+.scene.end b{font:700 calc(44px*var(--fs))/1.1 "Fredoka",Nunito,system-ui,sans-serif;margin-top:12px}.scene.end p{margin:0;font-size:calc(17px*var(--fs))}
+.intro .skip{position:absolute;z-index:2;top:calc(16px + env(safe-area-inset-top));right:16px;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(20,6,32,.55);color:#fff;font-weight:600}
+@media (prefers-reduced-motion:reduce){.intro,.scene{transition:none}.scene.pic.on img{animation:none}}
