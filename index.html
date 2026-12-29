@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Birthday party cost compare</title>
+<title>Party Compare</title>
 <meta name="theme-color" content="#c02672">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -34,8 +34,33 @@ fieldset{border:0;padding:0;margin:0}legend{font-size:14px;font-weight:600;paddi
 .chk{display:flex;gap:10px;align-items:center;font-weight:400;font-size:15px;padding:6px 0}.chk input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
 summary{font-weight:600;cursor:pointer;padding:6px 0;color:var(--accent)}details>*+*{margin-top:12px}.chk{font-size:14px}
 </style>
+<style>
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.tile{display:block;min-height:140px;padding:16px;border-radius:16px;color:#fff;text-decoration:none;font-size:14px;background:#c02672}
+.tile b{display:block;font:700 19px/1.15 var(--display);margin:8px 0 4px}.tile span{font-size:34px;line-height:1}
+.back[hidden]{display:none}.back{display:inline-block;padding:8px 0;color:var(--accent);font-weight:600;text-decoration:none}
+.row{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;color:var(--ink);text-decoration:none}
+.row b{font:700 19px var(--display)}
+</style>
+<a class="back" href="#home" id="back" hidden>← Home</a>
+<p class="note"><b>Test version 11.</b> Prices come from venue brochures and websites (Dec 2026) and aren't confirmed with venues. Check before booking.</p>
+<div id="v-home" class="view">
+<h1>Plan the birthday</h1>
+<nav class="tiles">
+<a class="tile" href="#venues" style="background:#1d4ed8"><span>🏰</span><b>Explore venues</b>What each place offers</a>
+<a class="tile" href="#compare" style="background:#0f766e"><span>🧮</span><b>Compare and budget</b>Three options with costs</a>
+<a class="tile" href="#invite" style="background:#7c3aed"><span>💌</span><b>Make an invite</b>Pick a picture and share</a>
+<div class="tile" style="background:#6b7280"><span>✨</span><b>Build a party idea</b>Coming next</div>
+</nav>
+<a class="row" href="#feedback"><b>Tell us what you think</b></a>
+</div>
+<div id="v-venues" class="view" hidden><h1>Venues</h1>
+<label>Show places for age<select id="vage"><option value="">Any age</option></select></label>
+<div id="vlist"></div></div>
+<div id="v-venue" class="view" hidden></div>
+<div id="v-compare" class="view" hidden>
 <h1>What will the party really cost?</h1>
-<p class="note"><b>Test version 10.</b> Prices come from venue brochures and websites (Dec 2026) and aren't confirmed with venues. Check before booking.</p>
+
 <form id="brief" class="box grid">
 <label class="full">Party date<input type="date" id="date" value="2027-02-06" required></label>
 <label>Child's age<input type="number" id="age" min="1" max="13" value="6" required></label>
@@ -63,9 +88,11 @@ summary{font-weight:600;cursor:pointer;padding:6px 0;color:var(--accent)}details
 .ticket td+td{text-align:right;font-variant-numeric:tabular-nums;padding-left:8px}
 .small{font-size:14px;color:var(--muted)}.over{color:var(--accent);font-weight:600}
 </style>
-<section aria-live="polite"><h2 id="head">Your options</h2><p class="small" id="how"></p><div id="results"></div>
+<section aria-live="polite"><h2 id="head">Your options</h2><p class="small" id="how"></p><div id="onlybox" class="note" hidden><span id="onlyname"></span> <button type="button" id="showall">Show all venues</button></div><div id="results"></div>
 <button type="button" id="share">Share comparison</button></section>
 
+</div>
+<div id="v-invite" class="view" hidden>
 <style>canvas{width:100%;height:auto;border-radius:12px;margin-top:12px}</style>
 <section class="box">
 <h2>Make the invite</h2>
@@ -93,6 +120,8 @@ summary{font-weight:600;cursor:pointer;padding:6px 0;color:var(--accent)}details
 <button type="button" id="sendcard" hidden>Share invite</button>
 </section>
 
+</div>
+<div id="v-feedback" class="view" hidden>
 <section class="box">
 <h2>Tell us what you think</h2>
 <p class="small" id="count"></p>
@@ -106,6 +135,7 @@ summary{font-weight:600;cursor:pointer;padding:6px 0;color:var(--accent)}details
 <p><button type="button" id="all">Copy all saved answers</button></p>
 <textarea id="out" rows="6" hidden readonly aria-label="Text to copy"></textarea>
 </section>
+</div>
 </main>
 <script>
 // From brochures shared Dec 2026. Not confirmed with venues. wd = Mon-Thu, we = Fri-Sun.
@@ -135,7 +165,7 @@ venue({venue:"Air Maniax",ages:[3,13],src:"Flyer and venue website.",area:"Motor
 {pack:"Silver",wd:103,we:129,acts:["jump"],time:"60 min jumping, 30 min room",opt:{bags:[50,"child"],decor:[25,"child"]}},
 {pack:"Gold",wd:135,we:169,acts:["jump"],time:"60 min jumping, 30 min room",inc:"bags",opt:{decor:[25,"child"]}},
 {pack:"Diamond",wd:167,we:209,acts:["jump"],time:"90 min jumping, 30 min room",inc:"bags decor"}]);
-venue({venue:"Inflatable Giant",ages:[4,13],ownCake:true,ownFood:false,src:"Flyer and venue website.",area:"Al Barsha South",min:15,vat:"incl",inc:"host decor show",time:"Time not in brochure",opt:{}},[
+venue({venue:"Inflatable Giant",ages:[4,13],upTo:true,ownCake:true,ownFood:false,src:"Flyer and venue website.",area:"Al Barsha South",min:15,vat:"incl",inc:"host decor show",time:"Time not in brochure",opt:{}},[
 {pack:"Tier 3 Giant VIP",base:5685,extra:209,acts:["jump","play"],inc:"face",note:"Includes adult catering. Cheaper tiers exist; a news report says from AED 169 per child."}]);
 const lb={venue:"Like Bricks",area:"Ibn Battuta Mall",ages:[1,13],ownCake:true,vat:"incl",src:"Printed leaflet and venue website.",inc:"host",opt:{}};
 venue(lb,[{pack:"Play Party",wd:145,we:165,min:8,time:"2 hours",acts:["play"],inc:"decor"},
@@ -165,7 +195,7 @@ V.forEach(v=>{Object.assign(v,more[v.venue]);
 const NAMES={play:"games and play",jump:"trampoline",action:"missions and adventure",art:"art and craft",science:"science",spa:"spa and glam",meal:"kids' meal",host:"party host",decor:"decoration",face:"face painting",show:"entertainer or character",bags:"party bags"};
 const $=i=>document.getElementById(i),aed=n=>"AED "+Math.round(n).toLocaleString("en-US");
 const picked=c=>[...document.querySelectorAll("."+c+":checked")].map(e=>e.value);
-let shown=[],start=Date.now();
+let shown=[],start=Date.now(),only=null;
 function cost(v,q){
  const day=new Date(q.date+"T12:00").getDay(),we=day===0||day===5||day===6,rows=[],unknown=[];
  if(v.base){if(v.days&&v.days!==(we?"we":"wd"))return null;
@@ -184,23 +214,25 @@ function cost(v,q){
  if(v.vat==="add"){rows.push(["VAT 5%",total*.05]);total*=1.05}
  return{v,rows,ask,total,hit:q.acts.filter(a=>v.acts.includes(a))};
 }
+const ages=([lo,hi],upTo)=>upTo?`${lo}–${hi}`:lo<=1&&hi>=13?"not stated":hi>=13?`${lo}+`:`${lo}–${hi}`;
 const cap=t=>t[0].toUpperCase()+t.slice(1);
 function render(){
  const q={date:$("date").value,adults:+$("adults").value,adultFood:$("adultFood").value,theme:$("theme").value,age:+$("age").value,kids:+$("kids").value,budget:+$("budget").value,areas:picked("area"),play:$("play").value,cakeBy:$("cakeBy").value,foodBy:$("foodBy").value,acts:picked("act"),add:picked("add")};
  if(!q.date||!q.kids||!q.age)return;
- const all=V.filter(v=>(q.play!=="full"||v.full)&&q.age>=v.ages[0]&&q.age<=v.ages[1]&&(!q.areas.length||q.areas.includes(v.area))&&(q.foodBy!=="own"||v.ownFood!==false)&&(!q.acts.length||q.acts.some(a=>v.acts.includes(a)))).map(v=>cost(v,q)).filter(Boolean);
+ const all=V.filter(v=>(!only||v.venue===only)&&(q.play!=="full"||v.full)&&q.age>=v.ages[0]&&q.age<=v.ages[1]&&(!q.areas.length||q.areas.includes(v.area))&&(q.foodBy!=="own"||v.ownFood!==false)&&(!q.acts.length||q.acts.some(a=>v.acts.includes(a)))).map(v=>cost(v,q)).filter(Boolean);
  all.sort((a,b)=>(b.total<=q.budget)-(a.total<=q.budget)||(b.v.themes||[]).includes(q.theme)-(a.v.themes||[]).includes(q.theme)||b.hit.length-a.hit.length||a.ask.length-b.ask.length||a.total-b.total);
- const seen=new Set();shown=all.filter(o=>!seen.has(o.v.venue)&&seen.add(o.v.venue)).slice(0,3);
+ const seen=new Set();shown=all.filter(o=>only||!seen.has(o.v.venue)&&seen.add(o.v.venue)).slice(0,only?9:3);
+ $("onlybox").hidden=!only;$("onlyname").textContent=only?`Showing ${only} only.`:"";
  $("head").textContent=shown.length?`Your options (${shown.length})`:"Nothing matches all of that";
- $("how").textContent=shown.length?"One package per venue, ordered by budget, activities, must-haves, then cost. No venue can pay to move up.":q.play==="full"?"Only Zamania (Ibn Battuta) lists full-day play so far. Check date, area and food.":"Try fewer choices under Customise.";
- $("results").innerHTML=shown.map((o,i)=>{const v=o.v,more=all.filter(x=>x.v.venue===v.venue&&x!==o);
+ $("how").textContent=shown.length?only?"Its packages that fit your choices.":"One package per venue, ordered by budget, activities, must-haves, then cost. No venue can pay to move up.":only?`${only} has nothing for these choices. Check age and date.`:q.play==="full"?"Only Zamania (Ibn Battuta) lists full-day play so far. Check date, area and food.":"Try fewer choices under Customise.";
+ $("results").innerHTML=shown.map((o,i)=>{const v=o.v,more=only?[]:all.filter(x=>x.v.venue===v.venue&&x!==o);
   return `<article class="ticket"><h3>${i+1}. ${v.venue}: ${v.pack}</h3><div class="small">${v.area}</div>
   <div class="small"><b>Party:</b> ${v.party}<br><b>Play access:</b> ${v.play}<br><b>Themes:</b> ${v.themes?v.themes.join(", "):"not listed, ask"}${q.theme&&!(v.themes||[]).includes(q.theme)?` <span class="over">(${q.theme} not listed)</span>`:""}<br><b>Adults:</b> ${v.adultNote||"entry rules not published"}. Maximum guests: not published.</div>
   <div class="total">${o.ask.length?"At least ":"About "}${aed(o.total)}</div>
   ${o.total>q.budget?`<div class="over">${aed(o.total-q.budget)} over budget</div>`:""}
   ${o.ask.length?`<div class="over">Ask the venue about: ${o.ask.join(", ")}</div>`:""}
   <details><summary>See cost breakdown</summary><table>${o.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]===0?"Included":r[1]<0?"− "+aed(-r[1]):aed(r[1])}</td></tr>`).join("")}</table>
-  <p class="small">Ages ${v.ages[0]}–${v.ages[1]}. Cake: ${v.cake||"price not listed"}. Outside cake: ${v.ownCake?"allowed":"ask the venue"}. Outside food: ${v.ownFood===false?"not allowed":"ask the venue"}.<br>${v.vat==="add"?"VAT added.":"VAT assumed included."} ${v.note||""}<br>Source: ${v.src}</p></details>
+  <p class="small">Ages: ${ages(v.ages,v.upTo)}. Cake: ${v.cake||"price not listed"}. Outside cake: ${v.ownCake?"allowed":"ask the venue"}. Outside food: ${v.ownFood===false?"not allowed":"ask the venue"}.<br>${v.vat==="add"?"VAT added.":"VAT assumed included."} ${v.note||""}<br>Source: ${v.src}</p></details>
   <p><button type="button" class="use" data-v="${v.venue}, ${v.area}">Use for invite</button></p>
   ${more.length?`<details><summary>${more.length} more at ${v.venue}</summary><table>${more.map(x=>`<tr><td>${x.v.pack}</td><td>${aed(x.total)}</td></tr>`).join("")}</table></details>`:""}</article>`}).join("");
 }
@@ -290,7 +322,7 @@ $("sendcard").addEventListener("click",()=>$("card").toBlob(b=>{const f=new File
  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(()=>{});
  else{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="invite.png";a.click()}}));
 $("results").addEventListener("click",e=>{const b=e.target.closest(".use");if(!b)return;
- $("ivenue").value=b.dataset.v;$("idate").value=$("date").value;$("iage").value=$("age").value;$("itheme").value=$("theme").value;design=1;colour=null;pickers();$("iname").scrollIntoView({block:"center"})});
+ $("ivenue").value=b.dataset.v;$("idate").value=$("date").value;$("iage").value=$("age").value;$("itheme").value=$("theme").value;design=1;colour=null;pickers();location.hash="#invite"});
 $("brief").addEventListener("submit",e=>{e.preventDefault();render();$("head").scrollIntoView()});
 $("brief").addEventListener("change",render);
 $("share").addEventListener("click",()=>{const send=t=>navigator.share?navigator.share({text:t}).catch(()=>{}):copy(t,"Copied.");send("Birthday options (TEST, unconfirmed prices)\n"+shown.map((o,i)=>`${i+1}. ${o.v.venue+" "+o.v.pack}: ${o.ask.length?"at least":"about"} ${aed(o.total)}`).join("\n"));});
@@ -318,6 +350,36 @@ $("all").addEventListener("click",()=>{const l=load();l.length?copy(l.join("\n\n
 count();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 render();
+
+// pages
+const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const NAMESV=[...new Set(V.map(v=>v.venue))];
+const ofV=n=>V.filter(v=>v.venue===n),ageRange=a=>[Math.min(...a.map(v=>v.ages[0])),Math.max(...a.map(v=>v.ages[1]))];
+const fromPrice=a=>{const per=a.filter(v=>v.wd||v.we).map(v=>v.wd||v.we);return per.length?`from ${aed(Math.min(...per))} per child`:`packages from ${aed(Math.min(...a.map(v=>v.base)))}`};
+for(let n=1;n<=13;n++)$("vage").add(new Option(n+" years",n));
+function venueList(){const age=+$("vage").value;
+ const list=NAMESV.filter(n=>!age||ofV(n).some(v=>age>=v.ages[0]&&age<=v.ages[1]));
+ $("vlist").innerHTML=`<p class="small">${list.length} venue${list.length===1?"":"s"}, A to Z. No venue can pay to be listed higher.</p>`+[...list].sort((a,b)=>a.localeCompare(b)).map(n=>{const a=ofV(n),[lo,hi]=ageRange(a);
+  return `<a class="row" href="#venue/${encodeURIComponent(n)}"><b>${esc(n)}</b><div class="small">${a[0].area} · ages ${n==="Zamania"?"1+":ages([lo,hi],a[0].upTo)} · ${fromPrice(a)}</div></a>`}).join("")}
+function venuePage(n){const a=ofV(n);if(!a.length){location.hash="#venues";return}
+ const v=a[0],[lo,hi]=ageRange(a),uniq=f=>[...new Set(a.map(f).filter(Boolean))],themes=[...new Set(a.flatMap(x=>x.themes||[]))];
+ const unknown=["maximum number of guests"];if(a.every(x=>ages(x.ages)==="not stated"))unknown.push("age limits");if(!themes.length)unknown.push("theme choices");if(a.some(x=>x.base&&!x.extra))unknown.push("price for extra children");
+ if(!v.adultFood&&!a.some(x=>x.adultIncl))unknown.push("adult food");if(!v.cake)unknown.push("cake price");if(a.some(x=>/not (stated|broken)/.test(x.party+" "+x.play)))unknown.push("exact timings");
+ $("v-venue").innerHTML=`<a class="back" href="#venues">← All venues</a><h1>${esc(n)}</h1><p class="small">${v.area} · ages ${n==="Zamania"?"1+":ages([lo,hi],a[0].upTo)}</p>
+ <p class="note"><b>Collected December 2026. Not yet confirmed by the venue.</b><br>${uniq(x=>x.src).join(" ")}</p>
+ <h2>Packages</h2>${a.map(x=>`<div class="box"><h3>${x.pack}</h3>
+  <div class="total">${x.base?aed(x.base):aed(x.wd||x.we)}</div><div class="small">${x.base?`for ${x.min} children`:`per child${x.wd&&x.we&&x.wd!==x.we?` Mon–Thu, ${aed(x.we)} Fri–Sun`:""} · minimum ${x.min}`}${x.vat==="add"?" · plus 5% VAT":""}</div>
+  <div class="small"><b>Ages:</b> ${ages(x.ages,x.upTo)}<br><b>Party:</b> ${x.party}<br><b>Play access:</b> ${x.play}<br><b>Includes:</b> ${x.inc.filter(k=>NAMES[k]).map(k=>NAMES[k]).join(", ")||"see venue"}${x.adultIncl?`<br><b>For adults:</b> ${x.adultIncl}`:""}${x.note?`<br>${x.note}`:""}</div></div>`).join("")}
+ <h2>Good to know</h2><div class="box small"><b>Themes:</b> ${themes.join(", ")||"not listed"}<br><b>Adults:</b> ${uniq(x=>x.adultNote).join("; ")||"entry rules not published"}<br><b>Cake:</b> ${v.cake||"price not listed"}. Your own: ${v.ownCake?"allowed":"ask"}<br><b>Outside food:</b> ${v.ownFood===false?"not allowed":"ask"}</div>
+ <h2>Still to ask</h2><p class="small">${cap(unknown.join(", "))}.</p>
+ <p><button type="button" id="vcost">Work out my cost</button></p><p><button type="button" id="vinv">Invite for this venue</button></p>`;
+ $("vcost").addEventListener("click",()=>{only=n;render();location.hash="#compare"});
+ $("vinv").addEventListener("click",()=>{$("ivenue").value=`${n}, ${v.area}`;location.hash="#invite"})}
+function route(){const [page,arg]=location.hash.slice(1).split("/");const name=$("v-"+page)?page:"home";
+ document.querySelectorAll(".view").forEach(e=>e.hidden=e.id!=="v-"+name);$("back").hidden=name==="home";
+ if(name==="venues")venueList();if(name==="venue")venuePage(decodeURIComponent(arg||""));scrollTo(0,0)}
+$("vage").addEventListener("change",venueList);$("showall").addEventListener("click",()=>{only=null;render()});
+document.querySelector('a.tile[href="#compare"]').addEventListener("click",()=>{only=null;render()});addEventListener("hashchange",route);route();
 </script>
 </body>
 </html>
