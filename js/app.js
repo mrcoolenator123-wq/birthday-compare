@@ -20,12 +20,12 @@ const NKEY=DEMO?"bp-notes-demo":"bp-notes",TKEY=DEMO?"bp-checklist-demo":"bp-che
 const S={view:"home",id:null,f:blank(),cmp:(store(DEMO?"bp-compare-demo":"bp-compare")||[]).filter(kg).slice(0,4),calc:{id:(K.find(p=>p.weekend!=null&&p.weekday!=null)||K[0]).id,kids:15,adults:10,date:nextSat(),adultFood:false,add:[],other:0},idea:{age:6,love:"",acts:[],areas:[],setting:"",who:"",kids:15,budget:4000,len:"any"},diff:false,fo:false,shared:[]};
 const CAT={play:["#6344d6","#efeaff",'<circle cx="12" cy="12" r="8"/><path d="M12 4c3 3 3 13 0 16M4 12h16"/>'],
 jump:["#1a548a","#e8f4ff",'<circle cx="12" cy="5" r="2"/><path d="M12 8v5l-3 3M12 13l3 3M8 9l4 1 4-1M4 20h16"/>'],
-softplay:["#9c2f26","#ffeeea",'<rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/><circle cx="12" cy="7" r="4"/>'],
+softplay:["#1a548a","#e8f4ff",'<rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/><circle cx="12" cy="7" r="4"/>'],
 action:["#176b4a","#e6f7f1",'<path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/>'],
-art:["#8a2d6b","#fdeaf6",'<path d="M12 3a9 9 0 1 0 0 18c2 0 2-1.500 1.500-2.500S14 16 16 16h2a3 3 0 0 0 3-3c0-6-4-10-9-10Z"/><path d="M7.500 11h.01M11 7.500h.01M15.500 8h.01"/>'],
+art:["#4b3f9e","#efeaff",'<path d="M12 3a9 9 0 1 0 0 18c2 0 2-1.500 1.500-2.500S14 16 16 16h2a3 3 0 0 0 3-3c0-6-4-10-9-10Z"/><path d="M7.500 11h.01M11 7.500h.01M15.500 8h.01"/>'],
 science:["#0f6b78","#e3f5f7",'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.500 15h9"/>'],
 gaming:["#3d35a8","#ecebff",'<rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4M16 12h.01M18 14h.01"/>'],
-spa:["#a3285b","#ffeaf2",'<path d="m12 3 2 5.500L20 10l-6 1.500L12 18l-2-6.500L4 10l6-1.500Z"/><path d="M18 16v4M16 18h4"/>'],
+spa:["#5b3fa8","#f1ecff",'<path d="m12 3 2 5.500L20 10l-6 1.500L12 18l-2-6.500L4 10l6-1.500Z"/><path d="M18 16v4M16 18h4"/>'],
 character:["#8a4b0f","#fff1d9",'<path d="M4 5h16v6a8 8 0 0 1-16 0Z"/><path d="M8.500 10h.01M15.500 10h.01M8.500 14c2 1.500 5 1.500 7 0"/>'],
 sport:["#2f6b1f","#eaf6e3",'<circle cx="12" cy="12" r="8.500"/><path d="m12 8 4 3-1.500 4.500h-5L8 11ZM12 3.500V8M16 11l4-1.500M14.500 15.500 17 19M9.500 15.500 7 19M8 11 4 9.500"/>']};
 const cat=k=>CAT[k]||CAT.play;
@@ -33,17 +33,15 @@ const svg=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${cat(k)[2]}
 const actTag=k=>`<span class="act-tag" style="--c:${cat(k)[0]};--bg:${cat(k)[1]}">${svg(k)}${NAMES[k]||k}</span>`;
 const actTags=l=>l.length?`<div class="chips tight">${l.map(actTag).join("")}</div>`:'<span class="muted">Activities not recorded</span>';
 // Generic pictures only. They never add an activity tag, and are labelled as not being venue photos.
-const PHOTO={jump:["trampoline",25],art:["arts_crafts",35],science:["science",40],softplay:["soft_play",30],gaming:["gaming",30],sport:["sports",8]};
-const DRAWN={spa:"spa_glamour",character:"character_entertainment"};
-const HASPIC=[...Object.keys(PHOTO),...Object.keys(DRAWN)];
-const picture=(k,lazy=true)=>{const ph=PHOTO[k];return`<img src="assets/${ph?"photo/"+ph[0]:"cat/"+(DRAWN[k]||"party_decor")}.webp" alt="" class="${ph?"shot":"drawn"}" ${ph?`style="object-position:50% ${ph[1]}%"`:""} ${lazy?'loading="lazy"':""} decoding="async">`};
-const illus=(acts,big,order=["jump","spa","science","art","softplay","gaming","sport","character"])=>{const k=order.find(x=>acts.includes(x));return`<div class="ill ${big?"big":""}"><div class="frame">${picture(k,!big)}</div><span>${PHOTO[k]?"Generated example, not this venue":"Illustration, not this venue"}</span></div>`};
-const venueIllus=(acts,big)=>illus(acts,big,["jump","science","art","softplay","gaming","sport","spa","character"]);
-const tileArt=k=>HASPIC.includes(k)?picture(k):`<span class="noimg" style="--c:${cat(k)[0]};--bg:${cat(k)[1]}">${svg(k)}</span>`;
-const picNote='<p class="muted picnote">Activity pictures are generated examples, not photos of any venue.</p>';
+// Generic activity pictures. They never stand in for a venue: venue and package slots use the placeholder below.
+const PHOTO={jump:"trampoline",art:"arts_crafts",science:"science",softplay:"soft_play",gaming:"gaming",sport:"sports",action:"adventure",character:"character"};
+const photo=(f,lazy=true)=>`<img src="assets/photo/${f}.webp" alt="" class="shot" width="408" height="408" ${lazy?'loading="lazy"':""} decoding="async">`;
+const noPhoto=big=>`<div class="ill${big?" big":""}">${UI.icon("image")}<span>No venue photo yet</span></div>`;
+const tileArt=k=>PHOTO[k]?photo(PHOTO[k]):`<span class="noimg">${svg(k)}</span>`;
+const picNote='<p class="muted picnote">Illustrative activity images (AI-generated), not photos of any venue.</p>';
 const catTiles=(attr,cls="")=>`<div class="ctiles ${cls}">${[...ACTS].sort((x,y)=>(y in PHOTO)-(x in PHOTO)).map(k=>`<button class="ctile" ${attr(k)}>${tileArt(k)}<b>${NAMES[k]}</b></button>`).join("")}</div>`;
-const unlisted=()=>HASPIC.filter(k=>!ACTS.includes(k));
-const empty=`<img class="empty" src="assets/cat/party_decor.webp" alt="" width="412" height="412">`;
+const unlisted=()=>[...Object.keys(PHOTO),"spa"].filter(k=>!ACTS.includes(k));
+const empty=`<span class="empty">${UI.icon("search")}</span>`;
 const venueActs=id=>uniq(packs(id).flatMap(p=>p.activities));
 const facilities=id=>{const l=packs(id),v=V[id];return[...(v.facilities||[]),l.some(p=>p.partyRoom)&&"Party room",l.some(p=>p.parentSeating)&&"Parent seating",l.some(p=>p.outsideCake===true)&&"Own cake allowed",v.setting&&v.setting+" venue"].filter(Boolean)};
 const facTags=id=>facilities(id).length?`<div class="chips tight">${facilities(id).map(t=>`<span class="tag sample">${esc(t)}</span>`).join("")}</div>`:'<span class="muted">Facilities not recorded yet</span>';
@@ -65,7 +63,7 @@ const minimum=p=>p.minChildren>1?`${p.minChildren} children`:"not stated";
 const duration=p=>p.durationHours?`${p.durationHours} hours`:"not stated";
 const limits=p=>[`Ages ${ages(p)}`,p.heightMinCm?`height ${p.heightMinCm} cm or more`:"height limits not stated",p.outsideFood===false?"no outside food":"",p.weekend==null?"Mon–Thu only":"",p.weekday==null?"Fri–Sun only":""].filter(Boolean).join(" · ");
 const img=(x,c="")=>`<div class="photo ${c}"><img src="${esc(x.src)}" alt="${esc(x.alt)}" loading="lazy" decoding="async"></div>`;
-const photoOf=p=>{const x=V[p.venueId].photos?.[0];return x?img(x):illus(p.activities)};
+const photoOf=p=>{const x=V[p.venueId].photos?.[0];return x?img(x):noPhoto()};
 const day=d=>isWeekend(d)?"Fri–Sun price":"Mon–Thu price";
 const saveBtn=(t,id,label)=>{const on=saved[t].includes(id);return`<button class="save" data-save="${t}:${id}" aria-pressed="${on}" aria-label="${on?"Remove from":"Add to"} shortlist">${ico("save")}${label?`<span>${on?"Saved":"Save"}</span>`:""}</button>`};
 const cmpBtn=id=>{const on=S.cmp.includes(id),full=!on&&S.cmp.length>=4;return`<button class="btn small ${on?"on":"sec"}" data-cmp="${id}" aria-pressed="${on}" ${full?"disabled":""}>${ico(on?"check":"compare")}${on?"Comparing":full?"4 selected":"Compare"}</button>`};
@@ -119,7 +117,6 @@ const chips=(o,key,list)=>`<div class="chips">${list.map(([v,t])=>`<button class
 const check=(label,o,key,note="")=>`<label class="check"><input type="checkbox" data-m="${o}.${key}" ${S[o][key]?"checked":""}><span>${label}</span><span class="muted">${note}</span></label>`;
 const lbl=t=>`<div class="field" style="margin-bottom:6px">${t}</div>`;
 const ADD=["meal","drinks","cake","host","decor","face","show","bags"];
-const tile=(h,img,t,d,bg)=>`<a class="tile" href="${h}"><span style="background:${bg}"><img src="assets/${img}.png" alt=""></span><b>${t}</b><small>${d}</small></a>`;
 const STEPS=[["explore","Explore venues","explore"],["shortlist","Shortlist packages","saved"],["compare","Compare packages","compare"],["budget","Estimate budget","cost"],["invite","Create invitation","invite"]];
 function cmpRows(ps){ const c=p=>cost(p,query()),V_=p=>V[p.venueId];
  const list=(p,st)=>Object.keys(ITEMS).filter(k=>(p.items[k]?.[0]||"unk")===st).map(k=>ITEMS[k]).join(", ")||"—";
@@ -143,11 +140,10 @@ const LOOKS={theme:["Appearance",[["light","Light","sun"],["dark","Dark","moon"]
 const views={
 settings:()=>`${back("home","Home")}<h1>Appearance</h1>${Object.entries(LOOKS).map(([k,[t,l]])=>`<h2 class="hi">${ico(k==="theme"?"sun":"type")}${t}</h2><div class="seg" role="group" aria-label="${t}">${l.map(([v,n,i])=>`<button data-look="${k}:${v}" class="o-${v}" aria-pressed="${UI.look[k]===v}">${i?ico(i):""}<span>${n}</span></button>`).join("")}</div>`).join("")}<div class="card preview"><h3>Preview</h3><p>Children's birthday parties, with clear costs.</p><button class="btn small" tabindex="-1">${ico("check")}Sample button</button></div><p class="muted" id="lookmsg" role="status">Saved on this phone. Your invitation pictures keep their own colours and lettering.</p>`,
 home:()=>{const n=saved.p.filter(kg).length+saved.v.filter(i=>V[i]).length;
- const row=(h,img,t,d,bg)=>`<a class="arow" href="${h}"><span style="background:${bg}">${img}</span><div><b>${t}</b><small>${d}</small></div><i>${ico("next")}</i></a>`,
-  pic=f=>`<img src="assets/${f}.png" alt="">`,line=k=>ico(k);
- return`<section class="hero"><div><h1>Plan a birthday they'll love.</h1><p>Compare children's parties in Dubai, with clear costs.</p></div><img src="assets/cat/party_decor.webp" alt=""></section>
+ const row=(h,k,t,d)=>`<a class="arow" href="${h}"><span>${ico(k)}</span><div><b>${t}</b><small>${d}</small></div><i>${ico("next")}</i></a>`;
+ return`<section class="hero"><div><h1>Plan a birthday they'll love.</h1><p>Compare children's parties in Dubai, with clear costs.</p></div><figure>${photo("party",false)}<figcaption>Illustrative image</figcaption></figure></section>
  ${n||S.cmp.length?`<h2>Continue planning</h2><div class="card resume">${n?`<a class="btn small sec" href="#saved">Shortlist (${n})</a>`:""}${S.cmp.length?`<a class="btn small sec" href="#compare">Comparison (${S.cmp.length})</a>`:""}</div>`:""}
- <h2>What would you like to do?</h2><div class="arows">${row("#ideas",pic("gifts"),"Build a party idea","Matches for your child","#ffeeea")}${row("#explore",pic("play"),"Explore venues","Filter by age, budget and area","#efeaff")}${row("#compare",line("compare"),"Compare packages","2 to 4, side by side","#e8f4ff")}${row("#cost",line("calc"),"Estimate cost","Add guests and extras","#e6f7f1")}${row("#invite",pic("balloons"),"Create an invitation","Pick a style and share","#fdeaf6")}</div>
+ <h2>What would you like to do?</h2><div class="arows">${row("#ideas","gift","Build a party idea","Matches for your child")}${row("#explore","search","Explore venues","Filter by age, budget and area")}${row("#compare","compare","Compare packages","2 to 4, side by side")}${row("#cost","calc","Estimate cost","Add guests and extras")}${row("#invite","mail","Create an invitation","Pick a style and share")}</div>
  <h2>What do they love?</h2>${catTiles(k=>`data-love="${k}"`)}${picNote}
  <p><a class="link" href="#venues">${ico("building")} See all venues A to Z</a></p>
  <details class="card fold"><summary>${ico("list")} Planning checklist <span class="muted">${STEPS.filter(s=>done[s[0]]).length} of ${STEPS.length} done</span></summary><p class="muted">Optional. Tick steps as you go.</p>${STEPS.map(([k,t,h])=>`<div class="todo"><label class="check"><input type="checkbox" data-todo="${k}" ${done[k]?"checked":""}><span>${t}</span></label><a href="#${h}">Open</a></div>`).join("")}</details>`},
@@ -164,9 +160,9 @@ ${sel("Theme","f","theme",[["","No preference"],...THEMES.map(t=>[t,t])])}
 <button class="link" data-reset>${ico("x")}Clear all filters</button><p class="muted">Maximum travel time isn't offered yet: it needs a paid or limited map routing service. Use areas for now.</p>
 <div class="apply"><button class="btn" data-fo="0">Show results</button></div></aside>
 <div><div class="two" style="margin-bottom:8px">${inp("Search","f","q","search","Venue or activity")}${sel("Sort by","f","sort",[["match","Relevance"],["cost","Price: low to high"],["costd","Price: high to low"],["area","Location: A to Z"]])}</div><div id="res">${results()}</div></div></div>`,
-venues:()=>`${back("home","Home")}<h1>All venues</h1><p class="muted">${Object.keys(V).length} venues, A to Z. No venue can pay to be listed higher.</p>${grid(Object.values(V).sort((a,b)=>a.name.localeCompare(b.name)).map(v=>`<a class="card vcard" href="#venue/${v.id}">${v.photos[0]?img(v.photos[0]):venueIllus(venueActs(v.id))}<h3>${esc(v.name)}</h3><div class="muted">${ico("pin")} ${esc(v.area)}</div>${actTags(venueActs(v.id))}${facTags(v.id)}<div class="muted">Ages ${venueAges(v.id)} · ${packs(v.id).length} packages</div><span class="link">View venue ${ico("next")}</span></a>`))}`,
+venues:()=>`${back("home","Home")}<h1>All venues</h1><p class="muted">${Object.keys(V).length} venues, A to Z. No venue can pay to be listed higher.</p>${grid(Object.values(V).sort((a,b)=>a.name.localeCompare(b.name)).map(v=>`<a class="card vcard" href="#venue/${v.id}">${v.photos[0]?img(v.photos[0]):noPhoto()}<h3>${esc(v.name)}</h3><div class="muted">${ico("pin")} ${esc(v.area)}</div>${actTags(venueActs(v.id))}${facTags(v.id)}<div class="muted">Ages ${venueAges(v.id)} · ${packs(v.id).length} packages</div><span class="link">View venue ${ico("next")}</span></a>`))}`,
 venue:()=>{const v=V[S.id],a=packs(S.id);if(!v)return views.venues();const u=f=>uniq(a.map(f)),acts=venueActs(v.id),themes=uniq(a.flatMap(p=>p.themes));
- return`${back("venues","All venues")}${v.photos[0]?img(v.photos[0],"big"):venueIllus(acts,1)}
+ return`${back("venues","All venues")}${v.photos[0]?img(v.photos[0],"big"):noPhoto(1)}
  ${v.photos.length>1?`<div class="gallery">${v.photos.slice(1).map(x=>img(x)).join("")}</div>`:v.photos.length?"":'<p class="muted">No venue photos yet. They are added only with the venue\'s permission.</p>'}
  <div class="head"><h1>${esc(v.name)}</h1>${saveBtn("v",v.id,1)}</div><p class="muted">${ico("pin")} ${esc(v.area)}, Dubai</p>
  <div class="actions"><a class="btn small" target="_blank" rel="noopener" href="${directions(v)}">${ico("pin")}Directions</a><a class="btn small sec" href="#venue/${v.id}" data-jump="vp">${a.length} packages</a></div>
@@ -221,7 +217,7 @@ cost:()=>{const q=S.calc,p=kg(q.id);
  <h2 class="hi">${ico("calc")}Breakdown</h2><div class="card" id="break">${breakdown()}</div>
  <h2 class="hi">${ico("alert")}Assumptions</h2><div class="card"><ul class="plain"><li>Prices are ${DEMO?"made up":`marked “${STATUS[p.status][1]}”`}.</li><li>${p.vat==="add_5"?"5% VAT is added.":"VAT is assumed to be included."}</li><li>Anything marked unknown is <b>not</b> in the total and is not free.</li><li>Deposits, cancellation fees and public holiday pricing are not included.</li></ul><p><button class="btn small sec" data-pkg="${p.id}">${ico("eye")}See package details</button></p></div>`},
 saved:()=>list(false),list:()=>list(true),
-ideas:()=>`${back("home","Home")}<h1>Build a party idea</h1><p class="muted">Tell us about your child and see packages that match.</p><div class="card stack"><div class="two">${inp("Child's age","idea","age")}${inp("Children","idea","kids")}</div>
+ideas:()=>`${back("home","Home")}<h1>Build a party idea</h1><div class="lead"><p class="muted">Tell us about your child and see packages that match.</p><figure>${photo("party")}<figcaption>Illustrative image</figcaption></figure></div><div class="card stack"><div class="two">${inp("Child's age","idea","age")}${inp("Children","idea","kids")}</div>
  <div class="two">${inp("Budget (AED)","idea","budget")}${sel("How long?","idea","len",[["any","A few hours is fine"],["full","Full-day play"]])}</div>
  ${sel("Interests","idea","love",[["","Surprise me"],...uniq([...THEMES,"Space","Dinosaur","Superhero","Princess","Football","Gaming","Art"]).map(t=>[t,t])])}
  <div>${lbl("Preferred activities")}${chips("idea","acts",ACTS.map(a=>[a,NAMES[a]]))}</div>

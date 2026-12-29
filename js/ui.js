@@ -1,6 +1,6 @@
 // One outline icon family, and the appearance settings. Loaded first so the chosen look applies before drawing.
 (function(){
-const P={
+const P={image:"M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9h.01",
 home:'M4 11 12 4l8 7v9h-5v-6H9v6H4z',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',
 compare:'M4 5h7v15H4zM13 4h7v15h-7z',calc:'M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2',
 save:'M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z',
@@ -37,7 +37,7 @@ try{look={...look,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
 const mq=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)");
 function apply(){const dark=look.theme==="dark"||(look.theme==="system"&&!!(mq&&mq.matches)),h=document.documentElement;
  h.dataset.theme=dark?"dark":"light";h.dataset.font=look.font;h.dataset.size=look.size;
- const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=dark?"#171529":"#FAF8F4"}
+ const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=dark?"#171529":"#F6F5FB"}
 if(mq&&mq.addEventListener)mq.addEventListener("change",apply);
 apply();
 window.UI={icon,hydrate,icons:Object.keys(P),get look(){return look},set(k,v){look={...look,[k]:v};apply();try{localStorage.setItem(KEY,JSON.stringify(look));return true}catch(e){return false}}};
