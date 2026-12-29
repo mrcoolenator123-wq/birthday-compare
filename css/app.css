@@ -220,15 +220,16 @@ figure{margin:0;flex:none;text-align:center}figure img{display:block;width:112px
 .blank{text-align:center}.emptypic{margin:0 auto 10px;width:128px}.emptypic img{width:128px}
 
 /* version 26: visible party backdrop (one at a time) */
-:root{--muted:#474c66;--veil:.22}html[data-theme=dark]{--muted:#c9c5e2;--veil:.18}
+:root{--muted:#363a52;--veil:.4}html[data-theme=dark]{--muted:#d8d5ee;--veil:.34}
 html{background:var(--bg)}body{background:transparent}
-body::before,.pv::before{content:"";pointer-events:none;background:center/cover no-repeat;background-image:var(--pic,none);opacity:var(--veil);filter:saturate(.85) blur(1px)}
+body::before,.pv::before{content:"";pointer-events:none;background:center/cover no-repeat;background-image:var(--pic,none);opacity:var(--veil)}
 body::before{position:fixed;z-index:-1;left:-6px;right:-6px;top:-6px;height:calc(100vh + 12px);height:calc(100lvh + 12px)}
-html[data-theme=dark] body::before,html[data-theme=dark] .pv::before{filter:saturate(.7) blur(1px) brightness(.8)}
+html[data-theme=dark] body::before,html[data-theme=dark] .pv::before{filter:saturate(.8) brightness(.85)}
 html[data-backdrop=setup]{--pic:url(../assets/photo/launch_1.webp)}html[data-backdrop=kids]{--pic:url(../assets/photo/launch_2.webp)}
 html[data-backdrop=venue]{--pic:url(../assets/photo/launch_3.webp)}html[data-backdrop=funparty]{--pic:url(../assets/photo/fun_party.webp)}html[data-backdrop=funplay]{--pic:url(../assets/photo/fun_play.webp)}
 /* a soft halo keeps the few lines that sit straight on the picture easy to read */
-#page>h1,#page>h2,#page>p,#page>.lead p,footer,.picnote{text-shadow:0 0 4px var(--bg),0 0 8px var(--bg),0 0 12px var(--bg)}
+#page>h1,#page>h2,#page>p,#page>.lead p,#page .picnote,footer,.back{text-shadow:0 0 2px var(--bg),0 0 3px var(--bg),0 0 6px var(--bg),0 0 10px var(--bg),0 0 14px var(--bg)}
+#page>p,#page>.lead p,.picnote,footer{font-weight:500}
 .seg[aria-label="Party backdrop"]{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .seg[aria-label="Party backdrop"] button{display:flex;flex-direction:column;justify-content:flex-start;gap:6px;padding:6px 6px 8px;min-width:0}
 .seg[aria-label="Party backdrop"] img,.nopic{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:10px;display:block}
