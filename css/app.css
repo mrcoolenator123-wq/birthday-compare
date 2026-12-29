@@ -252,7 +252,8 @@ footer a{white-space:nowrap}
 html.intro-on{overflow:hidden}
 .intro{position:fixed;inset:0;z-index:50;background:#3d0850;color:#fff;transition:opacity .35s}.intro.out{opacity:0;pointer-events:none}
 .scene{position:absolute;inset:0;opacity:0;transition:opacity 1s ease-in-out;overflow:hidden}.scene.on,.intro>.scene.end:only-of-type{opacity:1}
-.scene.pic img{width:100%;height:100%;object-fit:cover}.scene.pic.on img{animation:drift 3.4s ease-out both}@keyframes drift{from{transform:scale(1)}to{transform:scale(1.06)}}
+.scene.pic img{width:100%;height:100%;object-fit:cover}.scene.pic.on img{animation:drift 3.4s ease-out both}
+.scene.split{display:flex;flex-direction:column;gap:4px}.scene.split img{flex:1 1 0;min-height:0}@keyframes drift{from{transform:scale(1)}to{transform:scale(1.06)}}
 .scene.pic::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(32,8,48,.88))}
 .scene.pic p,.scene.pic small{position:absolute;left:24px;right:24px;z-index:1}
 .scene.pic p{bottom:calc(52px + env(safe-area-inset-bottom));margin:0;font:800 calc(26px*var(--fs))/1.25 var(--head)}
