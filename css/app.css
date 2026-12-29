@@ -220,7 +220,7 @@ figure{margin:0;flex:none;text-align:center}figure img{display:block;width:112px
 .blank{text-align:center}.emptypic{margin:0 auto 10px;width:128px}.emptypic img{width:128px}
 
 /* version 26: visible party backdrop (one at a time) */
-:root{--muted:#363a52;--veil:.4}html[data-theme=dark]{--muted:#d8d5ee;--veil:.34}
+:root{--muted:#363a52;--veil:.36}html[data-theme=dark]{--muted:#d8d5ee;--veil:.34}
 html{background:var(--bg)}body{background:transparent}
 body::before,.pv::before{content:"";pointer-events:none;background:center/cover no-repeat;background-image:var(--pic,none);opacity:var(--veil)}
 body::before{position:fixed;z-index:-1;left:-6px;right:-6px;top:-6px;height:calc(100vh + 12px);height:calc(100lvh + 12px)}
@@ -262,3 +262,12 @@ html.intro-on{overflow:hidden}
 .scene.end b{font:700 calc(44px*var(--fs))/1.1 "Fredoka",Nunito,system-ui,sans-serif;margin-top:12px}.scene.end p{margin:0;font-size:calc(17px*var(--fs))}
 .intro .skip{position:absolute;z-index:2;top:calc(16px + env(safe-area-inset-top));right:16px;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(20,6,32,.55);color:#fff;font-weight:600}
 @media (prefers-reduced-motion:reduce){.intro,.scene{transition:none}.scene.pic.on img{animation:none}}
+
+/* square intro pictures: whole picture, soft copy behind */
+.scene.square img{position:absolute;inset:0}.scene.square img:not(.soft){object-fit:contain;object-position:center 38%}
+.scene.square img.soft,.scene.square.on img.soft{filter:blur(22px) brightness(.7);transform:scale(1.2);animation:none}
+/* dark theme tile colours */
+html[data-theme=dark][data-tile=slate]{--surface:#3b405c;--surface2:#444a69;--tint:#525878;--diff:#484e6e;--line:#5d6386;--field:#7b81a6;--muted:#e2e0f2}
+html[data-theme=dark][data-tile=violet]{--surface:#4a3b82;--surface2:#534390;--tint:#63529f;--diff:#584896;--line:#6e5cae;--field:#8f7fcb;--muted:#eae5fb;--accent:#e0d6ff}
+html[data-theme=dark][data-tile=black]{--surface:#000;--surface2:#0a0a0e;--tint:#1b1926;--diff:#131119;--line:#34313f;--field:#57536a}
+.seg button[class^=o-tile] i{width:34px;height:34px;border-radius:10px;border:1px solid var(--field);background:var(--sw)}

@@ -33,12 +33,12 @@ sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 
 monitor:'M3 4h18v12H3zM8 21h8M12 16v5',type:'M4 6V4h16v2M12 4v16M9 20h6'};
 const icon=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]||P.help}"/></svg>`;
 function hydrate(root){document.title=BRAND.name;(root||document).querySelectorAll("[data-brand]").forEach(e=>{e.textContent=BRAND[e.dataset.brand]});(root||document).querySelectorAll("[data-icon]").forEach(e=>{e.insertAdjacentHTML("afterbegin",icon(e.dataset.icon));e.removeAttribute("data-icon")})}
-const KEY="bp-look",DEF={theme:"light",font:"modern",size:"normal",backdrop:"setup"};
+const KEY="bp-look",DEF={theme:"light",font:"modern",size:"normal",backdrop:"setup",tile:"plum"};
 let look={...DEF,theme:"system"};
 try{look={...look,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
 const mq=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)");
 function apply(){const dark=look.theme==="dark"||(look.theme==="system"&&!!(mq&&mq.matches)),h=document.documentElement;
- h.dataset.theme=dark?"dark":"light";h.dataset.font=look.font;h.dataset.size=look.size;h.dataset.backdrop=look.backdrop;
+ h.dataset.theme=dark?"dark":"light";h.dataset.font=look.font;h.dataset.size=look.size;h.dataset.backdrop=look.backdrop;h.dataset.tile=look.tile;
  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=dark?"#171529":"#F6F5FB"}
 if(mq&&mq.addEventListener)mq.addEventListener("change",apply);
 apply();
