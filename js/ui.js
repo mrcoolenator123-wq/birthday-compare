@@ -1,5 +1,7 @@
 // One outline icon family, and the appearance settings. Loaded first so the chosen look applies before drawing.
 (function(){
+// The consumer-facing name lives here. manifest.json holds its own copy for the installed app.
+const BRAND={name:"TADA!",tagline:"Make their day magical."};
 const P={image:"M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9h.01",
 home:'M4 11 12 4l8 7v9h-5v-6H9v6H4z',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',
 compare:'M4 5h7v15H4zM13 4h7v15h-7z',calc:'M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2',
@@ -30,15 +32,15 @@ bulb:'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c1 1 1 1.500 1 2.500h6c0-1 0-1.500 
 sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',moon:'M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500Z',
 monitor:'M3 4h18v12H3zM8 21h8M12 16v5',type:'M4 6V4h16v2M12 4v16M9 20h6'};
 const icon=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]||P.help}"/></svg>`;
-function hydrate(root){(root||document).querySelectorAll("[data-icon]").forEach(e=>{e.insertAdjacentHTML("afterbegin",icon(e.dataset.icon));e.removeAttribute("data-icon")})}
-const KEY="bp-look",DEF={theme:"light",font:"modern",size:"normal"};
+function hydrate(root){document.title=BRAND.name;(root||document).querySelectorAll("[data-brand]").forEach(e=>{e.textContent=BRAND[e.dataset.brand]});(root||document).querySelectorAll("[data-icon]").forEach(e=>{e.insertAdjacentHTML("afterbegin",icon(e.dataset.icon));e.removeAttribute("data-icon")})}
+const KEY="bp-look",DEF={theme:"light",font:"modern",size:"normal",backdrop:"venue"};
 let look={...DEF,theme:"system"};
 try{look={...look,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
 const mq=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)");
 function apply(){const dark=look.theme==="dark"||(look.theme==="system"&&!!(mq&&mq.matches)),h=document.documentElement;
- h.dataset.theme=dark?"dark":"light";h.dataset.font=look.font;h.dataset.size=look.size;
+ h.dataset.theme=dark?"dark":"light";h.dataset.font=look.font;h.dataset.size=look.size;h.dataset.backdrop=look.backdrop;
  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=dark?"#171529":"#F6F5FB"}
 if(mq&&mq.addEventListener)mq.addEventListener("change",apply);
 apply();
-window.UI={icon,hydrate,icons:Object.keys(P),get look(){return look},set(k,v){look={...look,[k]:v};apply();try{localStorage.setItem(KEY,JSON.stringify(look));return true}catch(e){return false}}};
+window.UI={brand:BRAND,icon,hydrate,icons:Object.keys(P),get look(){return look},set(k,v){look={...look,[k]:v};apply();try{localStorage.setItem(KEY,JSON.stringify(look));return true}catch(e){return false}}};
 })();

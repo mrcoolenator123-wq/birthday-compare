@@ -1,4 +1,6 @@
-# Birthday Platform (test)
+# TADA! (test)
+
+Project name: Birthday Platform. "TADA!" is a prototype brand: trademark, company name and domain have not been checked.
 Helps parents in Dubai discover, compare and cost children's parties. Test version: venue details come from brochures and websites (December 2026) and are **not confirmed** with venues.
 
 - App: https://mrcoolenator123-wq.github.io/birthday-compare/
