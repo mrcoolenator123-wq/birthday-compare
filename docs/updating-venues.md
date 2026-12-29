@@ -17,6 +17,3 @@ In `admin.html`, download the CSV, edit it in Google Sheets or Excel, save as CS
 
 ## Demonstration data
 `data/demo.json` is made up and shown only at `?demo=1`. Never copy it into `venues.json`.
-
-## Invitation themes
-Add an entry to `data/invitations.json` with picture files in `art/`. No code change is needed. Add the pictures to the list in `sw.js` if they should work offline.

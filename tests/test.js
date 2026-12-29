@@ -12,5 +12,4 @@ for(const p of d.packages)for(const date of ["2027-02-06","2027-02-08"]){const c
 assert(C.validate({venues:[],packages:[{...pk(d.packages[0].id),weekday:0}]}).length>0);
 assert.deepStrictEqual(C.validate(require("../data/demo.json")),[]);
 assert(!d.demo&&!d.packages.some(p=>/demo/i.test(p.name+p.source)),"demo records must stay out of venues.json");
-for(const t of require("../data/invitations.json").themes)for(const a of t.art)assert(require("fs").existsSync(__dirname+"/../"+a),a);
 console.log(`OK: ${d.venues.length} venues, ${d.packages.length} packages`);
