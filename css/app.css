@@ -272,3 +272,4 @@ html[data-theme=dark][data-tile=violet]{--surface:#4a3b82;--surface2:#534390;--t
 html[data-theme=dark][data-tile=black]{--surface:#000;--surface2:#0a0a0e;--tint:#1b1926;--diff:#131119;--line:#34313f;--field:#57536a}
 .seg button[class^=o-tile] i{width:34px;height:34px;border-radius:10px;border:1px solid var(--field);background:var(--sw)}
 .fade input{width:100%;height:44px;accent-color:var(--violet)}.fade div{display:flex;justify-content:space-between;margin-bottom:8px;font-size:calc(13px*var(--fs));font-weight:600;text-shadow:0 0 3px var(--bg),0 0 8px var(--bg)}
+.near{display:grid;gap:8px;margin-bottom:12px}.near h3{display:flex;align-items:center;gap:6px}.near .btn,.near .link{justify-self:start}

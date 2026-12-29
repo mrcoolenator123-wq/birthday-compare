@@ -19,6 +19,7 @@ function cost(p,q){
  else{const n=Math.max(q.kids-(p.birthdayChildFree?1:0),p.minChildren);
   L.push([`${n} children × ${rate}`,n*rate,"base"]);if(p.birthdayChildFree)L.push(["Birthday child free",0,"base"]);
   if(p.weekdayDiscount&&!we)L.push([`Mon–Thu discount ${p.weekdayDiscount*100}% (not holidays)`,-n*rate*p.weekdayDiscount,"base"])}
+ if(p.minSpend){const s=L.reduce((t,l)=>t+l[1],0);if(s<p.minSpend)L.push([`Top-up to the minimum spend of ${aed(p.minSpend)}`,p.minSpend-s,"base"])}
  if(p.socksPerChild)L.push([`Socks ${q.kids} × ${p.socksPerChild}`,q.kids*p.socksPerChild,"extras"]);
  for(const k of q.add||[]){const x=p.items[k],name=ITEMS[k]||k;
   if(x&&x[0]==="inc")L.push([name,0,itemCat(k)]);
@@ -44,7 +45,7 @@ function validate(d){
   if(!p.id||ids.has(p.id)||!/^[a-z0-9-]+$/.test(p.id))E.push(`${w}: package id is missing, repeated or has odd characters`);ids.add(p.id);
   if(!venues.has(p.venueId))E.push(`${w}: venue does not exist`);
   if(p.weekday==null&&p.weekend==null&&!p.archived)E.push(`${w}: add a weekday or weekend price, or archive it`);
-  if(!(p.minChildren>0))E.push(`${w}: minimum children is needed`);
+  if(p.minChildren!=null&&!(p.minChildren>0))E.push(`${w}: minimum children must be above zero, or blank if unknown`);
   num(p.weekday,w);num(p.weekend,w);num(p.extraChild,w);
   for(const[k,x]of Object.entries(p.items)){if(!ITEMS[k])E.push(`${w}: unknown item "${k}"`);if(x[0]==="opt")num(x[1],`${w} ${k}`)}
   record(p,w)}

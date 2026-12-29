@@ -129,6 +129,505 @@
    "collected": "2026-12",
    "lastVerified": null,
    "sourceId": "src-5"
+  },
+  {
+   "id": "olioli",
+   "name": "OliOli",
+   "area": "Al Quoz",
+   "address": "62 4A Street, Al Quoz 1, Dubai",
+   "website": "https://olioli.ae/birthdays/",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Venue website, checked Dec 2026. It does not say whether weekend prices or VAT differ, or give a minimum number.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": null,
+   "activities": [
+    "play",
+    "science",
+    "art"
+   ]
+  },
+  {
+   "id": "kids-hq",
+   "name": "Kids HQ",
+   "area": "Al Barsha",
+   "address": "Umm Suqeim Street, Al Barsha 2, Dubai",
+   "website": "https://kidshq.ae/birthdays/",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Venue website, checked Dec 2026. Age range not stated.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": null,
+   "activities": [
+    "play"
+   ]
+  },
+  {
+   "id": "kids-zone",
+   "name": "Kids Zone",
+   "area": "Downtown Dubai",
+   "address": "Souk Al Bahar, Level 2, Downtown Dubai",
+   "website": "https://www.kidszone.ae/birthday-party/",
+   "phone": "+971 4 429 0973",
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Venue website, checked Dec 2026. One price shown for every day; VAT not stated. AED 500 non-refundable deposit.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": null,
+   "activities": [
+    "play",
+    "art"
+   ]
+  },
+  {
+   "id": "bounce-al-quoz",
+   "name": "BOUNCE",
+   "area": "Al Quoz",
+   "address": null,
+   "website": "https://bounce.ae/birthday-parties-dubai/",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "BOUNCE website, checked Dec 2026. It shows one price list for Dubai and does not say if branches differ; VAT not stated. Minimum spend AED 1,150.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": null,
+   "activities": [
+    "jump"
+   ]
+  },
+  {
+   "id": "bounce-x-festival-city",
+   "name": "BOUNCE X",
+   "area": "Festival City",
+   "address": null,
+   "website": "https://bounce.ae/birthday-parties-dubai/",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "BOUNCE website, checked Dec 2026. It shows one price list for Dubai and does not say if branches differ; VAT not stated. Minimum spend AED 1,150.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": null,
+   "activities": [
+    "jump"
+   ]
+  },
+  {
+   "id": "bounce-mini-springs",
+   "name": "miniBOUNCE",
+   "area": "The Springs",
+   "address": null,
+   "website": "https://bounce.ae/birthday-parties-dubai/",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "BOUNCE website, checked Dec 2026.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "Toddler branch. Its own party prices were not published on the page we checked.",
+   "activities": [
+    "jump"
+   ]
+  },
+  {
+   "id": "bounce-mini-motor-city",
+   "name": "miniBOUNCE",
+   "area": "Motor City",
+   "address": null,
+   "website": "https://bounce.ae/birthday-parties-dubai/",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "BOUNCE website, checked Dec 2026.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "Toddler branch. Its own party prices were not published on the page we checked.",
+   "activities": [
+    "jump"
+   ]
+  },
+  {
+   "id": "air-maniax-arabian-center",
+   "name": "Air Maniax Arabian Center",
+   "area": "Al Mizhar",
+   "address": "Arabian Center, Al Khawaneej Street, Al Mizhar",
+   "website": "https://airmaniax.com/arabian-center-dubai/birthday-parties/",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Air Maniax website, checked Dec 2026. Minimum number, VAT and cake rules not stated.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": null,
+   "activities": [
+    "jump"
+   ]
+  },
+  {
+   "id": "air-maniax-mercato",
+   "name": "Air Maniax Mercato",
+   "area": "Jumeirah",
+   "address": null,
+   "website": "https://airmaniax.com/mercato-mall-dubai/birthday-parties/",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Air Maniax website, checked Dec 2026. Minimum number, VAT and cake rules not stated.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": null,
+   "activities": [
+    "jump"
+   ]
+  },
+  {
+   "id": "air-maniax-nad-al-sheba",
+   "name": "Air Maniax Nad Al Sheba",
+   "area": "Nad Al Sheba",
+   "address": null,
+   "website": "https://airmaniax.com/nad-al-sheba-dubai/birthday-parties/",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Air Maniax website, checked Dec 2026. Minimum number, VAT and cake rules not stated.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": null,
+   "activities": [
+    "jump"
+   ]
+  },
+  {
+   "id": "air-maniax-al-quoz",
+   "name": "Air Maniax Al Quoz",
+   "area": "Al Quoz",
+   "address": null,
+   "website": "https://airmaniax.com/al-quoz-dubai/birthday-parties/",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Air Maniax website and listing sites, checked Dec 2026.",
+   "status": "conflicting_information",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "Its website showed packages from AED 231; listing sites show from AED 119. Ask the branch.",
+   "activities": [
+    "jump"
+   ]
+  },
+  {
+   "id": "cheeky-umm-suqeim",
+   "name": "Cheeky Monkeys J3",
+   "area": "Umm Suqeim",
+   "address": "J3 Mall, Al Wasl Road, Umm Suqeim",
+   "website": "https://book.hafla.com/products/cheeky-monkeys",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Booking and listing sites (Hafla, Kidzapp), not the venue's own page. Prices may differ by branch.",
+   "status": "secondary_source_only",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": null,
+   "activities": [
+    "play",
+    "art"
+   ]
+  },
+  {
+   "id": "cheeky-arabian-ranches",
+   "name": "Cheeky Monkeys Ranches",
+   "area": "Arabian Ranches",
+   "address": null,
+   "website": "https://www.cheekymonkeys.com/",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Listing sites, Dec 2026.",
+   "status": "secondary_source_only",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "Listed from about AED 125 per child Mon\u2013Thu across branches. Confirm this branch's price.",
+   "activities": [
+    "play"
+   ]
+  },
+  {
+   "id": "cheeky-mirdif-hills",
+   "name": "Cheeky Monkeys Mirdif Hills",
+   "area": "Mirdif",
+   "address": null,
+   "website": "https://www.cheekymonkeys.com/",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Listing sites, Dec 2026.",
+   "status": "secondary_source_only",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "Listed from about AED 125 per child Mon\u2013Thu across branches. Confirm this branch's price.",
+   "activities": [
+    "play"
+   ]
+  },
+  {
+   "id": "dubai-aquarium",
+   "name": "Dubai Aquarium",
+   "area": "Downtown Dubai",
+   "address": null,
+   "website": "https://www.thedubaiaquarium.com/visit/birthday-parties/",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Venue website, Dec 2026.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "Aqua package AED 169 Mon\u2013Thu, AED 199 Fri\u2013Sun per person, adults included in the count. Minimum 15 children.",
+   "activities": [
+    "science"
+   ]
+  },
+  {
+   "id": "legoland",
+   "name": "LEGOLAND Dubai",
+   "area": "Dubai Parks",
+   "address": null,
+   "website": "https://www.dubaiparksandresorts.com/en/birthdays",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Venue website, Dec 2026.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "Park birthday AED 375 per child; LEGOLAND Hotel from AED 149 per child.",
+   "activities": [
+    "play"
+   ]
+  },
+  {
+   "id": "dubai-parks",
+   "name": "Motiongate and Riverland parties",
+   "area": "Dubai Parks",
+   "address": null,
+   "website": "https://www.dubaiparksandresorts.com/en/birthdays",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Venue website, Dec 2026.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "From AED 290 per person, minimum 10 guests. Ages 3\u201314.",
+   "activities": [
+    "play"
+   ]
+  },
+  {
+   "id": "trampo-nakheel",
+   "name": "Trampo Extreme Nakheel Mall",
+   "area": "Palm Jumeirah",
+   "address": null,
+   "website": "https://dubaisavers.com/guides/birthday-party-venues-in-dubai/",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Listing or news site, not the venue's own page, Dec 2026.",
+   "status": "secondary_source_only",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "Minimum 10 children, ages 2\u201314. Price not published.",
+   "activities": [
+    "jump"
+   ]
+  },
+  {
+   "id": "trampo-dubai-mall",
+   "name": "Trampo Extreme Dubai Mall",
+   "area": "Downtown Dubai",
+   "address": null,
+   "website": "https://www.propertyfinder.ae/blog/trampo-extreme/",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Listing or news site, not the venue's own page, Dec 2026.",
+   "status": "secondary_source_only",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "Branch listed. Party price not found.",
+   "activities": [
+    "jump"
+   ]
+  },
+  {
+   "id": "adventure-parx",
+   "name": "Adventure Parx",
+   "area": "Al Safa",
+   "address": null,
+   "website": "https://www.parentingplus.me/lifestyle/kids-birthday-party-venues-dubai",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Listing or news site, not the venue's own page, Dec 2026.",
+   "status": "secondary_source_only",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "Listed from AED 117 per child. 1 hour play and 30 minutes in a party room.",
+   "activities": [
+    "play",
+    "action"
+   ]
+  },
+  {
+   "id": "splash-n-party",
+   "name": "Splash n Party",
+   "area": "Al Safa",
+   "address": null,
+   "website": "https://mydubailist.com/affordable-kids-birthday-party-venues-dubai/",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Listing or news site, not the venue's own page, Dec 2026.",
+   "status": "secondary_source_only",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "Water play parties listed from AED 99 per child.",
+   "activities": [
+    "sport"
+   ]
+  },
+  {
+   "id": "kids-jungle",
+   "name": "Kids Jungle",
+   "area": "Silicon Oasis",
+   "address": null,
+   "website": "https://kidsjungle.ae/event/birthday/",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Listing or news site, not the venue's own page, Dec 2026.",
+   "status": "conflicting_information",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "Listed from AED 79 per child weekdays and AED 99 weekends; other pages show different prices.",
+   "activities": [
+    "play"
+   ]
+  },
+  {
+   "id": "x-park-jr",
+   "name": "X Park Jr",
+   "area": "Umm Suqeim",
+   "address": null,
+   "website": "https://moneysaverworld.com/kids-birthday-parties-dubai/",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Listing or news site, not the venue's own page, Dec 2026.",
+   "status": "secondary_source_only",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "Listed at AED 100 per child for two hours. Ages 1\u201312.",
+   "activities": [
+    "play"
+   ]
+  },
+  {
+   "id": "kidzania",
+   "name": "KidZania",
+   "area": "Downtown Dubai",
+   "address": null,
+   "website": "https://www.propertyfinder.ae/blog/?p=203812",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Listing or news site, not the venue's own page, Dec 2026.",
+   "status": "secondary_source_only",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "Listed from about AED 185\u2013195 per child.",
+   "activities": [
+    "play"
+   ]
+  },
+  {
+   "id": "dubai-ice-rink",
+   "name": "Dubai Ice Rink",
+   "area": "Downtown Dubai",
+   "address": null,
+   "website": "https://www.parentingplus.me/lifestyle/kids-birthday-party-venues-dubai",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Listing or news site, not the venue's own page, Dec 2026.",
+   "status": "secondary_source_only",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "Listed at AED 130 per child; birthday child free with 10 guests.",
+   "activities": [
+    "sport"
+   ]
+  },
+  {
+   "id": "dubai-bowling",
+   "name": "Dubai Bowling Centre",
+   "area": "Al Quoz",
+   "address": null,
+   "website": "https://xoticxperiences.com/birthday-party-venues/",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Listing or news site, not the venue's own page, Dec 2026.",
+   "status": "secondary_source_only",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "Listed from AED 2,000 per party, at least 15 children.",
+   "activities": [
+    "sport"
+   ]
   }
  ],
  "packages": [
@@ -1680,6 +2179,1591 @@
    "durationHours": null,
    "heightMinCm": null,
    "partyRoom": null,
+   "parentSeating": null
+  },
+  {
+   "id": "olioli-standard",
+   "venueId": "olioli",
+   "name": "Standard",
+   "ageMin": 2,
+   "ageMax": 11,
+   "priceType": "per_child",
+   "weekday": 179,
+   "weekend": 179,
+   "minChildren": null,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "science"
+   ],
+   "partyTime": "meet and greet 15 min, room 45 min",
+   "playAccess": "60 min guided play",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": "kids",
+   "adultFreeExtra": 0,
+   "adultFee": 45,
+   "adultNote": "1 adult per child included",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Venue website, checked Dec 2026. It does not say whether weekend prices or VAT differ, or give a minimum number.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "olioli-standard-themed",
+   "venueId": "olioli",
+   "name": "Standard Themed",
+   "ageMin": 2,
+   "ageMax": 11,
+   "priceType": "per_child",
+   "weekday": 199,
+   "weekend": 199,
+   "minChildren": null,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "science"
+   ],
+   "partyTime": "meet and greet 15 min, room 45 min",
+   "playAccess": "60 min guided play",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": "kids",
+   "adultFreeExtra": 0,
+   "adultFee": 45,
+   "adultNote": "1 adult per child included",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Venue website, checked Dec 2026. It does not say whether weekend prices or VAT differ, or give a minimum number.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "olioli-premium",
+   "venueId": "olioli",
+   "name": "Premium",
+   "ageMin": 2,
+   "ageMax": 11,
+   "priceType": "per_child",
+   "weekday": 249,
+   "weekend": 249,
+   "minChildren": null,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "science"
+   ],
+   "partyTime": "meet and greet 15 min, room 45 min",
+   "playAccess": "60 min guided play",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "all adults included",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Venue website, checked Dec 2026. It does not say whether weekend prices or VAT differ, or give a minimum number.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "olioli-premium-plus",
+   "venueId": "olioli",
+   "name": "Premium+",
+   "ageMin": 2,
+   "ageMax": 11,
+   "priceType": "per_child",
+   "weekday": 269,
+   "weekend": 269,
+   "minChildren": null,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "science"
+   ],
+   "partyTime": "meet and greet 15 min, room 45 min",
+   "playAccess": "60 min guided play",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "all adults included",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Venue website, checked Dec 2026. It does not say whether weekend prices or VAT differ, or give a minimum number.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "kids-hq-silver-sparkle",
+   "venueId": "kids-hq",
+   "name": "Silver Sparkle",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 140,
+   "weekend": 160,
+   "minChildren": 10,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "add_5",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play"
+   ],
+   "partyTime": "2 hours",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "adult entry not stated",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Venue website, checked Dec 2026. Age range not stated.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 2,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "kids-hq-golden-joy",
+   "venueId": "kids-hq",
+   "name": "Golden Joy",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 160,
+   "weekend": 180,
+   "minChildren": 10,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "add_5",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play"
+   ],
+   "partyTime": "not stated",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "adult entry not stated",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Venue website, checked Dec 2026. Age range not stated.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "kids-hq-platinum-celebration",
+   "venueId": "kids-hq",
+   "name": "Platinum Celebration",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 225,
+   "weekend": 250,
+   "minChildren": 10,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "add_5",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play"
+   ],
+   "partyTime": "not stated",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "adult entry not stated",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Venue website, checked Dec 2026. Age range not stated.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "kids-zone-burj-khalifa-theme-bash",
+   "venueId": "kids-zone",
+   "name": "Burj Khalifa Theme Bash",
+   "ageMin": 1,
+   "ageMax": 12,
+   "priceType": "per_child",
+   "weekday": 120,
+   "weekend": 120,
+   "minChildren": 10,
+   "maxChildren": 50,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "art"
+   ],
+   "partyTime": "2 hours",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Venue website, checked Dec 2026. One price shown for every day; VAT not stated. AED 500 non-refundable deposit.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 2,
+   "heightMinCm": null,
+   "partyRoom": null,
+   "parentSeating": null
+  },
+  {
+   "id": "kids-zone-vip-theme-bash",
+   "venueId": "kids-zone",
+   "name": "VIP Theme Bash",
+   "ageMin": 1,
+   "ageMax": 12,
+   "priceType": "per_child",
+   "weekday": 155,
+   "weekend": 155,
+   "minChildren": 10,
+   "maxChildren": 50,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "face": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "art"
+   ],
+   "partyTime": "2 hours",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Venue website, checked Dec 2026. One price shown for every day; VAT not stated. AED 500 non-refundable deposit.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 2,
+   "heightMinCm": null,
+   "partyRoom": null,
+   "parentSeating": null
+  },
+  {
+   "id": "kids-zone-royal-custom-bash",
+   "venueId": "kids-zone",
+   "name": "Royal Custom Bash",
+   "ageMin": 1,
+   "ageMax": 12,
+   "priceType": "per_child",
+   "weekday": 218,
+   "weekend": 218,
+   "minChildren": 10,
+   "maxChildren": 50,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "face": [
+     "inc"
+    ],
+    "show": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "art"
+   ],
+   "partyTime": "2.5 hours",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Venue website, checked Dec 2026. One price shown for every day; VAT not stated. AED 500 non-refundable deposit.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 2.5,
+   "heightMinCm": null,
+   "partyRoom": null,
+   "parentSeating": null
+  },
+  {
+   "id": "bounce-al-quoz-the-rookie",
+   "venueId": "bounce-al-quoz",
+   "name": "The Rookie",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 115,
+   "weekend": 155,
+   "minChildren": null,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "45 min party room",
+   "playAccess": "60 or 120 min jumping",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "BOUNCE website, checked Dec 2026. It shows one price list for Dubai and does not say if branches differ; VAT not stated. Minimum spend AED 1,150.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null,
+   "minSpend": 1150
+  },
+  {
+   "id": "bounce-al-quoz-the-og",
+   "venueId": "bounce-al-quoz",
+   "name": "The OG",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 135,
+   "weekend": 180,
+   "minChildren": null,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "45 min party room",
+   "playAccess": "60 or 120 min jumping",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "BOUNCE website, checked Dec 2026. It shows one price list for Dubai and does not say if branches differ; VAT not stated. Minimum spend AED 1,150.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null,
+   "minSpend": 1150
+  },
+  {
+   "id": "bounce-al-quoz-the-goat",
+   "venueId": "bounce-al-quoz",
+   "name": "The GOAT",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 200,
+   "weekend": 265,
+   "minChildren": null,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "45 min party room",
+   "playAccess": "60 or 120 min jumping",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "BOUNCE website, checked Dec 2026. It shows one price list for Dubai and does not say if branches differ; VAT not stated. Minimum spend AED 1,150.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null,
+   "minSpend": 1150
+  },
+  {
+   "id": "bounce-x-festival-city-the-rookie",
+   "venueId": "bounce-x-festival-city",
+   "name": "The Rookie",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 115,
+   "weekend": 155,
+   "minChildren": null,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "45 min party room",
+   "playAccess": "60 or 120 min jumping",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "BOUNCE website, checked Dec 2026. It shows one price list for Dubai and does not say if branches differ; VAT not stated. Minimum spend AED 1,150.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null,
+   "minSpend": 1150
+  },
+  {
+   "id": "bounce-x-festival-city-the-og",
+   "venueId": "bounce-x-festival-city",
+   "name": "The OG",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 135,
+   "weekend": 180,
+   "minChildren": null,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "45 min party room",
+   "playAccess": "60 or 120 min jumping",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "BOUNCE website, checked Dec 2026. It shows one price list for Dubai and does not say if branches differ; VAT not stated. Minimum spend AED 1,150.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null,
+   "minSpend": 1150
+  },
+  {
+   "id": "bounce-x-festival-city-the-goat",
+   "venueId": "bounce-x-festival-city",
+   "name": "The GOAT",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 200,
+   "weekend": 265,
+   "minChildren": null,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "45 min party room",
+   "playAccess": "60 or 120 min jumping",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "BOUNCE website, checked Dec 2026. It shows one price list for Dubai and does not say if branches differ; VAT not stated. Minimum spend AED 1,150.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null,
+   "minSpend": 1150
+  },
+  {
+   "id": "air-maniax-arabian-center-silver",
+   "venueId": "air-maniax-arabian-center",
+   "name": "Silver",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 103,
+   "weekend": 129,
+   "minChildren": null,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "not stated",
+   "playAccess": "60 min jumping",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": 2,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "2 non-jumping adults free",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Air Maniax website, checked Dec 2026. Minimum number, VAT and cake rules not stated.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "air-maniax-arabian-center-gold",
+   "venueId": "air-maniax-arabian-center",
+   "name": "Gold",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 135,
+   "weekend": 169,
+   "minChildren": null,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "not stated",
+   "playAccess": "60 min jumping",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": 2,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "2 non-jumping adults free",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Air Maniax website, checked Dec 2026. Minimum number, VAT and cake rules not stated.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "air-maniax-arabian-center-diamond",
+   "venueId": "air-maniax-arabian-center",
+   "name": "Diamond",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 167,
+   "weekend": 209,
+   "minChildren": null,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "not stated",
+   "playAccess": "90 min jumping",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": 4,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "4 non-jumping adults free",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Air Maniax website, checked Dec 2026. Minimum number, VAT and cake rules not stated.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "air-maniax-arabian-center-platinum",
+   "venueId": "air-maniax-arabian-center",
+   "name": "Platinum",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 231,
+   "weekend": 289,
+   "minChildren": null,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "not stated",
+   "playAccess": "90 min jumping",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": 4,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "4 non-jumping adults free",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Air Maniax website, checked Dec 2026. Minimum number, VAT and cake rules not stated.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "air-maniax-mercato-silver",
+   "venueId": "air-maniax-mercato",
+   "name": "Silver",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 103,
+   "weekend": 129,
+   "minChildren": null,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "not stated",
+   "playAccess": "60 min jumping",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": 2,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "2 non-jumping adults free",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Air Maniax website, checked Dec 2026. Minimum number, VAT and cake rules not stated.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "air-maniax-mercato-gold",
+   "venueId": "air-maniax-mercato",
+   "name": "Gold",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 135,
+   "weekend": 169,
+   "minChildren": null,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "not stated",
+   "playAccess": "60 min jumping",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": 2,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "2 non-jumping adults free",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Air Maniax website, checked Dec 2026. Minimum number, VAT and cake rules not stated.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "air-maniax-nad-al-sheba-silver",
+   "venueId": "air-maniax-nad-al-sheba",
+   "name": "Silver",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 103,
+   "weekend": 129,
+   "minChildren": null,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "not stated",
+   "playAccess": "60 min jumping",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": 2,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "2 non-jumping adults free",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Air Maniax website, checked Dec 2026. Minimum number, VAT and cake rules not stated.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "air-maniax-nad-al-sheba-gold",
+   "venueId": "air-maniax-nad-al-sheba",
+   "name": "Gold",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 135,
+   "weekend": 169,
+   "minChildren": null,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "not stated",
+   "playAccess": "60 min jumping",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": 2,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "2 non-jumping adults free",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Air Maniax website, checked Dec 2026. Minimum number, VAT and cake rules not stated.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "cheeky-umm-suqeim-spectacular",
+   "venueId": "cheeky-umm-suqeim",
+   "name": "Spectacular",
+   "ageMin": 2,
+   "ageMax": 8,
+   "priceType": "per_child",
+   "weekday": 125,
+   "weekend": 159,
+   "minChildren": 15,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "add_5",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "art"
+   ],
+   "partyTime": "2 hours, room 1 hour",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Booking and listing sites (Hafla, Kidzapp), not the venue's own page. Prices may differ by branch.",
+   "status": "secondary_source_only",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 2,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "cheeky-umm-suqeim-raz-ma-tazz",
+   "venueId": "cheeky-umm-suqeim",
+   "name": "Raz-Ma-Tazz",
+   "ageMin": 2,
+   "ageMax": 8,
+   "priceType": "per_child",
+   "weekday": 169,
+   "weekend": 199,
+   "minChildren": 15,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "add_5",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "art"
+   ],
+   "partyTime": "2 hours, room 1 hour",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Booking and listing sites (Hafla, Kidzapp), not the venue's own page. Prices may differ by branch.",
+   "status": "secondary_source_only",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 2,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "cheeky-umm-suqeim-themed",
+   "venueId": "cheeky-umm-suqeim",
+   "name": "Themed",
+   "ageMin": 2,
+   "ageMax": 8,
+   "priceType": "per_child",
+   "weekday": 210,
+   "weekend": 250,
+   "minChildren": 15,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "add_5",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "art"
+   ],
+   "partyTime": "2 hours, room 1 hour",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Booking and listing sites (Hafla, Kidzapp), not the venue's own page. Prices may differ by branch.",
+   "status": "secondary_source_only",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 2,
+   "heightMinCm": null,
+   "partyRoom": true,
    "parentSeating": null
   }
  ],
