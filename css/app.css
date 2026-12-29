@@ -90,6 +90,17 @@ a{color:var(--deep)}a.btn{text-decoration:none}a.btn:not(.sec){color:#fff}.brand
 .photo.slim{height:44px;font-size:12px}.facts{display:grid;gap:2px}.facts b{font-weight:600;color:var(--navy)}
 header{flex-wrap:wrap}.invlink{font-weight:600;text-decoration:none;border:1px solid var(--lav);background:#fff;border-radius:999px;padding:8px 14px}
 .rows small{color:var(--muted)}.total{position:static}
-#v-invite button:not(.picks button){min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--deep);color:#fff;font-weight:600}
+#v-invite button:not(.picks button,.strip button){min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--deep);color:#fff;font-weight:600}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.actions button{flex:1}
 
+.chips.tight{gap:6px}.act-tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}.act-tag .i{width:16px;height:16px}
+.ill{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:84px;border-radius:14px;flex:none}.ill div{display:flex;gap:14px}.ill .i{width:34px;height:34px}.ill span{font-size:11px;color:var(--muted)}.ill.big{height:150px}.ill.big .i{width:52px;height:52px}
+.photo.big{height:200px}.gallery{display:flex;gap:8px;overflow-x:auto;margin-top:8px}.gallery .photo{min-width:140px}
+.vcard{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}.vcard h3{margin:0}.vcard .i{width:16px;height:16px;vertical-align:-3px}
+.pkg .photo{height:84px}.stack>*+*{margin-top:12px}ul.plain{margin:4px 0;padding-left:18px}
+.step input{width:64px;min-height:44px;text-align:center;border:1px solid var(--line);border-radius:14px;font:600 16px Inter,system-ui}
+.chip small{color:var(--muted);font-weight:400}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}#v-invite .strip button{flex:none;width:76px;min-height:108px;padding:0 0 4px;border-radius:12px;border:2px solid var(--line);background-size:cover;display:flex;align-items:flex-end;justify-content:center;font:600 11px/1.2 Inter,system-ui;text-shadow:0 1px 3px #000,0 0 2px #000}#v-invite .strip button[aria-pressed=true]{border:3px solid var(--deep)}
+#v-feedback label.check{display:flex}#v-feedback label.check input{width:22px;min-height:22px;margin:0}
+.vcard .ill .i{width:34px;height:34px}.act .btn,.actions .btn{white-space:nowrap}.actions .btn .i{width:18px;height:18px}.actions button.btn{color:#fff}.actions button.btn.sec{color:var(--deep)}.actions button.btn.on{color:#14603f}.actions .save{color:var(--muted)}.actions .save[aria-pressed=true]{color:#c2463f}
+#v-invite .strip button{color:#fff;background-size:185%;background-position:top center}

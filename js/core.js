@@ -1,6 +1,6 @@
 // Shared rules: cost arithmetic and data checks. Used by the app, the admin page and the tests.
 (function(root){
-const NAMES={play:"Games and play",jump:"Trampoline",action:"Missions and adventure",art:"Art and craft",science:"Science",spa:"Spa and glam"};
+const NAMES={play:"Games and play",jump:"Trampoline and jumping",action:"Adventure and missions",art:"Arts and crafts",science:"Science and discovery",spa:"Spa and glamour",softplay:"Soft play",gaming:"Gaming",character:"Character entertainment",sport:"Sports and outdoor"};
 const ITEMS={meal:"Children's food",drinks:"Drinks",host:"Party host",decor:"Decoration",cake:"Cake",face:"Face painting",show:"Entertainer or character",bags:"Party bags and gifts"};
 const CATEGORIES=[["base","Base package"],["allowance","Guests included"],["children","Additional children"],["adults","Additional adults"],["adultFood","Adult food"],["meal","Children's food"],["drinks","Drinks"],["cake","Cake"],["decor","Decorations"],["bags","Gifts and party bags"],["extras","Optional extras"],["tax","Taxes and charges"]];
 const STATUS={venue_confirmed:["inc","Venue confirmed"],verified_from_official_source:["inc","Checked on official source"],published_unconfirmed:["unk","Published, not confirmed"],secondary_source_only:["unk","Secondary source only"],requires_confirmation:["unk","Requires confirmation"],conflicting_information:["exc","Conflicting information"],historical_or_expired:["exc","Old or expired"],founder_estimate_not_for_publication:["exc","Private estimate"]};
