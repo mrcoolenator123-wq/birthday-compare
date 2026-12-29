@@ -73,7 +73,7 @@ const query=(o={})=>({date:S.f.date,kids:+S.f.kids||1,adults:+S.f.adults||0,adul
 const money=c=>!c?"Not offered that day":(c.unknown.length?"From ":"")+aed(c.total);
 const listed=p=>{const a=[p.weekday,p.weekend].filter(x=>x!=null);return`${aed(Math.min(...a))} ${p.priceType==="package"?`for ${p.minChildren} children`:"per child"}`};
 const minimum=p=>p.minChildren>1?`${p.minChildren} children`:"not stated";
-const duration=p=>p.durationHours?`${p.durationHours} hours`:"not stated";
+const duration=p=>p.durationHours?`${p.durationHours} ${p.durationHours===1?"hour":"hours"}`:"not stated";
 const limits=p=>[`Ages ${ages(p)}`,p.heightMinCm?`height ${p.heightMinCm} cm or more`:"height limits not stated",p.outsideFood===false?"no outside food":"",p.weekend==null?"Mon–Thu only":"",p.weekday==null?"Fri–Sun only":""].filter(Boolean).join(" · ");
 const img=(x,c="")=>`<div class="photo ${c}"><img src="${esc(x.src)}" alt="${esc(x.alt)}" loading="lazy" decoding="async"></div>`;
 const photoOf=p=>{const x=V[p.venueId].photos?.[0];return x?img(x):noPhoto()};
@@ -83,7 +83,7 @@ const cmpBtn=id=>{const on=S.cmp.includes(id),full=!on&&S.cmp.length>=4;return`<
 const back=(h,t)=>`<a class="back" href="#${h}">${ico("back")}${t}</a>`;
 const KEY_ITEMS=["meal","host","decor","bags","cake","show","face","drinks"];
 const inclusions=p=>{const l=KEY_ITEMS.filter(k=>p.items[k]?.[0]==="inc");return l.length?`<div class="chips tight">${l.slice(0,4).map(k=>`<span class="tag inc">${ico("check")}${ITEMS[k]}</span>`).join("")}${l.length>4?`<span class="muted">+${l.length-4} more</span>`:""}</div>`:'<span class="muted">Inclusions not recorded</span>'};
-const keyTags=p=>`<div class="chips tight"><span class="tag sample">${ico("age")}${ages(p)==="not stated"?"Age not stated":"Ages "+ages(p)}</span><span class="tag sample">${ico("clock")}${p.durationHours?p.durationHours+" hours":"Duration not stated"}</span>${p.weekend==null?'<span class="tag unk">Mon–Thu only</span>':p.weekday==null?'<span class="tag unk">Fri–Sun only</span>':""}</div>`;
+const keyTags=p=>`<div class="chips tight"><span class="tag sample">${ico("age")}${ages(p)==="not stated"?"Age not stated":"Ages "+ages(p)}</span><span class="tag sample">${ico("clock")}${p.durationHours?p.durationHours+(p.durationHours===1?" hour":" hours"):"Duration not stated"}</span>${p.weekend==null?'<span class="tag unk">Mon–Thu only</span>':p.weekday==null?'<span class="tag unk">Fri–Sun only</span>':""}</div>`;
 function pkg(p,why,more){const v=V[p.venueId],q=query(),c=cost(p,q),over=c&&+S.f.budget&&c.total>+S.f.budget;
  return`<article class="card pkg" style="border-top:4px solid ${cat(p.activities[0])[0]}">${photoOf(p)}<div class="head"><div><h3><a class="plainlink" href="#package/${p.id}">${esc(p.name)}</a></h3><div class="muted">${esc(v.name)} · ${esc(v.area)}${away(v)}</div></div>${saveBtn("p",p.id)}</div>
  ${keyTags(p)}
