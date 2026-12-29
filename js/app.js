@@ -264,7 +264,7 @@ cost:()=>{const q=S.calc,p=kg(q.id);
  <h2 class="hi">${ico("alert")}Assumptions</h2><div class="card"><ul class="plain"><li>Prices are ${DEMO?"made up":`marked “${STATUS[p.status][1]}”`}.</li><li>${p.vat==="add_5"?"5% VAT is added.":p.vat==="not_stated"?"VAT is not stated and is not in the total.":"VAT is assumed to be included."}</li><li>Anything marked unknown is <b>not</b> in the total and is not free.</li><li>Deposits, cancellation fees and public holiday pricing are not included.</li></ul><p><button class="btn small sec" data-pkg="${p.id}">${ico("eye")}See package details</button></p></div>`},
 saved:()=>list(false),list:()=>list(true),
 ideas:()=>`${back("home","Home")}<h1>Build a party idea</h1><div class="lead"><p class="muted">Tell us about your child and see packages that match.</p><figure>${photo("party")}<figcaption>Illustrative image</figcaption></figure></div><div class="card stack"><div class="two">${inp("Child's age","idea","age")}${inp("Children","idea","kids")}</div>
- <div class="two">${inp("Budget (AED)","idea","budget")}${sel("How long?","idea","len",[["any","A few hours is fine"],["full","Full-day play"]])}</div>
+ <div class="two">${inp("Budget (AED)","idea","budget")}${sel("How long?","idea","len",[["any","Any length"],["full","Full day only"]])}</div>
  <details class="multi" ${S.multi?"open":""}><summary><span><b>Interests</b><small>${S.idea.love.length?esc(S.idea.love.join(", ")):"Surprise me. Pick as many as you like"}</small></span></summary>${chips("idea","love",uniq([...THEMES,"Space","Dinosaur","Superhero","Princess","Football","Gaming","Art"]).map(x=>[x,x]))}</details>
  <div>${lbl("Preferred activities")}${chips("idea","acts",ACTS.map(a=>[a,NAMES[a]]))}</div>
   <div class="two">${sel("Indoor / outdoor","idea","setting",[["","Either"],["Indoor","Indoor"],["Outdoor","Outdoor"]])}${sel("Boy or girl? (optional)","idea","who",[["","Skip"],["girl","Girl"],["boy","Boy"]])}</div></div>${nearBox()}<div id="res">${ideas()}</div>`,
@@ -272,19 +272,23 @@ about:()=>`${back("home","Home")}<h1>How we treat information</h1><div class="ca
 invite:()=>"",feedback:()=>""};
 const replay=()=>`<button class="btn sec" data-intro>${ico("eye")}Replay intro</button>`;
 function ideas(){const i=S.idea,kids=Math.max(1,+i.kids||1),f={...blank(),age:i.age,kids,budget:i.budget,full:i.len==="full",acts:i.acts,setting:i.setting,date:S.f.date};
- const all=matches(f).filter(x=>!x.over&&!x.far),listed_=x=>i.love.filter(l=>x.p.themes.includes(l)).length,found=onePerVenue([...all].sort((a,b)=>listed_(b)-listed_(a))).slice(0,3);
- if(!found.length)return`<div class="card">${empty}<p>Nothing in our list matches all of that. Try a higher budget, a bigger distance or fewer activities.</p></div>`;
+ const all=matches(f).filter(x=>!x.over&&!x.far),listed_=x=>i.love.filter(l=>x.p.themes.includes(l)).length,seen=new Set(),list=[...all].sort((a,b)=>listed_(b)-listed_(a)).filter(x=>{const k=x.p.venueId+!!x.p.fullDay;return !seen.has(k)&&seen.add(k)});
+ // Any length keeps full-day packages in, and puts one among the first three when one fits.
+ const day_=list.findIndex(x=>x.p.fullDay);if(day_>2)list.splice(2,0,...list.splice(day_,1));
+ const key=JSON.stringify([i,here?.area,here?.at,radius]);if(key!==S.ideaKey){S.ideaKey=key;S.ideaN=3}
+ const found=list.slice(0,S.ideaN),left=list.length-found.length;
+ if(!list.length)return`<div class="card">${empty}<p>Nothing in our list matches all of that. Try a higher budget, a bigger distance or fewer activities.</p></div>`;
  const general={play:["Jungle","Space"],jump:["Trampoline","Superhero"],action:["Laser tag","Secret agent"],art:["Art studio","Unicorn"],science:["Space","Dinosaur"],spa:["Spa","Princess"],"":+i.age<6?["Jungle","Dinosaur","Unicorn"]:["Gaming","Superhero","Dance party"]};
  const lean=i.who==="girl"?["Princess","Unicorn","Barbie","Dance party","Art studio","Flower tea","Spa"]:i.who==="boy"?["Superhero","Dinosaur","Football","Lego","Minecraft","Avengers","Secret agent","Laser tag"]:[];
  const order=a=>[...a].sort((x,y)=>lean.includes(y)-lean.includes(x));
- return`<h2>${found.length} matching idea${found.length>1?"s":""}</h2><p class="muted">These match what you entered. They are not ranked as best.</p>${grid(found.map((x,n)=>{const p=x.p,v=V[p.venueId],own=order(p.themes),g=order(general[i.acts[0]]||general[""]),theme=i.love.find(l=>p.themes.includes(l))||i.love[n%i.love.length]||own[n%own.length]||g[n%g.length],why=[];
+ return`<h2>${list.length} matching idea${list.length>1?"s":""}</h2><p class="muted">Showing ${found.length}. These match what you entered. They are not ranked as best.</p>${grid(found.map((x,n)=>{const p=x.p,v=V[p.venueId],own=order(p.themes),g=order(general[i.acts[0]]||general[""]),theme=i.love.find(l=>p.themes.includes(l))||i.love[n%i.love.length]||own[n%own.length]||g[n%g.length],why=[];
   why.push(p.themes.includes(theme)?`Lists a ${theme} theme.`:`${theme} isn't a listed theme here, so ask if they can do it.`);
   if(i.age)why.push(p.ageMin!=null||p.ageMax!=null?`Age ${i.age} is within its listed ages ${ages(p)}.`:"Age limits aren't stated, so ask.");
   const hit=i.acts.filter(a=>p.activities.includes(a));if(hit.length)why.push(`Has ${hit.map(a=>NAMES[a].toLowerCase()).join(" and ")}.`);
   if(here&&km(v)!=null)why.push(`In ${v.area}, about ${Math.max(1,Math.round(km(v)))} km from ${here_()}.`);
   if(+i.budget)why.push(`${x.c.unknown.length?"From ":""}${aed(x.c.total)} for ${kids} children is within ${aed(i.budget)}${x.c.unknown.length?", before unknown costs":""}.`);
   if(x.unsure.length)why.push(`Not recorded: ${x.unsure.join(", ")}.`);
-  return`<div><div class="match"><b>${esc(theme)} party</b><ul class="plain">${why.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>${pkgFor(p,f)}</div>`}))}`}
+  return`<div><div class="match"><b>${esc(theme.replace(/ party$/i,""))} party${p.fullDay?" · Full-day play":""}</b><ul class="plain">${why.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>${pkgFor(p,f)}</div>`}))}${left?`<button type="button" class="btn sec wide" data-ideas>Show ${Math.min(3,left)} more (${left} left)</button>`:""}`}
 function pkgFor(p,f){const keep=S.f;S.f=f;const h=pkg(p);S.f=keep;return h}
 const calcQ=()=>({...S.calc,kids:Math.max(1,Math.floor(+S.calc.kids)||1),adults:Math.max(0,Math.floor(+S.calc.adults)||0),other:Math.max(0,+S.calc.other||0)});
 function summary(){const q=calcQ(),p=kg(q.id),c=cost(p,q),past=q.date<new Date().toLocaleDateString("en-CA");
@@ -375,6 +379,7 @@ $("all").addEventListener("click",()=>{const l=load();l.length?copy(l.join("\n\n
 $("send").addEventListener("click",()=>{const l=load();if(!l.length){$("msg").textContent="Save your answers first.";return}const text=l.join("\n\n");
  if(navigator.share)navigator.share({title:`${UI.brand.name} feedback`,text}).catch(()=>{});else copy(text,"Copied. Paste it into a message.")});
 count();picks();
+document.addEventListener("click",e=>{if(!e.target.closest("[data-ideas]"))return;const y=scrollY;S.ideaN+=3;$("res").innerHTML=ideas();UI.hydrate();scrollTo(0,y)});
 document.addEventListener("toggle",e=>{if(e.target.classList?.contains("multi"))S.multi=e.target.open},true);
 Invite.init(Object.values(V).map(v=>({name:v.name,area:v.area})));
 addEventListener("hashchange",()=>{route();if(S.view==="feedback"){picks();count()}});route();
