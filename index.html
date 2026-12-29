@@ -35,7 +35,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-size:14px;font-weight:600;paddi
 summary{font-weight:600;cursor:pointer;padding:6px 0;color:var(--accent)}details>*+*{margin-top:12px}.chk{font-size:14px}
 </style>
 <h1>What will the party really cost?</h1>
-<p class="note"><b>Test version 8.</b> Prices come from venue brochures and websites (Dec 2026) and aren't confirmed with venues. Check before booking.</p>
+<p class="note"><b>Test version 9.</b> Prices come from venue brochures and websites (Dec 2026) and aren't confirmed with venues. Check before booking.</p>
 <form id="brief" class="box grid">
 <label class="full">Party date<input type="date" id="date" value="2027-02-06" required></label>
 <label>Child's age<input type="number" id="age" min="1" max="13" value="6" required></label>
@@ -211,7 +211,7 @@ function copy(text,msg){
 const ART={Dinosaur:["🦕","#2f7d4f"],Jungle:["🐒","#4d7c0f"],Princess:["👑","#b0306f"],Superhero:["⚡","#1d4ed8"],Unicorn:["🦄","#7c3aed"],Barbie:["🎀","#db2777"],Lego:["🏎️","#c2410c"],Minecraft:["⛏️","#3f6212"],Avengers:["🛡️","#991b1b"],Football:["⚽","#166534"],"Secret agent":["🕵️","#111827"],Rockstar:["🎸","#581c87"],"Flower tea":["🌸","#9d4e7c"],Spa:["💅","#be185d"],Art:["🎨","#0f766e"],Space:["🚀","#1e1b6b"],"Building blocks":["🧱","#c2410c"],"":["🎉","#c02672"]};
 const F="'Baloo 2',system-ui,sans-serif";
 const slug=t=>t==="Lego"||t==="Building blocks"?"blocks":t.toLowerCase();
-const PICS={Dinosaur:3,Jungle:2,Princess:4,Superhero:2,Unicorn:2,Football:2,Space:2,"Building blocks":1,Lego:1},COLOURS=[["Original",null],["Blue","#0b5aa8"],["Green","#1f6b2a"],["Purple","#6a1b9a"],["Pink","#c2306f"],["Red","#9e1b32"],["Teal","#0f7c7c"],["Orange","#b85c00"]];
+const PICS={Dinosaur:5,Jungle:2,Princess:6,Superhero:2,Unicorn:2,Football:2,Space:2,"Building blocks":1,Lego:1},COLOURS=[["Original",null],["Blue","#0b5aa8"],["Green","#1f6b2a"],["Purple","#6a1b9a"],["Pink","#c2306f"],["Red","#9e1b32"],["Teal","#0f7c7c"],["Orange","#b85c00"]];
 let design=1,colour=null,ink="#ffffff";
 const INKS=[["White","#ffffff"],["Gold","#ffd23f"],["Pink","#ff7ac3"],["Sky blue","#6fe3ff"],["Lime","#b8f24a"],["Red","#e8233a"],["Navy","#14215c"]];
 function inkPicker(){const box=$("inks");box.textContent="";INKS.forEach(([label,c])=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label",label+" letters");b.setAttribute("aria-pressed",ink===c);b.style.background=c;
