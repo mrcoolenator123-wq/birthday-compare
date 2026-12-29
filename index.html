@@ -16,6 +16,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body)}
 main{max-width:560px;margin:auto;padding:16px}h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.picks{display:flex;flex-wrap:wrap;gap:8px}.picks button{width:48px;height:48px;padding:0;margin:0;border:2px solid #ccc;border-radius:10px;background-size:cover;background-position:top}.picks button.d{width:60px;height:84px}.picks button[aria-pressed="true"]{border:4px solid #111;box-shadow:0 0 0 2px #fff inset}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 </head>
@@ -34,7 +35,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-size:14px;font-weight:600;paddi
 summary{font-weight:600;cursor:pointer;padding:6px 0;color:var(--accent)}details>*+*{margin-top:12px}.chk{font-size:14px}
 </style>
 <h1>What will the party really cost?</h1>
-<p class="note"><b>Test version 5.</b> Prices come from venue brochures and websites (Dec 2026) and aren't confirmed with venues. Check before booking.</p>
+<p class="note"><b>Test version 6.</b> Prices come from venue brochures and websites (Dec 2026) and aren't confirmed with venues. Check before booking.</p>
 <form id="brief" class="box grid">
 <label class="full">Party date<input type="date" id="date" value="2027-02-06" required></label>
 <label>Child's age<input type="number" id="age" min="1" max="13" value="6" required></label>
@@ -77,7 +78,8 @@ summary{font-weight:600;cursor:pointer;padding:6px 0;color:var(--accent)}details
 <label class="full">Date<input type="date" id="idate" value="2027-02-06"></label>
 <label class="full">Venue<input id="ivenue" maxlength="50" placeholder="Venue and mall"></label>
 <label class="full">RSVP line<input id="irsvp" maxlength="50" placeholder="RSVP: name and number"></label>
-<label class="full">Background picture (optional)<input type="file" id="iphoto" accept="image/*"></label>
+<div class="full" id="artbox" hidden><p class="small">Picture</p><div class="picks" id="designs"></div><p class="small">Background colour</p><div class="picks" id="colours"></div></div>
+<label class="full">Or your own picture (optional)<input type="file" id="iphoto" accept="image/*"></label>
 </div>
 <p class="small">For artwork like a 3D poster: copy the prompt, make a picture in an AI image app, then add it above.</p>
 <p><button type="button" id="prompt">Copy artwork prompt</button></p>
@@ -205,6 +207,28 @@ function copy(text,msg){
 }
 const ART={Dinosaur:["🦕","#2f7d4f"],Jungle:["🐒","#4d7c0f"],Princess:["👑","#b0306f"],Superhero:["⚡","#1d4ed8"],Unicorn:["🦄","#7c3aed"],Barbie:["🎀","#db2777"],Lego:["🏎️","#c2410c"],Minecraft:["⛏️","#3f6212"],Avengers:["🛡️","#991b1b"],Football:["⚽","#166534"],"Secret agent":["🕵️","#111827"],Rockstar:["🎸","#581c87"],"Flower tea":["🌸","#9d4e7c"],Spa:["💅","#be185d"],Art:["🎨","#0f766e"],"":["🎉","#c02672"]};
 const F="'Baloo 2',system-ui,sans-serif";
+const PICS={Dinosaur:3,Jungle:2},COLOURS=[["Original",null],["Blue","#0b5aa8"],["Green","#1f6b2a"],["Purple","#6a1b9a"],["Red","#9e1b32"],["Teal","#0f7c7c"],["Orange","#b85c00"]];
+let design=1,colour=null;
+function pickers(){const th=$("itheme").value,n=PICS[th]||0;$("artbox").hidden=!n;if(!n)return;
+ const make=(box,list)=>{box.textContent="";list.forEach(([label,on,set,style,cls])=>{const b=document.createElement("button");b.type="button";b.className=cls;b.setAttribute("aria-label",label);b.setAttribute("aria-pressed",on);Object.assign(b.style,style);
+  b.addEventListener("click",()=>{set();pickers();if(!$("card").hidden)drawCard()});box.append(b)})};
+ make($("designs"),Array.from({length:n},(_,i)=>["Picture "+(i+1),design===i+1,()=>{design=i+1},{backgroundImage:`url(art/${th.toLowerCase()}-${i+1}.jpg)`},"d"]));
+ make($("colours"),COLOURS.map(([label,c])=>[label,colour===c,()=>{colour=c},{background:c||"linear-gradient(135deg,#1f6b2a,#0b5aa8,#6a1b9a)"},""]))}
+// Repaints only the plain backdrop: spreads out from the middle while colours change smoothly, so artwork edges stop it.
+function recolour(g,hex){const W=1080,H=1520,y0=430,h=H-y0,im=g.getImageData(0,y0,W,h),d=im.data,src=new Uint8ClampedArray(d),t=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+ const lum=(a,i)=>.3*a[i]+.59*a[i+1]+.11*a[i+2],tl=.3*t[0]+.59*t[1]+.11*t[2];
+ const chroma=i=>{const s=src[i]+src[i+1]+src[i+2]+30;return[(src[i]+10)/s,(src[i+1]+10)/s]};
+ const seen=new Uint8Array(W*h),q=new Int32Array(W*h),ref=[];let n=0,k=0;
+ for(let y=0;y<h;y++){ref.push(chroma((y*W+540)*4));if(y>250&&y<h-60){seen[y*W+540]=1;q[n++]=y*W+540}}
+ while(k<n){const p=q[k++],x=p%W,y=(p/W)|0,i=p*4;
+  for(const o of [x>0?-1:0,x<W-1?1:0,y>0?-W:0,y<h-1?W:0]){const m=p+o;if(!o||seen[m])continue;const j=m*4;
+   if(Math.abs(src[i]-src[j])+Math.abs(src[i+1]-src[j+1])+Math.abs(src[i+2]-src[j+2])>24)continue;
+   const c=chroma(j),r=ref[(m/W)|0];if(Math.hypot(c[0]-r[0],c[1]-r[1])>.22)continue;seen[m]=1;q[n++]=m}}
+ const base=lum(src,((h/2|0)*W+540)*4)||1;
+ for(let p=0;p<W*h;p++){const x=p%W,y=(p/W)|0;let a=0;for(const o of [0,-3,3,-3*W,3*W])a+=seen[p+o]||0;a=a/5*Math.min(1,y/160);if(!a)continue;
+  const i=p*4,f=Math.min(1.6,Math.max(.45,lum(src,i)/base))*Math.min(1.15,Math.max(.6,base/tl));
+  for(let c=0;c<3;c++)d[i+c]=src[i+c]*(1-a)+Math.min(255,t[c]*f)*a}
+ g.putImageData(im,0,y0)}
 async function drawCard(){
  try{await document.fonts.load("700 80px 'Baloo 2'")}catch(e){}
  const c=$("card"),g=c.getContext("2d"),th=$("itheme").value,[icon,col]=ART[th],W=1080,H=1520;
@@ -214,9 +238,11 @@ async function drawCard(){
  const solid=(t,y,size,face,side,depth)=>{g.font=`700 ${size}px ${F}`;g.textAlign="center";g.lineJoin="round";g.lineWidth=22;g.strokeStyle=side;
   for(let i=depth;i>=0;i-=3)g.strokeText(t,540,y+i,940);g.fillStyle=face;g.fillText(t,540,y,940)};
  const file=$("iphoto").files[0];let photo=null;
+ const art=!file&&PICS[th];
+ if(art)try{photo=await createImageBitmap(await (await fetch(`art/${th.toLowerCase()}-${design}.jpg`)).blob())}catch(e){$("pmsg").textContent="Couldn't load that picture. Check your connection."}
  if(file)try{photo=await createImageBitmap(file)}catch(e){$("pmsg").textContent="Couldn't read that picture. Try a JPG or PNG."}
  if(photo){const k=Math.max(W/photo.width,H/photo.height);g.drawImage(photo,(W-photo.width*k)/2,(H-photo.height*k)/2,photo.width*k,photo.height*k);
-  g.fillStyle=grad(250,H,"rgba(8,12,40,0)","rgba(8,12,40,.92)");g.fillRect(0,0,W,H)}
+  if(art){if(colour)recolour(g,colour)}else{g.fillStyle=grad(250,H,"rgba(8,12,40,0)","rgba(8,12,40,.92)");g.fillRect(0,0,W,H)}}
  else{g.fillStyle=grad(0,H,col,"#0b1030");g.fillRect(0,0,W,H);
   for(let i=0;i<14;i++){g.save();g.translate(540,520);g.rotate(i*Math.PI/7);g.fillStyle="rgba(255,255,255,.05)";g.beginPath();g.moveTo(0,0);g.lineTo(1300,-110);g.lineTo(1300,110);g.fill();g.restore()}
   const balloon=(x,y,r,k)=>{g.strokeStyle="rgba(255,255,255,.6)";g.lineWidth=3;g.beginPath();g.moveTo(x,y+r*1.2);g.quadraticCurveTo(x+30,y+r*2,x-10,y+r*2.8);g.stroke();
@@ -226,25 +252,27 @@ async function drawCard(){
   text(icon,540,390,250,"#fff")}
  const brick=(x,y,w,k)=>{for(let i=0;i<Math.floor(w/55);i++)box(x+12+i*55,y-18,34,26,8,k);box(x,y,w,75,12,k);box(x,y+55,w,20,8,"rgba(0,0,0,.2)")};
  if(th==="Lego"){brick(20,1420,170,"#e53935");brick(890,1420,170,"#1e88e5");brick(75,1335,110,"#fdd835")}
- g.shadowColor="rgba(0,0,0,.5)";g.shadowBlur=18;
+ const low=art&&photo,o=(n)=>{g.setTransform(1,0,0,1,0,low?n:0)};
+ g.shadowColor="rgba(0,0,0,.5)";g.shadowBlur=18;o(95);
  text("YOU'RE INVITED TO",540,505,56,"#fff");g.shadowBlur=0;
  const name=($("iname").value.trim()||"Our star").toUpperCase(),n=+$("iage").value,
   ord=n+(n%10===1&&n!==11?"ST":n%10===2&&n!==12?"ND":n%10===3&&n!==13?"RD":"TH");
- solid(name+"'S",660,170,"#fff","#14215c",18);
- box(105,725,870,175,40,"#c98a00");box(105,710,870,175,40,grad(710,885,"#ffe35c","#ffc21a"));
+ o(90);solid(name+"'S",660,170,"#fff","#14215c",18);
+ o(85);box(105,725,870,175,40,"#c98a00");box(105,710,870,175,40,grad(710,885,"#ffe35c","#ffc21a"));
  text(ord+" BIRTHDAY",540,835,112,"#14215c",820);
- box(285,865,510,85,24,grad(865,950,"#ff5a4f","#c41f2b"));text(th?th.toUpperCase()+" PARTY":"CELEBRATION",540,925,48,"#fff",470);
- g.shadowColor="#c56bff";g.shadowBlur=35;box(55,1000,970,260,40,"rgba(14,22,70,.94)");g.strokeStyle="#8fb4ff";g.lineWidth=5;g.stroke();g.shadowBlur=0;
+ o(70);box(285,865,510,85,24,grad(865,950,"#ff5a4f","#c41f2b"));text(th?th.toUpperCase()+" PARTY":"CELEBRATION",540,925,48,"#fff",470);
+ o(65);g.shadowColor="#c56bff";g.shadowBlur=35;box(55,1000,970,260,40,"rgba(14,22,70,.94)");g.strokeStyle="#8fb4ff";g.lineWidth=5;g.stroke();g.shadowBlur=0;
  const d=$("idate").value,day=d?new Date(d+"T12:00"):null,time=t=>t?new Date("2000-01-01T"+t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}):"";
  const [place,...rest]=$("ivenue").value.split(",");
  const cols=[["📅",day?day.toLocaleDateString("en-GB",{weekday:"long"}).toUpperCase()+",":"",day?day.toLocaleDateString("en-GB",{day:"numeric",month:"long"}).toUpperCase():""],
   ["🕒",time($("itime").value)+($("iend").value?" –":""),time($("iend").value)],["📍",place.trim().toUpperCase(),rest.join(",").trim()]];
  cols.forEach((t,i)=>{const x=218+i*322;text(t[0],x,1085,62,"#ffd23f");text(t[1],x,1160,40,"#fff",290);text(t[2],x,1215,i===2?32:40,"#fff",290);
   if(i){g.fillStyle="rgba(255,255,255,.35)";g.fillRect(x-162,1045,3,175)}});
- const r=$("irsvp").value.trim();
+ o(15);const r=$("irsvp").value.trim();
  if(r){box(110,1310,860,115,55,grad(1310,1425,"#ffdf4d","#ffb01f"));text(r,540,1383,48,"#14215c",790)}
- c.hidden=false;$("sendcard").hidden=false;
+ g.setTransform(1,0,0,1,0,0);c.hidden=false;$("sendcard").hidden=false;
 }
+$("itheme").addEventListener("change",()=>{design=1;colour=null;pickers()});
 $("prompt").addEventListener("click",()=>{const t=`Glossy 3D cartoon poster background for a child's ${$("itheme").value||"colourful"} birthday party at an indoor play park. Neon lights, slides, ball pit, balloons, vivid colours. Portrait 2:3. No text, logos, brands or known characters. Put the action in the top third and keep the lower two thirds simple and dark.`;
  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$("pmsg").textContent="Prompt copied."}).catch(()=>{$("pmsg").textContent=t})});
 $("make").addEventListener("click",drawCard);
@@ -252,7 +280,7 @@ $("sendcard").addEventListener("click",()=>$("card").toBlob(b=>{const f=new File
  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(()=>{});
  else{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="invite.png";a.click()}}));
 $("results").addEventListener("click",e=>{const b=e.target.closest(".use");if(!b)return;
- $("ivenue").value=b.dataset.v;$("idate").value=$("date").value;$("iage").value=$("age").value;$("itheme").value=$("theme").value;$("iname").scrollIntoView({block:"center"})});
+ $("ivenue").value=b.dataset.v;$("idate").value=$("date").value;$("iage").value=$("age").value;$("itheme").value=$("theme").value;design=1;colour=null;pickers();$("iname").scrollIntoView({block:"center"})});
 $("brief").addEventListener("submit",e=>{e.preventDefault();render();$("head").scrollIntoView()});
 $("brief").addEventListener("change",render);
 $("share").addEventListener("click",()=>{const send=t=>navigator.share?navigator.share({text:t}).catch(()=>{}):copy(t,"Copied.");send("Birthday options (TEST, unconfirmed prices)\n"+shown.map((o,i)=>`${i+1}. ${o.v.venue+" "+o.v.pack}: ${o.ask.length?"at least":"about"} ${aed(o.total)}`).join("\n"));});
@@ -273,7 +301,7 @@ Activities: ${picked("act").join(", ")||"any"}
 Extras: ${picked("add").join(", ")||"none"}`);
  memory=list;let msg="Saved. The form is ready for the next parent.";
  try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){msg="Couldn't save on this phone. Copy all answers before closing."}
- $("brief").reset();["iname","ivenue","irsvp","iphoto"].forEach(i=>$(i).value="");$("card").hidden=$("sendcard").hidden=true;["pick","sure","missing","last"].forEach(i=>{const e=$(i);e.tagName==="SELECT"?e.selectedIndex=0:e.value=""});
+ $("brief").reset();["iname","ivenue","irsvp","iphoto"].forEach(i=>$(i).value="");design=1;colour=null;pickers();$("card").hidden=$("sendcard").hidden=true;["pick","sure","missing","last"].forEach(i=>{const e=$(i);e.tagName==="SELECT"?e.selectedIndex=0:e.value=""});
  start=Date.now();$("out").hidden=true;render();count();$("msg").textContent=msg;
 });
 $("all").addEventListener("click",()=>{const l=load();l.length?copy(l.join("\n\n"),"Copied all answers."):$("msg").textContent="No answers saved yet."});
