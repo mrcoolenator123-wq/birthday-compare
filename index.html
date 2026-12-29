@@ -46,7 +46,7 @@ summary{font-weight:600;cursor:pointer;padding:6px 0;color:var(--accent)}details
 <details class="full"><summary>Customise: extras, cake, area, time</summary>
 <fieldset><legend>Must have</legend><div class="grid"><label class="chk"><input type="checkbox" id="add-meal" class="add" value="meal">Kids' meal</label><label class="chk"><input type="checkbox" id="add-host" class="add" value="host">Party host</label><label class="chk"><input type="checkbox" id="add-decor" class="add" value="decor">Decoration</label><label class="chk"><input type="checkbox" id="add-face" class="add" value="face">Face painting</label><label class="chk"><input type="checkbox" id="add-show" class="add" value="show">Entertainer or character</label><label class="chk"><input type="checkbox" id="add-bags" class="add" value="bags">Party bags</label></div></fieldset>
 <div class="grid">
-<label>Area<select id="area"><option value="any">Anywhere</option><option>Ibn Battuta Mall</option><option>Festival City</option><option>Motor City</option><option>Al Barsha South</option></select></label>
+<fieldset class="full"><legend>Areas (choose any, none means anywhere)</legend><div class="grid"><label class="chk"><input type="checkbox" id="area-0" class="area" value="Ibn Battuta Mall">Ibn Battuta Mall</label><label class="chk"><input type="checkbox" id="area-1" class="area" value="Festival City">Festival City</label><label class="chk"><input type="checkbox" id="area-2" class="area" value="Motor City">Motor City</label><label class="chk"><input type="checkbox" id="area-3" class="area" value="Al Barsha South">Al Barsha South</label></div></fieldset>
 <label>Play access<select id="play"><option value="any">Any length</option><option value="full">Full day</option></select></label>
 <label class="full">Theme<select id="theme"><option value="">No preference</option><option>Dinosaur</option><option>Jungle</option><option>Princess</option><option>Superhero</option><option>Unicorn</option><option>Barbie</option><option>Lego</option><option>Minecraft</option><option>Avengers</option><option>Football</option><option>Secret agent</option><option>Rockstar</option><option>Flower tea</option><option>Spa</option><option>Art</option></select></label>
 <label>Cake<select id="cakeBy"><option value="venue">Venue's or undecided</option><option value="own">Our own</option></select></label>
@@ -181,9 +181,9 @@ function cost(v,q){
 }
 const cap=t=>t[0].toUpperCase()+t.slice(1);
 function render(){
- const q={date:$("date").value,adults:+$("adults").value,adultFood:$("adultFood").value,theme:$("theme").value,age:+$("age").value,kids:+$("kids").value,budget:+$("budget").value,area:$("area").value,play:$("play").value,cakeBy:$("cakeBy").value,foodBy:$("foodBy").value,acts:picked("act"),add:picked("add")};
+ const q={date:$("date").value,adults:+$("adults").value,adultFood:$("adultFood").value,theme:$("theme").value,age:+$("age").value,kids:+$("kids").value,budget:+$("budget").value,areas:picked("area"),play:$("play").value,cakeBy:$("cakeBy").value,foodBy:$("foodBy").value,acts:picked("act"),add:picked("add")};
  if(!q.date||!q.kids||!q.age)return;
- const all=V.filter(v=>(q.play!=="full"||v.full)&&q.age>=v.ages[0]&&q.age<=v.ages[1]&&(q.area==="any"||v.area===q.area)&&(q.foodBy!=="own"||v.ownFood!==false)&&(!q.acts.length||q.acts.some(a=>v.acts.includes(a)))).map(v=>cost(v,q)).filter(Boolean);
+ const all=V.filter(v=>(q.play!=="full"||v.full)&&q.age>=v.ages[0]&&q.age<=v.ages[1]&&(!q.areas.length||q.areas.includes(v.area))&&(q.foodBy!=="own"||v.ownFood!==false)&&(!q.acts.length||q.acts.some(a=>v.acts.includes(a)))).map(v=>cost(v,q)).filter(Boolean);
  all.sort((a,b)=>(b.total<=q.budget)-(a.total<=q.budget)||(b.v.themes||[]).includes(q.theme)-(a.v.themes||[]).includes(q.theme)||b.hit.length-a.hit.length||a.ask.length-b.ask.length||a.total-b.total);
  const seen=new Set();shown=all.filter(o=>!seen.has(o.v.venue)&&seen.add(o.v.venue)).slice(0,3);
  $("head").textContent=shown.length?`Your options (${shown.length})`:"Nothing matches all of that";
@@ -267,6 +267,7 @@ Cost clarity: ${$("sure").value}/5
 Missing: ${$("missing").value}
 Last party: ${$("last").value}
 Minutes: ${Math.round((Date.now()-start)/60000)}
+Areas: ${picked("area").join(", ")||"anywhere"}
 Brief: age ${$("age").value}, ${$("kids").value} children, budget ${$("budget").value}, play ${$("play").value}, adults ${$("adults").value} (food ${$("adultFood").value}), theme ${$("theme").value||"any"}, cake ${$("cakeBy").value}, food ${$("foodBy").value}
 Activities: ${picked("act").join(", ")||"any"}
 Extras: ${picked("add").join(", ")||"none"}`);
