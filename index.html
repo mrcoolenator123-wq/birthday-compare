@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Party Compare</title>
-<meta name="theme-color" content="#c02672">
+<meta name="theme-color" content="#080a1f">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <style>
@@ -18,7 +18,7 @@ main{max-width:560px;margin:auto;padding:16px}h1,h2,h3{font-family:var(--display
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .picks{display:flex;flex-wrap:wrap;gap:8px}.picks button{width:48px;height:48px;padding:0;margin:0;border:2px solid #ccc;border-radius:10px;background-size:cover;background-position:top}.picks button.d{width:60px;height:84px}.picks button[aria-pressed="true"]{border:4px solid #111;box-shadow:0 0 0 2px #fff inset}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Chewy&family=Fredoka:wght@700&family=Lilita+One&family=Luckiest+Guy&family=Pacifico&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Outfit:wght@400;600;700&family=Chewy&family=Fredoka:wght@700&family=Lilita+One&family=Luckiest+Guy&family=Pacifico&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
 <main>
@@ -43,14 +43,16 @@ summary{font-weight:600;cursor:pointer;padding:6px 0;color:var(--accent)}details
 .row b{font:700 19px var(--display)}
 </style>
 <a class="back" href="#home" id="back" hidden>← Home</a>
-<p class="note"><b>Test version 13.</b> Prices come from venue brochures and websites (Dec 2026) and aren't confirmed with venues. Check before booking.</p>
+<p class="note"><b>Test version 14.</b> Prices come from venue brochures and websites (Dec 2026) and aren't confirmed with venues. Check before booking.</p>
 <div id="v-home" class="view">
-<h1>Plan the birthday</h1>
+<p class="kicker">Dubai · Kids' parties</p>
+<h1 class="hero">Plan the birthday</h1>
+<p class="lead">Compare venues, see the costs and send the invite.</p>
 <nav class="tiles">
-<a class="tile" href="#venues" style="background:#1d4ed8"><span>🏰</span><b>Explore venues</b>What each place offers</a>
-<a class="tile" href="#compare" style="background:#0f766e"><span>🧮</span><b>Compare and budget</b>Three options with costs</a>
-<a class="tile" href="#invite" style="background:#7c3aed"><span>💌</span><b>Make an invite</b>Pick a picture and share</a>
-<div class="tile" style="background:#6b7280"><span>✨</span><b>Build a party idea</b>Coming next</div>
+<a class="tile" href="#venues"style="--pic:url(art/blocks-1.jpg)"><b>Explore venues</b><small>What each place offers</small></a>
+<a class="tile" href="#compare"style="--pic:url(art/space-2.jpg)"><b>Compare and budget</b><small>Three options with costs</small></a>
+<a class="tile" href="#invite"style="--pic:url(art/princess-6.jpg)"><b>Make an invite</b><small>Pick a picture and share</small></a>
+<div class="tile soon" style="--pic:url(art/gaming-6.jpg)"><b>Build a party idea</b><small>Coming next</small></div>
 </nav>
 <a class="row" href="#feedback"><b>Tell us what you think</b></a>
 </div>
@@ -99,7 +101,7 @@ summary{font-weight:600;cursor:pointer;padding:6px 0;color:var(--accent)}details
 <div class="grid">
 <label>Child's first name<input id="iname" maxlength="20" autocomplete="off"></label>
 <label>Turning<input type="number" id="iage" min="1" max="13" value="6"></label>
-<label>Theme<select id="itheme"><option value="">Confetti</option><option>Gaming</option><option>Laser tag</option><option>Dinosaur</option><option>Jungle</option><option>Princess</option><option>Superhero</option><option>Unicorn</option><option>Barbie</option><option>Lego</option><option>Minecraft</option><option>Avengers</option><option>Football</option><option>Space</option><option>Building blocks</option><option>Secret agent</option><option>Rockstar</option><option>Flower tea</option><option>Spa</option><option>Art</option></select></label>
+<label>Theme<select id="itheme"><option value="">Confetti</option><option>Gaming</option><option>Laser tag</option><option>Trampoline</option><option>Dance party</option><option>Art studio</option><option>Dinosaur</option><option>Jungle</option><option>Princess</option><option>Superhero</option><option>Unicorn</option><option>Barbie</option><option>Lego</option><option>Minecraft</option><option>Avengers</option><option>Football</option><option>Space</option><option>Building blocks</option><option>Secret agent</option><option>Rockstar</option><option>Flower tea</option><option>Spa</option><option>Art</option></select></label>
 <label>Start time<input type="time" id="itime" value="16:00"></label>
 <label>End time<input type="time" id="iend" value="18:00"></label>
 <label class="full">Date<input type="date" id="idate" value="2027-02-06"></label>
@@ -240,10 +242,10 @@ function copy(text,msg){
  const out=$("out");const fallback=()=>{out.hidden=false;out.value=text;out.select();$("msg").textContent="Press and hold the text below to copy it."};
  navigator.clipboard?navigator.clipboard.writeText(text).then(()=>{$("msg").textContent=msg}).catch(fallback):fallback();
 }
-const ART={"Laser tag":["🎯","#2a1670"],Gaming:["🎮","#2a1670"],Dinosaur:["🦕","#2f7d4f"],Jungle:["🐒","#4d7c0f"],Princess:["👑","#b0306f"],Superhero:["⚡","#1d4ed8"],Unicorn:["🦄","#7c3aed"],Barbie:["🎀","#db2777"],Lego:["🏎️","#c2410c"],Minecraft:["⛏️","#3f6212"],Avengers:["🛡️","#991b1b"],Football:["⚽","#166534"],"Secret agent":["🕵️","#111827"],Rockstar:["🎸","#581c87"],"Flower tea":["🌸","#9d4e7c"],Spa:["💅","#be185d"],Art:["🎨","#0f766e"],Space:["🚀","#1e1b6b"],"Building blocks":["🧱","#c2410c"],"":["🎉","#c02672"]};
+const ART={Trampoline:["🤸","#1e1b6b"],"Dance party":["🪩","#4c1d95"],"Art studio":["🎨","#3b0a75"],"Laser tag":["🎯","#2a1670"],Gaming:["🎮","#2a1670"],Dinosaur:["🦕","#2f7d4f"],Jungle:["🐒","#4d7c0f"],Princess:["👑","#b0306f"],Superhero:["⚡","#1d4ed8"],Unicorn:["🦄","#7c3aed"],Barbie:["🎀","#db2777"],Lego:["🏎️","#c2410c"],Minecraft:["⛏️","#3f6212"],Avengers:["🛡️","#991b1b"],Football:["⚽","#166534"],"Secret agent":["🕵️","#111827"],Rockstar:["🎸","#581c87"],"Flower tea":["🌸","#9d4e7c"],Spa:["💅","#be185d"],Art:["🎨","#0f766e"],Space:["🚀","#1e1b6b"],"Building blocks":["🧱","#c2410c"],"":["🎉","#c02672"]};
 const F="'Baloo 2',system-ui,sans-serif";
-const slug=t=>t==="Lego"||t==="Building blocks"?"blocks":t.toLowerCase().replace(/ /g,"-");
-const PICS={"Laser tag":1,Gaming:6,Dinosaur:5,Jungle:2,Princess:6,Superhero:3,Unicorn:2,Football:2,Space:2,"Building blocks":1,Lego:1},COLOURS=[["Original",null],["Blue","#0b5aa8"],["Green","#1f6b2a"],["Purple","#6a1b9a"],["Pink","#c2306f"],["Red","#9e1b32"],["Teal","#0f7c7c"],["Orange","#b85c00"]];
+const slug=t=>t==="Lego"||t==="Building blocks"?"blocks":t==="Art"?"art-studio":t.toLowerCase().replace(/ /g,"-");
+const PICS={Trampoline:1,"Dance party":1,"Art studio":2,Art:2,"Laser tag":1,Gaming:6,Dinosaur:5,Jungle:2,Princess:6,Superhero:3,Unicorn:2,Football:2,Space:2,"Building blocks":1,Lego:1},COLOURS=[["Original",null],["Blue","#0b5aa8"],["Green","#1f6b2a"],["Purple","#6a1b9a"],["Pink","#c2306f"],["Red","#9e1b32"],["Teal","#0f7c7c"],["Orange","#b85c00"]];
 let design=1,colour=null,ink="#ffffff";
 const INKS=[["White","#ffffff"],["Gold","#ffd23f"],["Pink","#ff7ac3"],["Sky blue","#6fe3ff"],["Lime","#b8f24a"],["Red","#e8233a"],["Navy","#14215c"]];
 function inkPicker(){const box=$("inks");box.textContent="";INKS.forEach(([label,c])=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label",label+" letters");b.setAttribute("aria-pressed",ink===c);b.style.background=c;
@@ -381,5 +383,29 @@ function route(){const [page,arg]=location.hash.slice(1).split("/");const name=$
 $("vage").addEventListener("change",venueList);$("showall").addEventListener("click",()=>{only=null;render()});
 document.querySelector('a.tile[href="#compare"]').addEventListener("click",()=>{only=null;render()});addEventListener("hashchange",route);route();
 </script>
+<style>
+/* neon night theme, taken from the party artwork */
+:root,:root[data-theme=light],:root:not([data-theme=light]){color-scheme:dark;--bg:#080a1f;--card:#141845;--ink:#f3f4ff;--muted:#a9b0dd;--line:rgba(140,160,255,.24);--accent:#ff5fd2;--soft:rgba(90,220,255,.08);--display:'Outfit',system-ui,sans-serif;--body:'Outfit',system-ui,sans-serif}
+html{background:var(--bg)}
+body{background:radial-gradient(520px 380px at 0% 0%,rgba(72,92,255,.34),transparent 70%),radial-gradient(480px 420px at 100% 22%,rgba(214,40,190,.24),transparent 70%),var(--bg);background-attachment:fixed;min-height:100vh}
+h1,h2,h3{letter-spacing:-.01em}
+.note{background:var(--soft);border:1px solid rgba(110,225,255,.3);border-radius:14px;color:#cfeeff;font-size:13px}
+.box,.ticket,.row{background:linear-gradient(160deg,rgba(62,72,160,.34),rgba(20,24,69,.72));border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(10px)}
+.ticket{border-top:2px solid #6fe3ff}
+.total{background:linear-gradient(90deg,#8ee7ff,#ff8be0);-webkit-background-clip:text;background-clip:text;color:transparent}
+input,select,textarea{background:rgba(8,10,31,.75);border-radius:12px;padding:11px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#6fe3ff;box-shadow:0 0 0 3px rgba(111,227,255,.22)}
+button{background:linear-gradient(95deg,#6d3bff,#d9269b);color:#fff;border-radius:999px;box-shadow:0 6px 22px rgba(160,50,230,.45)}
+.picks button{border-radius:12px;box-shadow:none;border-color:var(--line)}.picks button[aria-pressed="true"]{border:3px solid #6fe3ff;box-shadow:0 0 14px #6fe3ff}
+summary,.back{color:#8ee7ff}.over{color:#ff8be0}:focus-visible{outline-color:#6fe3ff}
+.kicker{margin:20px 0 4px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8ee7ff}
+.hero{font-size:38px;background:linear-gradient(90deg,#fff 20%,#9fdcff 60%,#ff9be3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:0 0 4px;color:var(--muted)}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:200px;padding:14px;border-radius:22px;overflow:hidden;border:1px solid rgba(150,170,255,.4);box-shadow:0 10px 28px rgba(0,0,0,.45);
+ background:linear-gradient(180deg,rgba(8,10,31,0) 35%,rgba(8,10,31,.96) 78%),var(--pic) top center/cover,#141845}
+.tile b{margin:0 0 2px;font-size:18px}.tile small{font-size:13px;color:#c5cbf5}
+.tile.soon{filter:saturate(.45) brightness(.75)}
+a.tile:active,a.row:active{transform:scale(.98)}
+</style>
 </body>
 </html>
