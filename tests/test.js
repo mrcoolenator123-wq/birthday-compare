@@ -12,4 +12,6 @@ for(const p of d.packages)for(const date of ["2027-02-06","2027-02-08"]){const c
 assert(C.validate({venues:[],packages:[{...pk(d.packages[0].id),weekday:0}]}).length>0);
 assert.deepStrictEqual(C.validate(require("../data/demo.json")),[]);
 assert(!d.demo&&!d.packages.some(p=>/demo/i.test(p.name+p.source)),"demo records must stay out of venues.json");
+const places=require("../data/places.json");
+for(const v of d.venues)assert(v.home||places.cities.find(c=>c.id===v.city)?.areas[v.area],`${v.name}: area "${v.area}" is not in places.json`);
 console.log(`OK: ${d.venues.length} venues, ${d.packages.length} packages`);

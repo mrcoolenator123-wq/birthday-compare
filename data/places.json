@@ -1,0 +1,404 @@
+{
+ "note": "Area points are approximate centres, so distances are a guide. Add a city here, with its areas, and give its venues the same city id.",
+ "cities": [
+  {
+   "id": "dubai",
+   "name": "Dubai",
+   "country": "United Arab Emirates",
+   "center": [
+    25.14,
+    55.25
+   ],
+   "areas": {
+    "Abu Hail": [
+     25.284,
+     55.329
+    ],
+    "Academic City": [
+     25.118,
+     55.415
+    ],
+    "Al Badaa": [
+     25.219,
+     55.265
+    ],
+    "Al Baraha": [
+     25.281,
+     55.319
+    ],
+    "Al Barari": [
+     25.1,
+     55.325
+    ],
+    "Al Barsha": [
+     25.108,
+     55.2
+    ],
+    "Al Barsha South": [
+     25.07,
+     55.232
+    ],
+    "Al Furjan": [
+     25.025,
+     55.145
+    ],
+    "Al Garhoud": [
+     25.243,
+     55.348
+    ],
+    "Al Hudaiba": [
+     25.24,
+     55.275
+    ],
+    "Al Jaddaf": [
+     25.222,
+     55.332
+    ],
+    "Al Jafiliya": [
+     25.236,
+     55.285
+    ],
+    "Al Karama": [
+     25.245,
+     55.303
+    ],
+    "Al Khawaneej": [
+     25.24,
+     55.475
+    ],
+    "Al Mamzar": [
+     25.299,
+     55.344
+    ],
+    "Al Manara": [
+     25.148,
+     55.213
+    ],
+    "Al Mankhool": [
+     25.25,
+     55.29
+    ],
+    "Al Mizhar": [
+     25.237,
+     55.434
+    ],
+    "Al Muraqqabat": [
+     25.266,
+     55.329
+    ],
+    "Al Muteena": [
+     25.275,
+     55.325
+    ],
+    "Al Nahda": [
+     25.292,
+     55.377
+    ],
+    "Al Qusais": [
+     25.28,
+     55.385
+    ],
+    "Al Quoz": [
+     25.15,
+     55.232
+    ],
+    "Al Rashidiya": [
+     25.228,
+     55.39
+    ],
+    "Al Rigga": [
+     25.262,
+     55.322
+    ],
+    "Al Safa": [
+     25.18,
+     55.24
+    ],
+    "Al Satwa": [
+     25.222,
+     55.275
+    ],
+    "Al Sufouh": [
+     25.11,
+     55.17
+    ],
+    "Al Twar": [
+     25.265,
+     55.373
+    ],
+    "Al Warqa": [
+     25.19,
+     55.41
+    ],
+    "Al Wasl": [
+     25.2,
+     55.255
+    ],
+    "Arabian Ranches": [
+     25.052,
+     55.27
+    ],
+    "Arjan": [
+     25.058,
+     55.243
+    ],
+    "Barsha Heights": [
+     25.097,
+     55.175
+    ],
+    "Bluewaters": [
+     25.08,
+     55.122
+    ],
+    "Bur Dubai": [
+     25.255,
+     55.297
+    ],
+    "Business Bay": [
+     25.185,
+     55.272
+    ],
+    "City Walk": [
+     25.207,
+     55.263
+    ],
+    "Culture Village": [
+     25.23,
+     55.34
+    ],
+    "DAMAC Hills": [
+     25.027,
+     55.253
+    ],
+    "DIFC": [
+     25.212,
+     55.281
+    ],
+    "Deira": [
+     25.27,
+     55.32
+    ],
+    "Discovery Gardens": [
+     25.04,
+     55.138
+    ],
+    "Downtown Dubai": [
+     25.196,
+     55.278
+    ],
+    "Dubai Creek Harbour": [
+     25.198,
+     55.35
+    ],
+    "Dubai Hills": [
+     25.103,
+     55.24
+    ],
+    "Dubai Investments Park": [
+     24.985,
+     55.175
+    ],
+    "Dubai Marina": [
+     25.08,
+     55.14
+    ],
+    "Dubai Parks": [
+     24.92,
+     55.008
+    ],
+    "Dubai South": [
+     24.89,
+     55.16
+    ],
+    "Dubai Sports City": [
+     25.04,
+     55.22
+    ],
+    "Dubai Studio City": [
+     25.04,
+     55.245
+    ],
+    "Dubailand": [
+     25.09,
+     55.35
+    ],
+    "Emirates Hills": [
+     25.068,
+     55.165
+    ],
+    "Expo City": [
+     24.962,
+     55.148
+    ],
+    "Festival City": [
+     25.222,
+     55.352
+    ],
+    "Green Community": [
+     25.003,
+     55.16
+    ],
+    "Hor Al Anz": [
+     25.277,
+     55.34
+    ],
+    "Ibn Battuta Mall": [
+     25.044,
+     55.118
+    ],
+    "International City": [
+     25.165,
+     55.405
+    ],
+    "Jebel Ali": [
+     25.01,
+     55.11
+    ],
+    "Jumeirah": [
+     25.216,
+     55.252
+    ],
+    "Jumeirah Beach Residence": [
+     25.077,
+     55.133
+    ],
+    "Jumeirah Golf Estates": [
+     25.018,
+     55.2
+    ],
+    "Jumeirah Islands": [
+     25.058,
+     55.155
+    ],
+    "Jumeirah Lake Towers": [
+     25.07,
+     55.143
+    ],
+    "Jumeirah Park": [
+     25.047,
+     55.155
+    ],
+    "Jumeirah Village Circle": [
+     25.06,
+     55.21
+    ],
+    "Jumeirah Village Triangle": [
+     25.046,
+     55.188
+    ],
+    "Knowledge Park": [
+     25.102,
+     55.162
+    ],
+    "La Mer": [
+     25.228,
+     55.254
+    ],
+    "Liwan": [
+     25.115,
+     55.375
+    ],
+    "Media City": [
+     25.094,
+     55.155
+    ],
+    "Meydan": [
+     25.158,
+     55.3
+    ],
+    "Mirdif": [
+     25.218,
+     55.42
+    ],
+    "Motor City": [
+     25.046,
+     55.238
+    ],
+    "Mudon": [
+     25.022,
+     55.27
+    ],
+    "Muhaisnah": [
+     25.275,
+     55.42
+    ],
+    "Nad Al Hamar": [
+     25.2,
+     55.38
+    ],
+    "Nad Al Sheba": [
+     25.155,
+     55.345
+    ],
+    "Oud Metha": [
+     25.238,
+     55.314
+    ],
+    "Palm Jumeirah": [
+     25.113,
+     55.138
+    ],
+    "Port Saeed": [
+     25.25,
+     55.335
+    ],
+    "Ras Al Khor": [
+     25.175,
+     55.35
+    ],
+    "Remraam": [
+     25.0,
+     55.25
+    ],
+    "Silicon Oasis": [
+     25.122,
+     55.385
+    ],
+    "Sheikh Zayed Road": [
+     25.215,
+     55.278
+    ],
+    "The Greens": [
+     25.095,
+     55.17
+    ],
+    "The Meadows": [
+     25.063,
+     55.16
+    ],
+    "The Springs": [
+     25.063,
+     55.188
+    ],
+    "The Sustainable City": [
+     25.025,
+     55.275
+    ],
+    "The Villa": [
+     25.075,
+     55.35
+    ],
+    "Town Square": [
+     25.005,
+     55.29
+    ],
+    "Umm Hurair": [
+     25.244,
+     55.32
+    ],
+    "Umm Ramool": [
+     25.232,
+     55.365
+    ],
+    "Umm Suqeim": [
+     25.16,
+     55.215
+    ],
+    "Zabeel": [
+     25.225,
+     55.3
+    ]
+   }
+  }
+ ]
+}

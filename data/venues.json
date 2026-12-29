@@ -16,7 +16,8 @@
    "status": "published_unconfirmed",
    "collected": "2026-12",
    "lastVerified": null,
-   "sourceId": "src-1"
+   "sourceId": "src-1",
+   "city": "dubai"
   },
   {
    "id": "x-strike",
@@ -32,7 +33,8 @@
    "status": "published_unconfirmed",
    "collected": "2026-12",
    "lastVerified": null,
-   "sourceId": "src-2"
+   "sourceId": "src-2",
+   "city": "dubai"
   },
   {
    "id": "woo-hoo",
@@ -48,7 +50,8 @@
    "status": "published_unconfirmed",
    "collected": "2026-12",
    "lastVerified": null,
-   "sourceId": "src-2"
+   "sourceId": "src-2",
+   "city": "dubai"
   },
   {
    "id": "dare",
@@ -64,7 +67,8 @@
    "status": "published_unconfirmed",
    "collected": "2026-12",
    "lastVerified": null,
-   "sourceId": "src-2"
+   "sourceId": "src-2",
+   "city": "dubai"
   },
   {
    "id": "air-maniax",
@@ -80,7 +84,8 @@
    "status": "published_unconfirmed",
    "collected": "2026-12",
    "lastVerified": null,
-   "sourceId": "src-3"
+   "sourceId": "src-3",
+   "city": "dubai"
   },
   {
    "id": "inflatable-giant",
@@ -96,7 +101,8 @@
    "status": "published_unconfirmed",
    "collected": "2026-12",
    "lastVerified": null,
-   "sourceId": "src-3"
+   "sourceId": "src-3",
+   "city": "dubai"
   },
   {
    "id": "like-bricks",
@@ -112,7 +118,8 @@
    "status": "published_unconfirmed",
    "collected": "2026-12",
    "lastVerified": null,
-   "sourceId": "src-4"
+   "sourceId": "src-4",
+   "city": "dubai"
   },
   {
    "id": "zamania",
@@ -128,7 +135,8 @@
    "status": "published_unconfirmed",
    "collected": "2026-12",
    "lastVerified": null,
-   "sourceId": "src-5"
+   "sourceId": "src-5",
+   "city": "dubai"
   },
   {
    "id": "olioli",
@@ -149,7 +157,8 @@
     "play",
     "science",
     "art"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "kids-hq",
@@ -168,7 +177,8 @@
    "priceNote": null,
    "activities": [
     "play"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "kids-zone",
@@ -188,7 +198,8 @@
    "activities": [
     "play",
     "art"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "bounce-al-quoz",
@@ -207,7 +218,8 @@
    "priceNote": null,
    "activities": [
     "jump"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "bounce-x-festival-city",
@@ -226,7 +238,8 @@
    "priceNote": null,
    "activities": [
     "jump"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "bounce-mini-springs",
@@ -245,7 +258,8 @@
    "priceNote": "Toddler branch. Its own party prices were not published on the page we checked.",
    "activities": [
     "jump"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "bounce-mini-motor-city",
@@ -264,7 +278,8 @@
    "priceNote": "Toddler branch. Its own party prices were not published on the page we checked.",
    "activities": [
     "jump"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "air-maniax-arabian-center",
@@ -283,7 +298,8 @@
    "priceNote": null,
    "activities": [
     "jump"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "air-maniax-mercato",
@@ -302,7 +318,8 @@
    "priceNote": null,
    "activities": [
     "jump"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "air-maniax-nad-al-sheba",
@@ -321,7 +338,8 @@
    "priceNote": null,
    "activities": [
     "jump"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "air-maniax-al-quoz",
@@ -340,7 +358,8 @@
    "priceNote": "Its website showed packages from AED 231; listing sites show from AED 119. Ask the branch.",
    "activities": [
     "jump"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "cheeky-umm-suqeim",
@@ -360,7 +379,8 @@
    "activities": [
     "play",
     "art"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "cheeky-arabian-ranches",
@@ -379,7 +399,8 @@
    "priceNote": "Listed from about AED 125 per child Mon\u2013Thu across branches. Confirm this branch's price.",
    "activities": [
     "play"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "cheeky-mirdif-hills",
@@ -398,7 +419,8 @@
    "priceNote": "Listed from about AED 125 per child Mon\u2013Thu across branches. Confirm this branch's price.",
    "activities": [
     "play"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "dubai-aquarium",
@@ -417,7 +439,8 @@
    "priceNote": null,
    "activities": [
     "science"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "legoland",
@@ -436,7 +459,8 @@
    "priceNote": null,
    "activities": [
     "play"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "dubai-parks",
@@ -455,7 +479,8 @@
    "priceNote": "From AED 290 per person, minimum 10 guests. Ages 3\u201314.",
    "activities": [
     "play"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "trampo-nakheel",
@@ -475,7 +500,8 @@
    "activities": [
     "jump",
     "softplay"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "trampo-dubai-mall",
@@ -494,7 +520,8 @@
    "priceNote": null,
    "activities": [
     "jump"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "adventure-parx",
@@ -514,7 +541,8 @@
    "activities": [
     "play",
     "action"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "splash-n-party",
@@ -533,7 +561,8 @@
    "priceNote": "Listed from AED 89 per child Mon\u2013Thu, minimum 10. Water play, 1 hour 45 minutes.",
    "activities": [
     "sport"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "kids-jungle",
@@ -552,7 +581,8 @@
    "priceNote": "Listed from AED 79 per child weekdays and AED 99 weekends; other pages show different prices.",
    "activities": [
     "play"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "x-park-jr",
@@ -571,7 +601,8 @@
    "priceNote": "AED 100 per child (ages 1\u201312). Food is charged separately.",
    "activities": [
     "play"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "kidzania",
@@ -590,7 +621,8 @@
    "priceNote": "Listed from AED 195. Package details not on the page we checked.",
    "activities": [
     "play"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "dubai-ice-rink",
@@ -609,7 +641,8 @@
    "priceNote": "Listed from AED 130.",
    "activities": [
     "sport"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "dubai-bowling",
@@ -628,7 +661,8 @@
    "priceNote": "Listed from AED 2,000 per party, at least 15 children.",
    "activities": [
     "sport"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "mcd-bur-dubai",
@@ -647,7 +681,8 @@
    "priceNote": null,
    "activities": [
     "play"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "mcd-jumeirah",
@@ -666,7 +701,8 @@
    "priceNote": null,
    "activities": [
     "play"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "mcd-muhaisnah",
@@ -685,7 +721,8 @@
    "priceNote": null,
    "activities": [
     "play"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "mcd-al-bustan",
@@ -704,7 +741,8 @@
    "priceNote": null,
    "activities": [
     "play"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "la-folie",
@@ -724,7 +762,8 @@
    "activities": [
     "character"
    ],
-   "home": true
+   "home": true,
+   "city": "dubai"
   },
   {
    "id": "swissotel-al-ghurair",
@@ -743,7 +782,8 @@
    "priceNote": "Hotel party from AED 150 per child: room for 3 hours and a kids' meal.",
    "activities": [
     "play"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "al-barari",
@@ -762,7 +802,8 @@
    "priceNote": "Listed from AED 149 per child Mon\u2013Thu (minimum 10); weekend packages differ.",
    "activities": [
     "play"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "fiafia-difc",
@@ -781,7 +822,8 @@
    "priceNote": "Listed at AED 150 per child, minimum 15, Mon\u2013Wed only. Ages 0\u20138.",
    "activities": [
     "play"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "splash-al-warqa",
@@ -800,7 +842,8 @@
    "priceNote": "Branch listed. Ask for its party price.",
    "activities": [
     "sport"
-   ]
+   ],
+   "city": "dubai"
   },
   {
    "id": "splash-dubai-hills",
@@ -819,7 +862,8 @@
    "priceNote": "Branch listed. Ask for its party price.",
    "activities": [
     "sport"
-   ]
+   ],
+   "city": "dubai"
   }
  ],
  "packages": [

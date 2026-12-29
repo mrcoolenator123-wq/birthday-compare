@@ -17,7 +17,7 @@ const blank=()=>({q:"",age:"",kids:15,adults:10,adultFood:false,budget:"",date:n
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 let saved=store(SKEY)||{p:[],v:[]};
 const NKEY=DEMO?"bp-notes-demo":"bp-notes",TKEY=DEMO?"bp-checklist-demo":"bp-checklist";let notes=store(NKEY)||{},done=store(TKEY)||{};
-const S={view:"home",id:null,f:blank(),cmp:(store(DEMO?"bp-compare-demo":"bp-compare")||[]).filter(kg).slice(0,4),calc:{id:(K.find(p=>p.weekend!=null&&p.weekday!=null)||K[0]).id,kids:15,adults:10,date:nextSat(),adultFood:false,add:[],other:0},idea:{age:6,love:"",acts:[],areas:[],setting:"",who:"",kids:15,budget:4000,len:"any"},diff:false,fo:false,shared:[]};
+const S={view:"home",id:null,f:blank(),cmp:(store(DEMO?"bp-compare-demo":"bp-compare")||[]).filter(kg).slice(0,4),calc:{id:(K.find(p=>p.weekend!=null&&p.weekday!=null)||K[0]).id,kids:15,adults:10,date:nextSat(),adultFood:false,add:[],other:0},idea:{age:6,love:[],acts:[],areas:[],setting:"",who:"",kids:15,budget:4000,len:"any"},diff:false,fo:false,shared:[]};
 const CAT={play:["#6344d6","#efeaff",'<circle cx="12" cy="12" r="8"/><path d="M12 4c3 3 3 13 0 16M4 12h16"/>'],
 jump:["#1a548a","#e8f4ff",'<circle cx="12" cy="5" r="2"/><path d="M12 8v5l-3 3M12 13l3 3M8 9l4 1 4-1M4 20h16"/>'],
 softplay:["#1a548a","#e8f4ff",'<rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/><circle cx="12" cy="7" r="4"/>'],
@@ -43,16 +43,37 @@ const catTiles=(attr,cls="")=>`<div class="ctiles ${cls}">${[...ACTS].sort((x,y)
 const unlisted=()=>Object.keys(PHOTO).filter(k=>!ACTS.includes(k));
 const empty=`<span class="empty">${UI.icon("search")}</span>`;
 const emptyPic=f=>`<figure class="emptypic">${photo(f)}<figcaption>Illustrative image</figcaption></figure>`;
-// Approximate centre of each area, so distances are a guide ("about"), not a route.
-const GEO={"Ibn Battuta Mall":[25.044,55.118],"Festival City":[25.222,55.352],"Motor City":[25.046,55.238],"Al Barsha South":[25.070,55.232],"Al Barsha":[25.108,55.200],"Al Quoz":[25.150,55.232],"Downtown Dubai":[25.196,55.278],"The Springs":[25.063,55.188],"Al Mizhar":[25.237,55.434],"Jumeirah":[25.216,55.252],"Nad Al Sheba":[25.155,55.345],"Umm Suqeim":[25.160,55.215],"Arabian Ranches":[25.052,55.270],"Mirdif":[25.218,55.420],"Silicon Oasis":[25.122,55.385],"Palm Jumeirah":[25.113,55.138],"Dubai Parks":[24.920,55.008],"Muhaisnah":[25.275,55.420],"Al Qusais":[25.280,55.385],"Al Barari":[25.100,55.325],"DIFC":[25.212,55.281],"Al Warqa":[25.190,55.410],"Dubai Hills":[25.103,55.240],"Al Safa":[25.180,55.240],"Dubai Marina":[25.080,55.140],"Deira":[25.270,55.320],"Bur Dubai":[25.255,55.297]};
-const PKEY="bp-near";let here=null;{const a=store(PKEY);if(GEO[a])here={at:GEO[a],area:a}}
-const km=v=>{const g=GEO[v.area];if(!here||!g)return null;const r=Math.PI/180,x=(g[1]-here.at[1])*r*Math.cos((g[0]+here.at[0])*r/2),y=(g[0]-here.at[0])*r;return Math.hypot(x,y)*6371};
+// Cities and areas come from data/places.json, so another city is a data change, not a code change.
+let PLACES={cities:[]};try{PLACES=await (await fetch("data/places.json")).json()}catch(e){}
+const PKEY="bp-near",kept=store(PKEY),was=kept&&typeof kept==="object"?kept:{area:kept||""};
+let cityId=PLACES.cities.some(c=>c.id===was.city)?was.city:PLACES.cities[0]?.id,radius=[0,5,10,20,30].includes(was.radius)?was.radius:10;
+const city=()=>PLACES.cities.find(c=>c.id===cityId)||{name:"",areas:{},center:[25.2,55.27]},GEO=()=>city().areas;
+let here=GEO()[was.area]?{at:GEO()[was.area],area:was.area}:null,pinned="";
+// Only the chosen area is kept on the phone; an exact location never is.
+const remember=()=>store(PKEY,{city:cityId,area:here?.area||"",radius});
+const km=v=>{const g=GEO()[v.area];if(!here||!g)return null;const r=Math.PI/180,x=(g[1]-here.at[1])*r*Math.cos((g[0]+here.at[0])*r/2),y=(g[0]-here.at[0])*r;return Math.hypot(x,y)*6371};
+const far=v=>!!(here&&radius&&!v.home&&!(km(v)<=radius));
 const away=v=>{const k=km(v);return k==null?"":` · <b>${k<1.5?"under 2 km":`about ${Math.round(k)} km`}</b>`};
-const nearBox=()=>`<div class="card near"><h3>${ico("pin")} Find venues near you</h3><button type="button" class="btn small" data-locate>${ico("pin")}Use my location</button><label class="field">or choose your area<select id="nearArea"><option value="">Choose an area</option>${Object.keys(GEO).sort().map(a=>`<option ${here?.area===a?"selected":""}>${a}</option>`).join("")}</select></label><p class="muted" id="nearmsg" role="status">${here?`Sorted from ${here.area||"your location"}. Straight-line distance, so driving is longer.`:"Your location stays on this phone and is not saved or sent."}</p>${here?'<button type="button" class="link" data-nowhere>Clear location</button>':""}</div>`;
+const here_=()=>here?.area||"your location";
+function nearBox(map){const counts={};for(const v of Object.values(V))counts[v.area]=(counts[v.area]||0)+1;
+ return`<div class="card near"><h3>${ico("pin")} Where are you?</h3>${PLACES.cities.length>1?`<label class="field">City<select id="nearCity">${opts(PLACES.cities.map(c=>[c.id,c.name]),cityId)}</select></label>`:""}
+ <div class="two"><label class="field">Area<select id="nearArea"><option value="">${here&&!here.area?"My location":`All of ${city().name}`}</option>${Object.keys(GEO()).sort().map(a=>`<option value="${esc(a)}" ${here?.area===a?"selected":""}>${esc(a)}${counts[a]?` (${counts[a]})`:""}</option>`).join("")}</select></label>
+ <label class="field">Distance<select id="nearKm">${opts([[5,"Within 5 km"],[10,"Within 10 km"],[20,"Within 20 km"],[30,"Within 30 km"],[0,"Any distance"]],radius)}</select></label></div>
+ <div class="nearact"><button type="button" class="btn small sec" data-locate>${ico("pin")}Use my location</button>${here?'<button type="button" class="link" data-nowhere>Clear</button>':""}</div>
+ ${map?`<div class="map" id="map" role="region" aria-label="Map of venues"></div><div id="pinned">${pinList()}</div>`:`<a class="link" href="#venues">${ico("pin")}See them on the map</a>`}
+ <p class="muted" id="nearmsg" role="status">${here?`Distances are rough, straight-line from ${esc(here_())} to each area.`:"Pick an area to see what is close by."} Your exact location is not saved.</p></div>`}
+const inArea=a=>Object.values(V).filter(v=>v.area===a);
+const pinList=()=>pinned&&inArea(pinned).length?`<div class="pinbox"><b>${esc(pinned)}</b>${inArea(pinned).map(v=>`<a href="#venue/${v.id}">${esc(v.name)} ${ico("next")}</a>`).join("")}${here?.area===pinned?"":`<button type="button" class="link" data-around="${esc(pinned)}">Search around ${esc(pinned)}</button>`}</div>`:"";
+function drawMap(){const el=$("map");if(!el||!window.TMap)return;
+ const pins=Object.keys(GEO()).map(a=>({label:a,at:GEO()[a],count:inArea(a).length})).filter(x=>x.count).map(x=>({...x,out:far(inArea(x.label)[0])}));
+ TMap.draw(el,{center:here?.at||city().center,you:here?.at,radius:here?radius:0,pins,onPin:a=>{pinned=a;$("pinned").innerHTML=pinList()}})}
 if(here)S.f.sort="near";
-function setHere(h){here=h;S.f.sort=h?"near":"match";store(PKEY,h?.area||"");keep()}
-document.addEventListener("change",e=>{if(e.target.id==="nearArea"){const a=e.target.value;setHere(a?{at:GEO[a],area:a}:null)}});
-document.addEventListener("click",e=>{const b=e.target.closest("[data-locate],[data-nowhere]");if(!b)return;if(b.hasAttribute("data-nowhere"))return setHere(null);
+function setHere(h){here=h;pinned="";S.f.sort=h?"near":"match";S.more=false;remember();keep()}
+document.addEventListener("change",e=>{const{id,value}=e.target;if(id==="nearArea")setHere(value?{at:GEO()[value],area:value}:null);
+ else if(id==="nearKm"){radius=+value;S.more=false;remember();keep()}else if(id==="nearCity"){cityId=value;setHere(null)}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-locate],[data-nowhere],[data-around],[data-more]");if(!b)return;const d=b.dataset;
+ if("more"in d){S.more=true;return keep()}
+ if("nowhere"in d)return setHere(null);if(d.around)return setHere({at:GEO()[d.around],area:d.around});
  const fail=()=>{const m=$("nearmsg");if(m)m.textContent="Couldn't get your location. Choose your area instead."};if(!navigator.geolocation)return fail();$("nearmsg").textContent="Finding you…";
  navigator.geolocation.getCurrentPosition(p=>setHere({at:[p.coords.latitude,p.coords.longitude]}),fail,{timeout:10000,maximumAge:600000})});
 const venueActs=id=>uniq([...packs(id).flatMap(p=>p.activities),...(V[id].activities||[])]);
@@ -76,7 +97,7 @@ const minimum=p=>p.minChildren>1?`${p.minChildren} children`:"not stated";
 const duration=p=>p.durationHours?`${p.durationHours} ${p.durationHours===1?"hour":"hours"}`:"not stated";
 const limits=p=>[`Ages ${ages(p)}`,p.heightMinCm?`height ${p.heightMinCm} cm or more`:"height limits not stated",p.outsideFood===false?"no outside food":"",p.weekend==null?"Mon–Thu only":"",p.weekday==null?"Fri–Sun only":""].filter(Boolean).join(" · ");
 const img=(x,c="")=>`<div class="photo ${c}"><img src="${esc(x.src)}" alt="${esc(x.alt)}" loading="lazy" decoding="async"></div>`;
-const photoOf=p=>{const x=V[p.venueId].photos?.[0];return x?img(x):noPhoto()};
+const photoOf=p=>{const x=V[p.venueId].photos?.[0];return x?img(x):""};
 const day=d=>isWeekend(d)?"Fri–Sun price":"Mon–Thu price";
 const saveBtn=(t,id,label)=>{const on=saved[t].includes(id);return`<button class="save" data-save="${t}:${id}" aria-pressed="${on}" aria-label="${on?"Remove from":"Add to"} shortlist">${ico("save")}${label?`<span>${on?"Saved":"Save"}</span>`:""}</button>`};
 const cmpBtn=id=>{const on=S.cmp.includes(id),full=!on&&S.cmp.length>=4;return`<button class="btn small ${on?"on":"sec"}" data-cmp="${id}" aria-pressed="${on}" ${full?"disabled":""}>${ico(on?"check":"compare")}${on?"Comparing":full?"4 selected":"Compare"}</button>`};
@@ -113,16 +134,17 @@ function matches(f){const out=[];
   if(f.ownCake&&p.outsideCake==null)unsure.push("outside cake");
   const c=cost(p,{date:f.date,kids:+f.kids||1,adults:+f.adults||0,adultFood:f.adultFood,add:f.add});if(!c)continue;
   const over=(+f.budget>0&&c.total>+f.budget)||(+f.perChild>0&&c.total/(+f.kids||1)>+f.perChild);if((+f.budget>0||+f.perChild>0)&&!over)m.push(c.unknown.length?"budget so far":"budget");
-  if(f.areas.includes(v.area))m.push("area");
-  out.push({p,c,m,unsure,over,far:f.areas.length&&!f.areas.includes(v.area)})}
+  if(here&&radius&&!v.home&&!far(v))m.push("distance");
+  out.push({p,c,m,unsure,over,far:far(v)})}
  const nm=x=>V[x.p.venueId].name,ar=x=>V[x.p.venueId].area;
  return out.sort(f.sort==="near"&&here?(a,b)=>(km(V[a.p.venueId])??999)-(km(V[b.p.venueId])??999)||a.c.total-b.c.total:f.sort==="cost"?(a,b)=>a.c.total-b.c.total:f.sort==="costd"?(a,b)=>b.c.total-a.c.total:f.sort==="area"?(a,b)=>ar(a).localeCompare(ar(b))||nm(a).localeCompare(nm(b))||a.c.total-b.c.total:(a,b)=>b.m.length-a.m.length||a.unsure.length-b.unsure.length||a.c.unknown.length-b.c.unknown.length||V[a.p.venueId].name.localeCompare(V[b.p.venueId].name)||a.c.total-b.c.total)}
 const onePerVenue=l=>{const seen=new Set();return l.filter(x=>!seen.has(x.p.venueId)&&seen.add(x.p.venueId))};
 function results(){const all=matches(S.f),card=x=>pkg(x.p,[x.m.length?`Matches your ${x.m.join(", ")}.`:"",x.unsure.length?`Not recorded yet, so ask: ${x.unsure.join(", ")}.`:""].join(" ").trim(),all.filter(y=>y.p.venueId===x.p.venueId).length-1||0);
- const within=onePerVenue(all.filter(x=>!x.over&&!x.far)),far=onePerVenue(all.filter(x=>!x.over&&x.far&&!within.some(y=>y.p.venueId===x.p.venueId))),over=onePerVenue(all.filter(x=>x.over&&!all.some(y=>y.p.venueId===x.p.venueId&&!y.over)));
+ const within=onePerVenue(all.filter(x=>!x.over&&!x.far)),far_=onePerVenue(all.filter(x=>!x.over&&x.far&&!within.some(y=>y.p.venueId===x.p.venueId))),over=onePerVenue(all.filter(x=>x.over&&!all.some(y=>y.p.venueId===x.p.venueId&&!y.over)));
  return`<p class="muted">One package per venue. ${{near:here?"Nearest first.":"",cost:"Lowest estimate first.",costd:"Highest estimate first.",area:"Grouped by area, A to Z."}[S.f.sort]||"Most of your choices matched first."} No venue can pay to move up.</p><p class="muted">"From" means some costs are not known yet.</p>
- ${within.length?grid(within.map(card)):`<div class="card">${empty}We couldn't find an exact match. Try widening your budget, location or activity preferences.<br><button class="btn small sec" data-reset>${ico("x")}Clear all filters</button></div>`}
- ${far.length?`<h2>Further away, but otherwise suitable</h2>${grid(far.map(card))}`:""}${over.length?`<h2>Over your budget</h2>${grid(over.map(card))}`:""}`}
+ ${within.length?grid((S.more?within:within.slice(0,6)).map(card))+(within.length>6&&!S.more?`<button class="btn sec wide" data-more>Show ${within.length-6} more</button>`:""):`<div class="card">${empty}${here&&radius?`Nothing matches within ${radius} km of ${esc(here_())}. Try a bigger distance, or see further away below.`:"We couldn't find an exact match. Try widening your budget or activity choices."}<br><button class="btn small sec" data-reset>${ico("x")}Clear all filters</button></div>`}
+ ${later("Further away",far_,card)}${later("Over your budget",over,card)}`}
+const later=(h,list,card)=>list.length?`<details class="card fold"><summary>${h} (${list.length})</summary>${grid(list.map(card))}</details>`:"";
 const opts=(list,cur)=>list.map(([v,t])=>`<option value="${esc(v)}" ${String(cur)===String(v)?"selected":""}>${esc(t)}</option>`).join("");
 const sel=(label,o,key,list)=>`<label class="field">${label}<select data-m="${o}.${key}">${opts(list,S[o][key])}</select></label>`;
 const inp=(label,o,key,type="number",ph="")=>`<label class="field">${label}<input type="${type}" ${type==="number"?'inputmode="numeric" min="0"':""} data-m="${o}.${key}" value="${esc(S[o][key])}" placeholder="${ph}"></label>`;
@@ -162,25 +184,29 @@ home:()=>{const n=saved.p.filter(kg).length+saved.v.filter(i=>V[i]).length;
  const row=(h,pic,t,d)=>`<a class="arow" href="${h}"><span>${photo(pic,false)}</span><div><b>${t}</b><small>${d}</small></div><i>${ico("next")}</i></a>`;
  return`<section class="hero"><div><h1>Plan a birthday they'll love.</h1><p>Compare children's parties in Dubai, with clear costs.</p></div><figure>${photo("party",false)}<figcaption>Illustrative image</figcaption></figure></section>
  ${n||S.cmp.length?`<h2>Continue planning</h2><div class="card resume">${n?`<a class="btn small sec" href="#saved">Shortlist (${n})</a>`:""}${S.cmp.length?`<a class="btn small sec" href="#compare">Comparison (${S.cmp.length})</a>`:""}</div>`:""}
- <h2>What would you like to do?</h2><div class="arows">${row("#ideas","home_build","Build a party idea","Matches for your child")}${row("#explore","home_explore","Explore venues","Filter by age, budget and area")}${row("#compare","home_compare","Compare packages","2 to 4, side by side")}${row("#cost","cost","Estimate cost","Add guests and extras")}${row("#invite","arts_crafts","Create an invitation","Pick a style and share")}</div>
+ <h2>What would you like to do?</h2><div class="arows">${row("#ideas","home_build","Build a party idea","Matches for your child")}${row("#explore","home_explore","Explore venues","Filter by age, budget and distance")}${row("#compare","home_compare","Compare packages","2 to 4, side by side")}${row("#cost","cost","Estimate cost","Add guests and extras")}${row("#invite","arts_crafts","Create an invitation","Pick a style and share")}</div>
  <p class="muted picnote">Illustrative AI-generated images; not photos of any venue.</p>
  <h2>What do they love?</h2>${catTiles(k=>`data-love="${k}"`)}${picNote}
- <p><a class="link" href="#venues">${ico("pin")} See venues near you</a></p>
+ <p><a class="link" href="#venues">${ico("pin")} See venues on the map</a></p>
  <details class="card fold plan"><summary><span class="ph"><b>Planning checklist</b><span class="muted" id="plancount">${planned()} of ${STEPS.length} complete</span></span><span class="meter" aria-hidden="true"><i id="planbar" style="width:${planned()/STEPS.length*100}%"></i></span></summary>${STEPS.map(([k,t,h])=>`<div class="todo"><label class="check"><input type="checkbox" data-todo="${k}" ${done[k]?"checked":""}><span>${t}</span></label><a href="#${h}">Open</a></div>`).join("")}</details>`},
 explore:()=>`<h1>Explore birthday venues</h1>${catTiles(k=>`data-chip="f.acts" data-v="${k}" aria-pressed="${S.f.acts.includes(k)}"`,"row")}${picNote}${unlisted().length?`<details class="fold soon"><summary>Activities with no packages listed yet</summary><div class="ctiles">${unlisted().map(k=>`<div class="ctile off">${tileArt(k)}<b>${NAMES[k]}</b></div>`).join("")}</div></details>`:""}<button class="btn sec fopen" data-fo="1">${ico("filter")} Filters</button>
 <div class="cols" style="margin-top:12px"><aside class="filters ${S.fo?"open":""}"><h3>Tell us about your party</h3>
 <div class="two">${inp("Child's age","f","age","number","Any")}${inp("Budget (AED)","f","budget","number","Any")}</div><div class="two">${inp("Children","f","kids")}${inp("Adults","f","adults")}</div>${inp("Budget per child (AED)","f","perChild","number","Any")}
 ${inp("Party date","f","date","date")}
-<div>${lbl("Areas (none means anywhere)")}${chips("f","areas",AREAS.map(a=>[a,a]))}</div>
 <div>${lbl("Activities")}${chips("f","acts",ACTS.map(a=>[a,NAMES[a]]))}</div>
 ${sel("Theme","f","theme",[["","No preference"],...THEMES.map(t=>[t,t])])}
 <div>${lbl("Include in the price")}${chips("f","add",ADD.map(k=>[k,ITEMS[k]]))}${check("Only show packages that list all of these","f","must")}</div>
 <div class="two">${sel("Indoor / outdoor","f","setting",[["","Either"],["Indoor","Indoor"],["Outdoor","Outdoor"]])}${sel("Party duration","f","hours",[["","Any"],["2","2 hours"],["2.5","2.5 hours"],["3","3 hours"]])}</div>
 <div>${check("Party room needed","f","room")}${check("Parent seating needed","f","seating")}${check("We want to bring our own cake","f","ownCake")}${check("Food for adults","f","adultFood")}${check("Full-day play","f","full")}${check("We want to bring our own food","f","ownFood")}</div>
-<button class="link" data-reset>${ico("x")}Clear all filters</button><p class="muted">Maximum travel time isn't offered yet: it needs a paid or limited map routing service. Use areas for now.</p>
+<button class="link" data-reset>${ico("x")}Clear all filters</button><p class="muted">Distance is chosen with your area, above the results.</p>
 <div class="apply"><button class="btn" data-fo="0">Show results</button></div></aside>
 <div>${nearBox()}<div class="two" style="margin-bottom:8px">${inp("Search","f","q","search","Venue or activity")}${sel("Sort by","f","sort",[["match","Relevance"],...(here?[["near","Nearest first"]]:[]),["cost","Price: low to high"],["costd","Price: high to low"],["area","Location: A to Z"]])}</div><div id="res">${results()}</div></div></div>`,
-venues:()=>`${back("home","Home")}<h1>All venues</h1><p class="muted">${Object.keys(V).length} venues and branches, ${here?"nearest first":"A to Z"}. No venue can pay to be listed higher.</p>${nearBox()}${grid(Object.values(V).sort((a,b)=>(here?(km(a)??999)-(km(b)??999):0)||a.name.localeCompare(b.name)).map(v=>`<a class="card vcard" href="#venue/${v.id}">${v.photos[0]?img(v.photos[0]):noPhoto()}<h3>${esc(v.name)}</h3><div class="muted">${ico("pin")} ${esc(v.area)}${away(v)}</div>${v.priceNote?`<p class="muted">${esc(v.priceNote)}</p>`:""}${actTags(venueActs(v.id))}${facTags(v.id)}<div class="muted">Ages ${venueAges(v.id)} · ${packs(v.id).length?`${packs(v.id).length} packages`:"ask for packages"}</div><span class="link">View venue ${ico("next")}</span></a>`))}`,
+venues:()=>{const all=Object.values(V).sort((a,b)=>(here?(km(a)??999)-(km(b)??999):0)||a.name.localeCompare(b.name)),close=all.filter(v=>!far(v)),rest=all.filter(far),first=S.more?close:close.slice(0,8);
+ const from=v=>{const a=packs(v.id).flatMap(p=>[p.weekday,p.weekend].filter(x=>x!=null).map(x=>[x,p.priceType])).sort((x,y)=>x[0]-y[0])[0];return a?`from ${aed(a[0])}${a[1]==="per_child"?" per child":""}`:"ask for price"};
+ const line=v=>`<a class="vrow" href="#venue/${v.id}"><div><b>${esc(v.name)}</b><small>${esc(v.area)}${away(v)} · ${from(v)}</small></div><i>${ico("next")}</i></a>`;
+ return`${back("home","Home")}<h1>Venues near you</h1>${nearBox(1)}<h2>${here&&radius?`${close.length} within ${radius} km`:`${all.length} venues and branches`}</h2><p class="muted">${here?"Nearest first":"A to Z"}. No venue can pay to be listed higher.</p>
+ ${close.length?`<div class="vrows">${first.map(line).join("")}</div>`:`<div class="card">Nothing listed within ${radius} km yet. Try a bigger distance.</div>`}${close.length>first.length?`<button class="btn sec wide" data-more>Show ${close.length-first.length} more</button>`:""}
+ ${rest.length?`<details class="card fold"><summary>Further away (${rest.length})</summary><div class="vrows">${rest.map(line).join("")}</div></details>`:""}`},
 venue:()=>{const v=V[S.id],a=packs(S.id);if(!v)return views.venues();const u=f=>uniq(a.map(f)),acts=venueActs(v.id),themes=uniq(a.flatMap(p=>p.themes));
  return`${back("venues","All venues")}${v.photos[0]?img(v.photos[0],"big"):noPhoto(1)}
  ${v.photos.length>1?`<div class="gallery">${v.photos.slice(1).map(x=>img(x)).join("")}</div>`:v.photos.length?"":'<p class="muted">No venue photos yet. They are added only with the venue\'s permission.</p>'}
@@ -239,24 +265,23 @@ cost:()=>{const q=S.calc,p=kg(q.id);
 saved:()=>list(false),list:()=>list(true),
 ideas:()=>`${back("home","Home")}<h1>Build a party idea</h1><div class="lead"><p class="muted">Tell us about your child and see packages that match.</p><figure>${photo("party")}<figcaption>Illustrative image</figcaption></figure></div><div class="card stack"><div class="two">${inp("Child's age","idea","age")}${inp("Children","idea","kids")}</div>
  <div class="two">${inp("Budget (AED)","idea","budget")}${sel("How long?","idea","len",[["any","A few hours is fine"],["full","Full-day play"]])}</div>
- ${sel("Interests","idea","love",[["","Surprise me"],...uniq([...THEMES,"Space","Dinosaur","Superhero","Princess","Football","Gaming","Art"]).map(t=>[t,t])])}
+ <details class="multi" ${S.multi?"open":""}><summary><span><b>Interests</b><small>${S.idea.love.length?esc(S.idea.love.join(", ")):"Surprise me. Pick as many as you like"}</small></span></summary>${chips("idea","love",uniq([...THEMES,"Space","Dinosaur","Superhero","Princess","Football","Gaming","Art"]).map(x=>[x,x]))}</details>
  <div>${lbl("Preferred activities")}${chips("idea","acts",ACTS.map(a=>[a,NAMES[a]]))}</div>
- <div>${lbl("Preferred areas (none means anywhere)")}${chips("idea","areas",AREAS.map(a=>[a,a]))}</div>
- <div class="two">${sel("Indoor / outdoor","idea","setting",[["","Either"],["Indoor","Indoor"],["Outdoor","Outdoor"]])}${sel("Boy or girl? (optional)","idea","who",[["","Skip"],["girl","Girl"],["boy","Boy"]])}</div></div><div id="res">${ideas()}</div>`,
-about:()=>`${back("home","Home")}<h1>How we treat information</h1><div class="card">${rows([["Ratings and reviews","None shown"],["Paid placement","None"],["Missing details","Marked “Ask the venue”"],["Your answers","Stay in this browser until you share them"],["Child's details","Never uploaded. Saved on your phone only if you tap Save invite details"],["Demonstration data",'Kept in a separate file. <a href="./?demo=1#explore">View the demo</a>']])}</div><p>${replay()}</p><h2>What the labels mean</h2><div class="card">${rows(Object.entries(STATUS).filter(([k])=>!HIDDEN.includes(k)).map(([k,s])=>[tag(...s),{venue_confirmed:"The venue told us",verified_from_official_source:"Checked on the venue's own material",published_unconfirmed:"From a brochure or website, not yet checked with the venue",secondary_source_only:"From someone other than the venue",requires_confirmation:"We don't know enough",conflicting_information:"Sources disagree"}[k]]))}</div>`,
+  <div class="two">${sel("Indoor / outdoor","idea","setting",[["","Either"],["Indoor","Indoor"],["Outdoor","Outdoor"]])}${sel("Boy or girl? (optional)","idea","who",[["","Skip"],["girl","Girl"],["boy","Boy"]])}</div></div>${nearBox()}<div id="res">${ideas()}</div>`,
+about:()=>`${back("home","Home")}<h1>How we treat information</h1><div class="card">${rows([["Ratings and reviews","None shown"],["Paid placement","None"],["Missing details","Marked “Ask the venue”"],["Your answers","Stay in this browser until you share them"],["Map","Pictures come from OpenStreetMap, which can see the part of the map you view"],["Child's details","Never uploaded. Saved on your phone only if you tap Save invite details"],["Demonstration data",'Kept in a separate file. <a href="./?demo=1#explore">View the demo</a>']])}</div><p>${replay()}</p><h2>What the labels mean</h2><div class="card">${rows(Object.entries(STATUS).filter(([k])=>!HIDDEN.includes(k)).map(([k,s])=>[tag(...s),{venue_confirmed:"The venue told us",verified_from_official_source:"Checked on the venue's own material",published_unconfirmed:"From a brochure or website, not yet checked with the venue",secondary_source_only:"From someone other than the venue",requires_confirmation:"We don't know enough",conflicting_information:"Sources disagree"}[k]]))}</div>`,
 invite:()=>"",feedback:()=>""};
 const replay=()=>`<button class="btn sec" data-intro>${ico("eye")}Replay intro</button>`;
-function ideas(){const i=S.idea,kids=Math.max(1,+i.kids||1),f={...blank(),age:i.age,kids,budget:i.budget,full:i.len==="full",acts:i.acts,areas:i.areas,setting:i.setting,date:S.f.date};
- const all=matches(f).filter(x=>!x.over&&!x.far),listed_=x=>x.p.themes.includes(i.love)?1:0,found=onePerVenue([...all].sort((a,b)=>listed_(b)-listed_(a))).slice(0,3);
- if(!found.length)return`<div class="card">${empty}<p>Nothing in our list matches all of that. Try a higher budget, more areas or fewer activities.</p></div>`;
+function ideas(){const i=S.idea,kids=Math.max(1,+i.kids||1),f={...blank(),age:i.age,kids,budget:i.budget,full:i.len==="full",acts:i.acts,setting:i.setting,date:S.f.date};
+ const all=matches(f).filter(x=>!x.over&&!x.far),listed_=x=>i.love.filter(l=>x.p.themes.includes(l)).length,found=onePerVenue([...all].sort((a,b)=>listed_(b)-listed_(a))).slice(0,3);
+ if(!found.length)return`<div class="card">${empty}<p>Nothing in our list matches all of that. Try a higher budget, a bigger distance or fewer activities.</p></div>`;
  const general={play:["Jungle","Space"],jump:["Trampoline","Superhero"],action:["Laser tag","Secret agent"],art:["Art studio","Unicorn"],science:["Space","Dinosaur"],spa:["Spa","Princess"],"":+i.age<6?["Jungle","Dinosaur","Unicorn"]:["Gaming","Superhero","Dance party"]};
  const lean=i.who==="girl"?["Princess","Unicorn","Barbie","Dance party","Art studio","Flower tea","Spa"]:i.who==="boy"?["Superhero","Dinosaur","Football","Lego","Minecraft","Avengers","Secret agent","Laser tag"]:[];
  const order=a=>[...a].sort((x,y)=>lean.includes(y)-lean.includes(x));
- return`<h2>${found.length} matching idea${found.length>1?"s":""}</h2><p class="muted">These match what you entered. They are not ranked as best.</p>${grid(found.map((x,n)=>{const p=x.p,v=V[p.venueId],own=order(p.themes),g=order(general[i.acts[0]]||general[""]),theme=i.love||own[n%own.length]||g[n%g.length],why=[];
+ return`<h2>${found.length} matching idea${found.length>1?"s":""}</h2><p class="muted">These match what you entered. They are not ranked as best.</p>${grid(found.map((x,n)=>{const p=x.p,v=V[p.venueId],own=order(p.themes),g=order(general[i.acts[0]]||general[""]),theme=i.love.find(l=>p.themes.includes(l))||i.love[n%i.love.length]||own[n%own.length]||g[n%g.length],why=[];
   why.push(p.themes.includes(theme)?`Lists a ${theme} theme.`:`${theme} isn't a listed theme here, so ask if they can do it.`);
   if(i.age)why.push(p.ageMin!=null||p.ageMax!=null?`Age ${i.age} is within its listed ages ${ages(p)}.`:"Age limits aren't stated, so ask.");
   const hit=i.acts.filter(a=>p.activities.includes(a));if(hit.length)why.push(`Has ${hit.map(a=>NAMES[a].toLowerCase()).join(" and ")}.`);
-  if(i.areas.length)why.push(`In ${v.area}, which you chose.`);
+  if(here&&km(v)!=null)why.push(`In ${v.area}, about ${Math.max(1,Math.round(km(v)))} km from ${here_()}.`);
   if(+i.budget)why.push(`${x.c.unknown.length?"From ":""}${aed(x.c.total)} for ${kids} children is within ${aed(i.budget)}${x.c.unknown.length?", before unknown costs":""}.`);
   if(x.unsure.length)why.push(`Not recorded: ${x.unsure.join(", ")}.`);
   return`<div><div class="match"><b>${esc(theme)} party</b><ul class="plain">${why.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>${pkgFor(p,f)}</div>`}))}`}
@@ -291,9 +316,9 @@ function render(){store(DEMO?"bp-compare-demo":"bp-compare",S.cmp);const stat=S.
  $("page").hidden=stat;$("page").innerHTML=views[S.view]();$("v-invite").hidden=S.view!=="invite";$("v-feedback").hidden=S.view!=="feedback";
  const cur={venue:"explore",venues:"explore",package:"explore",list:"saved",ideas:"home",invite:"home",report:"compare",about:"home",feedback:"home",settings:"home"}[S.view]||S.view,n={compare:S.cmp.length,saved:saved.p.length+saved.v.length};
  for(const id of["bar","topnav"])$(id).innerHTML=NAV.map(([v,t,i])=>`<a href="#${v}" ${v===cur?'aria-current="page"':""} aria-label="${t}${n[v]?`, ${n[v]}`:""}"><span class="ni">${ico(i)}${n[v]?`<b class="badge">${n[v]}</b>`:""}</span><span>${t}</span></a>`).join("");
- $("tray").innerHTML=S.cmp.length&&!S.fo&&["explore","venue","package","ideas"].includes(S.view)?`<div class="tray"><span>${S.cmp.length} of 4 selected</span><a class="btn small" href="#compare">Compare</a></div>`:"";document.body.classList.toggle("has-tray",!!$("tray").innerHTML);UI.hydrate()}
+ $("tray").innerHTML=S.cmp.length&&!S.fo&&["explore","venue","package","ideas"].includes(S.view)?`<div class="tray"><span>${S.cmp.length} of 4 selected</span><a class="btn small" href="#compare">Compare</a></div>`:"";document.body.classList.toggle("has-tray",!!$("tray").innerHTML);UI.hydrate();drawMap()}
 const keep=()=>{const y=scrollY,s=document.querySelector(".filters")?.scrollTop||0;render();const b=document.querySelector(".filters");if(b)b.scrollTop=s;scrollTo(0,y)};
-function route(){const[page,arg]=location.hash.slice(1).split("/");S.view=views[page]?page:"home";S.id=arg||null;S.fo=false;
+function route(){const[page,arg]=location.hash.slice(1).split("/");S.view=views[page]?page:"home";S.id=arg||null;S.fo=false;S.more=false;S.multi=false;pinned="";
  if(S.view==="list")S.shared=[...new Set((arg||"").split(","))].filter(kg);render();scrollTo(0,0)}
 const go=h=>{location.hash==="#"+h?route():location.hash=h};
 document.addEventListener("click",e=>{const j=e.target.closest("[data-jump]");if(j){e.preventDefault();$(j.dataset.jump).scrollIntoView();return}const b=e.target.closest("button");if(!b)return;const d=b.dataset;
@@ -309,7 +334,7 @@ document.addEventListener("click",e=>{const j=e.target.closest("[data-jump]");if
  else if(d.pkg)go("package/"+d.pkg)
  else if(d.love){S.f.acts=[d.love];go("explore")}
  else if(d.fo!==undefined){S.fo=d.fo==="1";keep()}
- else if("reset"in d){S.f=blank();keep()}
+ else if("reset"in d){S.f=blank();setHere(null)}
  else if("cmpall"in d){S.cmp=uniqKeep([...S.cmp,...(S.view==="list"?S.shared:saved.p).filter(kg)]).slice(0,4);go("compare")}
  else if(d.calc){const p=kg(d.calc);Object.assign(S.calc,{id:p.id,kids:+S.f.kids||p.minChildren,adults:+S.f.adults||0,date:S.f.date,add:[...S.f.add],adultFood:S.f.adultFood});go("cost")}
  else if(d.step){S.calc[d.step]=Math.max(d.step==="kids"?1:0,(Math.floor(+S.calc[d.step])||0)+ +d.d);keep()}
@@ -341,7 +366,7 @@ Cost clarity: ${$("sure").value}/5
 Missing: ${$("missing").value}
 Last party: ${$("last").value}
 Minutes: ${Math.round((Date.now()-start)/60000)}
-Brief: age ${f.age||"any"}, ${f.kids} children, ${f.adults} adults, budget ${f.budget||"any"}, areas ${f.areas.join("/")||"anywhere"}, activities ${f.acts.join("/")||"any"}, theme ${f.theme||"any"}`);
+Brief: age ${f.age||"any"}, ${f.kids} children, ${f.adults} adults, budget ${f.budget||"any"}, area ${here?`${here_()}${radius?` within ${radius} km`:""}`:"anywhere"}, activities ${f.acts.join("/")||"any"}, theme ${f.theme||"any"}`);
  memory=l;let msg="Saved. Tap Send answers to share them.";
  try{localStorage.setItem(KEY,JSON.stringify(l))}catch(e){msg="Couldn't save on this phone. Copy all answers before closing."}
  if($("wipe").checked){S.f=blank();S.cmp=[];saved={p:[],v:[]};store(SKEY,saved);notes={};done={};store(NKEY,notes);store(TKEY,done);Invite.reset();msg="Saved. The app is cleared for the next parent."}
@@ -350,6 +375,7 @@ $("all").addEventListener("click",()=>{const l=load();l.length?copy(l.join("\n\n
 $("send").addEventListener("click",()=>{const l=load();if(!l.length){$("msg").textContent="Save your answers first.";return}const text=l.join("\n\n");
  if(navigator.share)navigator.share({title:`${UI.brand.name} feedback`,text}).catch(()=>{});else copy(text,"Copied. Paste it into a message.")});
 count();picks();
+document.addEventListener("toggle",e=>{if(e.target.classList?.contains("multi"))S.multi=e.target.open},true);
 Invite.init(Object.values(V).map(v=>({name:v.name,area:v.area})));
 addEventListener("hashchange",()=>{route();if(S.view==="feedback"){picks();count()}});route();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
