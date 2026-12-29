@@ -142,10 +142,6 @@
      25.058,
      55.243
     ],
-    "Barsha Heights": [
-     25.097,
-     55.175
-    ],
     "Bluewaters": [
      25.08,
      55.122
@@ -397,6 +393,154 @@
     "Zabeel": [
      25.225,
      55.3
+    ],
+    "Production City (IMPZ)": [
+     25.035,
+     55.192
+    ],
+    "Science Park": [
+     25.072,
+     55.24
+    ],
+    "Internet City": [
+     25.095,
+     55.16
+    ],
+    "Design District (d3)": [
+     25.188,
+     55.298
+    ],
+    "Dubai Harbour": [
+     25.093,
+     55.14
+    ],
+    "Maritime City": [
+     25.268,
+     55.27
+    ],
+    "Industrial City": [
+     24.865,
+     55.075
+    ],
+    "Tilal Al Ghaf": [
+     25.018,
+     55.228
+    ],
+    "DAMAC Lagoons": [
+     25.0,
+     55.237
+    ],
+    "DAMAC Hills 2": [
+     24.99,
+     55.38
+    ],
+    "Villanova": [
+     25.037,
+     55.362
+    ],
+    "Serena": [
+     25.015,
+     55.305
+    ],
+    "Falcon City of Wonders": [
+     25.098,
+     55.34
+    ],
+    "Dubailand Residence Complex": [
+     25.092,
+     55.385
+    ],
+    "Majan": [
+     25.093,
+     55.317
+    ],
+    "Wadi Al Safa": [
+     25.085,
+     55.3
+    ],
+    "Barsha Heights (Tecom)": [
+     25.097,
+     55.175
+    ],
+    "Warsan": [
+     25.165,
+     55.42
+    ],
+    "Al Aweer": [
+     25.17,
+     55.545
+    ],
+    "Oud Al Muteena": [
+     25.27,
+     55.42
+    ],
+    "Al Khabaisi": [
+     25.268,
+     55.34
+    ],
+    "Naif": [
+     25.273,
+     55.308
+    ],
+    "Al Raffa": [
+     25.256,
+     55.286
+    ],
+    "Al Kifaf": [
+     25.238,
+     55.297
+    ],
+    "Trade Centre": [
+     25.228,
+     55.285
+    ],
+    "Al Habtoor City": [
+     25.186,
+     55.253
+    ],
+    "Sobha Hartland": [
+     25.178,
+     55.31
+    ],
+    "District One (MBR City)": [
+     25.163,
+     55.3
+    ],
+    "Umm Al Sheif": [
+     25.135,
+     55.208
+    ],
+    "Al Thanyah": [
+     25.08,
+     55.175
+    ],
+    "Jebel Ali Village": [
+     25.04,
+     55.125
+    ],
+    "Al Waha": [
+     25.06,
+     55.29
+    ],
+    "Living Legends": [
+     25.078,
+     55.255
+    ],
+    "The Lakes": [
+     25.076,
+     55.17
+    ],
+    "Jumeirah Heights": [
+     25.065,
+     55.147
+    ],
+    "Al Nasr": [
+     25.24,
+     55.31
+    ],
+    "Hatta": [
+     24.797,
+     56.118
     ]
    }
   }
