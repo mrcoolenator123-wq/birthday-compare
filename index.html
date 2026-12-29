@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Party Compare</title>
-<meta name="theme-color" content="#080a1f">
+<title>Birthday Platform</title>
+<meta name="theme-color" content="#FAF8F4">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <style>
@@ -18,7 +18,7 @@ main{max-width:560px;margin:auto;padding:16px}h1,h2,h3{font-family:var(--display
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .picks{display:flex;flex-wrap:wrap;gap:8px}.picks button{width:48px;height:48px;padding:0;margin:0;border:2px solid #ccc;border-radius:10px;background-size:cover;background-position:top}.picks button.d{width:60px;height:84px}.picks button[aria-pressed="true"]{border:4px solid #111;box-shadow:0 0 0 2px #fff inset}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Outfit:wght@400;600;700&family=Chewy&family=Fredoka:wght@700&family=Lilita+One&family=Luckiest+Guy&family=Pacifico&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@700;800&family=Inter:wght@400;600&family=Chewy&family=Fredoka:wght@700&family=Lilita+One&family=Luckiest+Guy&family=Pacifico&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
 <main>
@@ -42,17 +42,16 @@ summary{font-weight:600;cursor:pointer;padding:6px 0;color:var(--accent)}details
 .row{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;color:var(--ink);text-decoration:none}
 .row b{font:700 19px var(--display)}
 </style>
+<div class="brand"><svg viewBox="12 12 96 96" aria-hidden="true"><rect x="12" y="12" width="96" height="96" rx="28" fill="#F1ECFF"/><path d="M60 27l8 23 23 8-23 8-8 23-8-23-23-8 23-8z" fill="#7657E8"/><circle cx="88" cy="32" r="6" fill="#FF8C83"/><circle cx="34" cy="88" r="5" fill="#9EDBC8"/></svg>Birthday Platform</div>
 <a class="back" href="#home" id="back" hidden>← Home</a>
-<p class="note"><b>Test version 14.</b> Prices come from venue brochures and websites (Dec 2026) and aren't confirmed with venues. Check before booking.</p>
+<p class="note"><b>Test version 15.</b> Prices come from venue brochures and websites (Dec 2026) and aren't confirmed with venues. Check before booking.</p>
 <div id="v-home" class="view">
-<p class="kicker">Dubai · Kids' parties</p>
-<h1 class="hero">Plan the birthday</h1>
-<p class="lead">Compare venues, see the costs and send the invite.</p>
+<div class="heroCard"><div><h1>Plan a happy birthday</h1><p>See your options and costs in Dubai, without hours of research.</p><a class="cta" href="#compare">Find venues →</a></div><img src="assets/cake.png" alt=""></div>
 <nav class="tiles">
-<a class="tile" href="#venues"style="--pic:url(art/blocks-1.jpg)"><b>Explore venues</b><small>What each place offers</small></a>
-<a class="tile" href="#compare"style="--pic:url(art/space-2.jpg)"><b>Compare and budget</b><small>Three options with costs</small></a>
-<a class="tile" href="#invite"style="--pic:url(art/princess-6.jpg)"><b>Make an invite</b><small>Pick a picture and share</small></a>
-<div class="tile soon" style="--pic:url(art/gaming-6.jpg)"><b>Build a party idea</b><small>Coming next</small></div>
+<a class="tile" href="#venues"><span class="art" style="background:#efeaff"><img src="assets/play.png" alt=""></span><b>Explore venues</b><small>What each place offers</small></a>
+<a class="tile" href="#compare"><span class="art" style="background:#ffeeea"><img src="assets/gifts.png" alt=""></span><b>Compare and budget</b><small>Options with costs</small></a>
+<a class="tile" href="#invite"><span class="art" style="background:#e8f4ff"><img src="assets/balloons.png" alt=""></span><b>Make an invite</b><small>Pick a design and share</small></a>
+<div class="tile soon"><span class="art" style="background:#e6f7f1"><img src="assets/cake.png" alt=""></span><b>Build a party idea</b><small>Coming next</small></div>
 </nav>
 <a class="row" href="#feedback"><b>Tell us what you think</b></a>
 </div>
@@ -90,7 +89,7 @@ summary{font-weight:600;cursor:pointer;padding:6px 0;color:var(--accent)}details
 .ticket td+td{text-align:right;font-variant-numeric:tabular-nums;padding-left:8px}
 .small{font-size:14px;color:var(--muted)}.over{color:var(--accent);font-weight:600}
 </style>
-<section aria-live="polite"><h2 id="head">Your options</h2><p class="small" id="how"></p><div id="onlybox" class="note" hidden><span id="onlyname"></span> <button type="button" id="showall">Show all venues</button></div><div id="results"></div>
+<section aria-live="polite"><h2 id="head">Your options</h2><p class="small" id="how"></p><div id="onlybox" class="note" hidden><span id="onlyname"></span> <button type="button" id="showall">Show all venues</button></div><div id="cmp"></div><div id="results"></div>
 <button type="button" id="share">Share comparison</button></section>
 
 </div>
@@ -139,6 +138,7 @@ summary{font-weight:600;cursor:pointer;padding:6px 0;color:var(--accent)}details
 </section>
 </div>
 </main>
+<nav class="bar" aria-label="Main"><a href="#home" data-p="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="#venues" data-p="venues"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Venues</span></a><a href="#compare" data-p="compare"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg><span>Compare</span></a><a href="#invite" data-p="invite"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 8-17 8 17H4Z M8 12h8M12 3V1M4 6 2 4M20 6l2-2"/></svg><span>Invite</span></a></nav>
 <script>
 // From brochures shared Dec 2026. Not confirmed with venues. wd = Mon-Thu, we = Fri-Sun.
 // inc = listed as included. opt = listed price: [AED, "child" or "flat", "from"?]. Anything else = ask the venue.
@@ -218,6 +218,12 @@ function cost(v,q){
 }
 const ages=([lo,hi],upTo)=>upTo?`${lo}–${hi}`:lo<=1&&hi>=13?"not stated":hi>=13?`${lo}+`:`${lo}–${hi}`;
 const cap=t=>t[0].toUpperCase()+t.slice(1);
+const chip=(k,t)=>`<span class="chip ${k}">${t}</span>`;
+const has=(v,k)=>v.inc.includes(k)?chip("yes","✓ Included"):v.opt[k]?chip("add","Add-on"):chip("ask","Ask");
+function table(){if(shown.length<2){$("cmp").innerHTML="";return}
+ const row=(n,f)=>`<tr><th scope="row">${n}</th>${shown.map(o=>`<td>${f(o)}</td>`).join("")}</tr>`;
+ $("cmp").innerHTML=`<div class="box cmp"><h3>Side by side</h3><table><tr><td></td>${shown.map((o,i)=>`<th scope="col" class="c${i%3}">${o.v.venue}</th>`).join("")}</tr>
+ ${row("Total",o=>`<b>${o.ask.length?"from ":""}${aed(o.total)}</b>`)}${row("Package",o=>o.v.pack)}${row("Area",o=>o.v.area)}${row("Kids' meal",o=>has(o.v,"meal"))}${row("Host",o=>has(o.v,"host"))}${row("Decor",o=>has(o.v,"decor"))}</table></div>`}
 function render(){
  const q={date:$("date").value,adults:+$("adults").value,adultFood:$("adultFood").value,theme:$("theme").value,age:+$("age").value,kids:+$("kids").value,budget:+$("budget").value,areas:picked("area"),play:$("play").value,cakeBy:$("cakeBy").value,foodBy:$("foodBy").value,acts:picked("act"),add:picked("add")};
  if(!q.date||!q.kids||!q.age)return;
@@ -227,6 +233,7 @@ function render(){
  $("onlybox").hidden=!only;$("onlyname").textContent=only?`Showing ${only} only.`:"";
  $("head").textContent=shown.length?`Your options (${shown.length})`:"Nothing matches all of that";
  $("how").textContent=shown.length?only?"Its packages that fit your choices.":"One package per venue, ordered by budget, activities, must-haves, then cost. No venue can pay to move up.":only?`${only} has nothing for these choices. Check age and date.`:q.play==="full"?"Only Zamania (Ibn Battuta) lists full-day play so far. Check date, area and food.":"Try fewer choices under Customise.";
+ table();
  $("results").innerHTML=shown.map((o,i)=>{const v=o.v,more=only?[]:all.filter(x=>x.v.venue===v.venue&&x!==o);
   return `<article class="ticket"><h3>${i+1}. ${v.venue}: ${v.pack}</h3><div class="small">${v.area}</div>
   <div class="small"><b>Party:</b> ${v.party}<br><b>Play access:</b> ${v.play}<br><b>Themes:</b> ${v.themes?v.themes.join(", "):"not listed, ask"}${q.theme&&!(v.themes||[]).includes(q.theme)?` <span class="over">(${q.theme} not listed)</span>`:""}<br><b>Adults:</b> ${v.adultNote||"entry rules not published"}. Maximum guests: not published.</div>
@@ -371,7 +378,7 @@ function venuePage(n){const a=ofV(n);if(!a.length){location.hash="#venues";retur
  <p class="note"><b>Collected December 2026. Not yet confirmed by the venue.</b><br>${uniq(x=>x.src).join(" ")}</p>
  <h2>Packages</h2>${a.map(x=>`<div class="box"><h3>${x.pack}</h3>
   <div class="total">${x.base?aed(x.base):aed(x.wd||x.we)}</div><div class="small">${x.base?`for ${x.min} children`:`per child${x.wd&&x.we&&x.wd!==x.we?` Mon–Thu, ${aed(x.we)} Fri–Sun`:""} · minimum ${x.min}`}${x.vat==="add"?" · plus 5% VAT":""}</div>
-  <div class="small"><b>Ages:</b> ${ages(x.ages,x.upTo)}<br><b>Party:</b> ${x.party}<br><b>Play access:</b> ${x.play}<br><b>Includes:</b> ${x.inc.filter(k=>NAMES[k]).map(k=>NAMES[k]).join(", ")||"see venue"}${x.adultIncl?`<br><b>For adults:</b> ${x.adultIncl}`:""}${x.note?`<br>${x.note}`:""}</div></div>`).join("")}
+  <div class="small"><b>Ages:</b> ${ages(x.ages,x.upTo)}<br><b>Party:</b> ${x.party}<br><b>Play access:</b> ${x.play}<br><b>Includes:</b> ${x.inc.filter(k=>NAMES[k]).map(k=>chip("yes","✓ "+NAMES[k])).join(" ")||"see venue"}${x.adultIncl?`<br><b>For adults:</b> ${x.adultIncl}`:""}${x.note?`<br>${x.note}`:""}</div></div>`).join("")}
  <h2>Good to know</h2><div class="box small"><b>Themes:</b> ${themes.join(", ")||"not listed"}<br><b>Adults:</b> ${uniq(x=>x.adultNote).join("; ")||"entry rules not published"}<br><b>Cake:</b> ${v.cake||"price not listed"}. Your own: ${v.ownCake?"allowed":"ask"}<br><b>Outside food:</b> ${v.ownFood===false?"not allowed":"ask"}</div>
  <h2>Still to ask</h2><p class="small">${cap(unknown.join(", "))}.</p>
  <p><button type="button" id="vcost">Work out my cost</button></p><p><button type="button" id="vinv">Invite for this venue</button></p>`;
@@ -379,33 +386,41 @@ function venuePage(n){const a=ofV(n);if(!a.length){location.hash="#venues";retur
  $("vinv").addEventListener("click",()=>{$("ivenue").value=`${n}, ${v.area}`;location.hash="#invite"})}
 function route(){const [page,arg]=location.hash.slice(1).split("/");const name=$("v-"+page)?page:"home";
  document.querySelectorAll(".view").forEach(e=>e.hidden=e.id!=="v-"+name);$("back").hidden=name==="home";
+ document.querySelectorAll(".bar a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.p===(name==="venue"?"venues":name)));
  if(name==="venues")venueList();if(name==="venue")venuePage(decodeURIComponent(arg||""));scrollTo(0,0)}
 $("vage").addEventListener("change",venueList);$("showall").addEventListener("click",()=>{only=null;render()});
 document.querySelector('a.tile[href="#compare"]').addEventListener("click",()=>{only=null;render()});addEventListener("hashchange",route);route();
 </script>
 <style>
-/* neon night theme, taken from the party artwork */
-:root,:root[data-theme=light],:root:not([data-theme=light]){color-scheme:dark;--bg:#080a1f;--card:#141845;--ink:#f3f4ff;--muted:#a9b0dd;--line:rgba(140,160,255,.24);--accent:#ff5fd2;--soft:rgba(90,220,255,.08);--display:'Outfit',system-ui,sans-serif;--body:'Outfit',system-ui,sans-serif}
-html{background:var(--bg)}
-body{background:radial-gradient(520px 380px at 0% 0%,rgba(72,92,255,.34),transparent 70%),radial-gradient(480px 420px at 100% 22%,rgba(214,40,190,.24),transparent 70%),var(--bg);background-attachment:fixed;min-height:100vh}
-h1,h2,h3{letter-spacing:-.01em}
-.note{background:var(--soft);border:1px solid rgba(110,225,255,.3);border-radius:14px;color:#cfeeff;font-size:13px}
-.box,.ticket,.row{background:linear-gradient(160deg,rgba(62,72,160,.34),rgba(20,24,69,.72));border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(10px)}
-.ticket{border-top:2px solid #6fe3ff}
-.total{background:linear-gradient(90deg,#8ee7ff,#ff8be0);-webkit-background-clip:text;background-clip:text;color:transparent}
-input,select,textarea{background:rgba(8,10,31,.75);border-radius:12px;padding:11px}
-input:focus,select:focus,textarea:focus{outline:0;border-color:#6fe3ff;box-shadow:0 0 0 3px rgba(111,227,255,.22)}
-button{background:linear-gradient(95deg,#6d3bff,#d9269b);color:#fff;border-radius:999px;box-shadow:0 6px 22px rgba(160,50,230,.45)}
-.picks button{border-radius:12px;box-shadow:none;border-color:var(--line)}.picks button[aria-pressed="true"]{border:3px solid #6fe3ff;box-shadow:0 0 14px #6fe3ff}
-summary,.back{color:#8ee7ff}.over{color:#ff8be0}:focus-visible{outline-color:#6fe3ff}
-.kicker{margin:20px 0 4px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8ee7ff}
-.hero{font-size:38px;background:linear-gradient(90deg,#fff 20%,#9fdcff 60%,#ff9be3);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{margin:0 0 4px;color:var(--muted)}
-.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:200px;padding:14px;border-radius:22px;overflow:hidden;border:1px solid rgba(150,170,255,.4);box-shadow:0 10px 28px rgba(0,0,0,.45);
- background:linear-gradient(180deg,rgba(8,10,31,0) 35%,rgba(8,10,31,.96) 78%),var(--pic) top center/cover,#141845}
-.tile b{margin:0 0 2px;font-size:18px}.tile small{font-size:13px;color:#c5cbf5}
-.tile.soon{filter:saturate(.45) brightness(.75)}
-a.tile:active,a.row:active{transform:scale(.98)}
+/* Birthday Platform design assets v0.1: navy and ivory base, violet identity, pastel warmth */
+:root,:root[data-theme=dark],:root:not([data-theme=light]){color-scheme:light;--bg:#FAF8F4;--card:#fff;--ink:#20243A;--muted:#5b6078;--line:#e8e4f3;--accent:#6344d6;--soft:#F1ECFF;--display:'Nunito',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
+html{background:var(--bg)}body{background:url(assets/lavender-flow.svg) center/cover fixed,var(--bg);font-size:15px;min-height:100vh}
+main{padding-bottom:96px}h1,h2,h3{font-weight:800;letter-spacing:-.01em}
+.brand{display:flex;align-items:center;gap:8px;font:800 17px var(--display);margin:2px 0 10px}.brand svg{width:32px;height:32px}
+.note{background:#fff6e8;border:1px solid #ffe2b8;border-radius:14px;color:#6b4a12;font-size:12.5px}
+.box,.ticket,.row{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 28px rgba(32,36,58,.08)}
+.total{color:var(--accent);font-weight:800}.over{color:#b8402f}
+input,select,textarea{background:#fff;border-radius:14px;padding:11px}
+input:focus,select:focus,textarea:focus{outline:3px solid #B9A9F5;border-color:var(--accent)}
+button,.cta{background:#6d4ee0;color:#fff;border-radius:999px;box-shadow:0 6px 16px rgba(118,87,232,.28)}
+input[type=checkbox]{box-shadow:none;accent-color:var(--accent)}
+.picks button{border-radius:12px;box-shadow:none;border:2px solid var(--line)}.picks button[aria-pressed="true"]{border:3px solid var(--accent);box-shadow:0 0 0 2px #fff inset}
+summary,.back{color:var(--accent)}:focus-visible{outline-color:var(--accent)}
+.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.heroCard{display:flex;align-items:center;gap:8px;padding:18px;margin:14px 0;border-radius:24px;background:linear-gradient(120deg,#fff 45%,#f0eaff);border:1px solid var(--line);box-shadow:0 8px 28px rgba(32,36,58,.08)}
+.heroCard h1{font-size:28px;margin:0 0 6px}.heroCard p{margin:0 0 12px;color:var(--muted);font-size:14px}.heroCard img{width:118px;flex:none;mix-blend-mode:multiply}
+.cta{display:inline-block;padding:10px 18px;font-weight:600;text-decoration:none}
+.tile{display:block;background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px 10px 14px;color:var(--ink);text-decoration:none;box-shadow:0 8px 28px rgba(32,36,58,.08)}
+.tile .art{display:flex;align-items:center;justify-content:center;height:104px;border-radius:14px;margin-bottom:8px;overflow:hidden;isolation:isolate}
+.tile img{height:94px;mix-blend-mode:multiply}.tile b{display:block;font:800 16px/1.2 var(--display)}.tile small{color:var(--muted);font-size:12.5px}
+.tile.soon{opacity:.6;box-shadow:none}a.tile:active,a.row:active{transform:scale(.98)}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;margin:2px 0;white-space:nowrap}
+.chip.yes{background:#e3f6ee;color:#176b4a}.chip.add{background:#ffeeea;color:#a83a2c}.chip.ask{background:#eef0f5;color:#50566e}
+.cmp{padding:14px 10px}.cmp table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;text-align:center}
+.cmp td,.cmp th{padding:6px 2px;border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere}.cmp th[scope=row]{text-align:left;color:var(--muted);font-weight:600}
+.cmp .c0{background:#efeaff}.cmp .c1{background:#e8f4ff}.cmp .c2{background:#ffeeea}.cmp .chip{font-size:10.5px;padding:2px 5px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:space-around;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.bar a{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;color:var(--muted);font-size:12px;text-decoration:none}.bar a[aria-current]{color:var(--accent);font-weight:600}
 </style>
 </body>
 </html>
