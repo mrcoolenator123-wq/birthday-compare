@@ -31,22 +31,23 @@ button{font:600 16px var(--body);background:var(--accent);color:var(--card);bord
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 fieldset{border:0;padding:0;margin:0}legend{font-size:14px;font-weight:600;padding:0}
 .chk{display:flex;gap:10px;align-items:center;font-weight:400;font-size:15px;padding:6px 0}.chk input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
+summary{font-weight:600;cursor:pointer;padding:6px 0;color:var(--accent)}details>*+*{margin-top:12px}.chk{font-size:14px}
 </style>
 <h1>What will the party really cost?</h1>
-<p class="note"><b>Test version.</b> Venues and prices are made up. Please don't book from them.</p>
+<p class="note"><b>Test version.</b> Prices are copied from venue brochures and not confirmed with venues. Check before booking.</p>
 <form id="brief" class="box grid">
 <label class="full">Party date<input type="date" id="date" value="2027-02-06" required></label>
-<label>Child's age<input type="number" id="age" min="1" max="12" value="6" required></label>
-<label>Children coming<input type="number" id="kids" min="1" max="60" value="15" required></label>
-<label>Adults eating<input type="number" id="adults" min="0" max="60" value="10" required></label>
+<label>Children, incl. birthday child<input type="number" id="kids" min="1" max="60" value="15" required></label>
 <label>Budget (AED)<input type="number" id="budget" min="500" step="100" value="3500" required></label>
-<label class="full">Area<select id="area"><option value="any">Anywhere in Dubai</option><option>Al Quoz</option><option>Jumeirah</option><option>Dubai Marina</option></select></label>
-<label class="full">How long?<select id="len"><option value="short">A few hours (2–3)</option><option value="full">Full day</option></select></label>
-<fieldset class="full"><legend>Activities (choose any)</legend><label class="chk"><input type="checkbox" id="act-soft" class="act" value="soft">Soft play</label><label class="chk"><input type="checkbox" id="act-jump" class="act" value="jump">Trampoline and climbing</label><label class="chk"><input type="checkbox" id="act-art" class="act" value="art">Art and craft</label><label class="chk"><input type="checkbox" id="act-sport" class="act" value="sport">Sports and games</label><label class="chk"><input type="checkbox" id="act-water" class="act" value="water">Water play</label><label class="chk"><input type="checkbox" id="act-cook" class="act" value="cook">Cooking or science</label></fieldset>
-<label>Cake<select id="cakeBy"><option value="venue">From the venue</option><option value="own">Our own</option></select></label>
-<label>Food<select id="foodBy"><option value="venue">From the venue</option><option value="own">Our own</option></select></label>
-<label class="full">Your spend on own cake or food (AED, optional)<input type="number" id="ownSpend" min="0" step="50" value="0"></label>
-<fieldset class="full"><legend>Extras you want</legend><label class="chk"><input type="checkbox" id="add-host" class="add" value="host" checked>Party host</label><label class="chk"><input type="checkbox" id="add-decor" class="add" value="decor">Theme decoration</label><label class="chk"><input type="checkbox" id="add-face" class="add" value="face">Face painting</label><label class="chk"><input type="checkbox" id="add-show" class="add" value="show">Entertainer or magic show</label><label class="chk"><input type="checkbox" id="add-photo" class="add" value="photo">Photographer</label><label class="chk"><input type="checkbox" id="add-bags" class="add" value="bags">Party bags</label></fieldset>
+<fieldset class="full"><legend>What do they enjoy? (optional)</legend><div class="grid"><label class="chk"><input type="checkbox" id="act-play" class="act" value="play">Games and play</label><label class="chk"><input type="checkbox" id="act-jump" class="act" value="jump">Trampoline</label><label class="chk"><input type="checkbox" id="act-action" class="act" value="action">Missions and adventure</label><label class="chk"><input type="checkbox" id="act-art" class="act" value="art">Art and craft</label><label class="chk"><input type="checkbox" id="act-science" class="act" value="science">Science</label><label class="chk"><input type="checkbox" id="act-spa" class="act" value="spa">Spa and glam</label></div></fieldset>
+<details class="full"><summary>Customise: extras, cake, area, time</summary>
+<fieldset><legend>Must have</legend><div class="grid"><label class="chk"><input type="checkbox" id="add-meal" class="add" value="meal">Kids' meal</label><label class="chk"><input type="checkbox" id="add-host" class="add" value="host">Party host</label><label class="chk"><input type="checkbox" id="add-decor" class="add" value="decor">Decoration</label><label class="chk"><input type="checkbox" id="add-face" class="add" value="face">Face painting</label><label class="chk"><input type="checkbox" id="add-show" class="add" value="show">Entertainer or character</label><label class="chk"><input type="checkbox" id="add-bags" class="add" value="bags">Party bags</label></div></fieldset>
+<div class="grid">
+<label>Area<select id="area"><option value="any">Anywhere</option><option>Ibn Battuta Mall</option><option>Festival City</option><option>Motor City</option></select></label>
+<label>How long?<select id="len"><option value="short">A few hours</option><option value="full">Full day</option></select></label>
+<label>Cake<select id="cakeBy"><option value="venue">Venue's or undecided</option><option value="own">Our own</option></select></label>
+<label>Food<select id="foodBy"><option value="venue">Venue's</option><option value="own">Our own</option></select></label>
+</div></details>
 <button class="full">Show my options</button>
 </form>
 
@@ -75,70 +76,90 @@ fieldset{border:0;padding:0;margin:0}legend{font-size:14px;font-weight:600;paddi
 </section>
 </main>
 <script>
-// SAMPLE DATA: replace with checked venue research.
-// cake / food / add-on values: 0 = included or no fee, number = AED, false = not available, null = not confirmed.
-// ownCake / ownFood = venue's fee for bringing your own. full = extra AED per child for a full day.
-const x=(host,decor,face,show,photo,bags)=>({host,decor,face,show,photo,bags});
-const V=[
-{name:"Sample Jump Park",area:"Al Quoz",acts:["jump","sport"],ages:[5,12],wd:125,we:150,min:12,adult:45,cake:350,ownCake:50,ownFood:false,full:null,add:x(0,0,false,600,null,25),checked:"Sample"},
-{name:"Sample Art Studio",area:"Jumeirah",acts:["art","cook"],ages:[4,10],wd:140,we:160,min:10,adult:40,cake:300,ownCake:0,ownFood:200,full:false,add:x(0,250,350,false,500,30),checked:"Sample"},
-{name:"Sample Play Town",area:"Jumeirah",acts:["soft","art"],ages:[2,7],wd:110,we:135,min:15,adult:35,cake:null,ownCake:null,ownFood:null,full:false,add:x(0,0,300,700,null,20),checked:"Sample"},
-{name:"Sample Sports Hub",area:"Dubai Marina",acts:["sport","jump"],ages:[6,12],wd:100,we:120,min:15,adult:null,cake:320,ownCake:0,ownFood:0,full:90,add:x(0,200,false,false,450,null),checked:"Sample"},
-{name:"Sample Mini Makers",area:"Al Quoz",acts:["art","cook","soft"],ages:[3,9],wd:165,we:185,min:10,adult:0,cake:0,ownCake:false,ownFood:false,full:80,add:x(0,0,0,800,600,null),checked:"Sample"},
-{name:"Sample Splash Club",area:"Jumeirah",acts:["water","soft","sport"],ages:[3,11],wd:130,we:155,min:12,adult:50,cake:280,ownCake:100,ownFood:false,full:100,add:x(250,300,300,650,500,30),checked:"Sample"},
-{name:"Sample Garden Venue",area:"Dubai Marina",acts:["sport","art","water"],ages:[2,12],wd:90,we:115,min:20,adult:55,cake:300,ownCake:0,ownFood:300,full:60,add:x(300,400,350,750,550,25),checked:"Sample"}];
-const NAMES={soft:"soft play",jump:"trampoline and climbing",art:"art and craft",sport:"sports and games",water:"water play",cook:"cooking or science",host:"party host",decor:"theme decoration",face:"face painting",show:"entertainer or magic show",photo:"photographer",bags:"party bags"};
-const $=i=>document.getElementById(i),aed=n=>"AED "+n.toLocaleString("en-US");
+// From brochures shared Dec 2026. Not confirmed with venues. wd = Mon-Thu, we = Fri-Sun.
+// inc = listed as included. opt = listed price: [AED, "child" or "flat", "from"?]. Anything else = ask the venue.
+const V=[];
+function venue(info,packs){packs.forEach(k=>V.push({...info,...k,opt:{...info.opt,...k.opt},inc:(info.inc+" "+(k.inc||"")).trim().split(" ")}))}
+const kp="meal host decor show";
+venue({venue:"Kidzpalooza",area:"Ibn Battuta Mall",min:15,vat:"add",off:.1,inc:kp,time:"2 hours",opt:{}},[
+{pack:"Purple (Mon–Thu only)",wd:125,we:null,acts:["play"]},
+{pack:"Gold",wd:155,we:155,acts:["play","art"],inc:"face bags"},
+{pack:"Themed",wd:170,we:170,acts:["play","art"],inc:"face bags"},
+{pack:"Canvas Painting",wd:170,we:170,acts:["play","art"],inc:"face bags"},
+{pack:"Ceramic Brass",wd:155,we:155,acts:["play","art"]},
+{pack:"Ceramic Bronze",wd:175,we:175,acts:["play","art"],inc:"face bags"},
+{pack:"Spa",wd:175,we:175,acts:["spa","art","play"],inc:"bags"}]);
+const xd={area:"Festival City",min:1,free:true,inc:"meal host",time:"Total time not stated",opt:{decor:[250,"flat","from"]}};
+venue({...xd,venue:"X-Strike",vat:"incl",opt:{...xd.opt,bags:[16,"child","from"]}},[
+{pack:"Boots on the Ground",wd:175,we:190,acts:["action"]},{pack:"Bite the Bullet",wd:195,we:210,acts:["action"]}]);
+const wh={...xd,venue:"woo-hoo!",vat:"?",opt:{...xd.opt,face:[30,"child"],bags:[15,"child","from"]}};
+venue(wh,[{pack:"Classic",wd:140,we:160,acts:["play","science"],socks:10},
+{pack:"Premium",wd:180,we:200,acts:["play","science","art"],socks:10},
+{pack:"Ultimate Bash",wd:220,we:240,acts:["play","science","art"],inc:"decor"}]);
+venue({...xd,venue:"DARE",vat:"?",opt:{...xd.opt,bags:[15,"child","from"]}},[
+{pack:"Mission Party",wd:179,we:199,acts:["action","play"],socks:10},
+{pack:"Ultimate Quest",wd:229,we:249,acts:["action","play"],inc:"decor"}]);
+venue({venue:"Air Maniax",area:"Motor City",min:8,vat:"?",inc:"meal host",ownCake:true,ownFood:false,opt:{},note:"Flyer marks the kids' meal 'TBC'. Deposit is non-refundable."},[
+{pack:"Silver",wd:103,we:129,acts:["jump"],time:"60 min jumping, 30 min room",opt:{bags:[50,"child"],decor:[25,"child"]}},
+{pack:"Gold",wd:135,we:169,acts:["jump"],time:"60 min jumping, 30 min room",inc:"bags",opt:{decor:[25,"child"]}},
+{pack:"Diamond",wd:167,we:209,acts:["jump"],time:"90 min jumping, 30 min room",inc:"bags decor"}]);
+venue({venue:"Inflatable Giant",area:"Area not in brochure",min:15,vat:"?",inc:"host decor show",time:"Time not in brochure",opt:{}},[
+{pack:"Tier 3 Giant VIP",base:5685,extra:209,acts:["jump","play"],inc:"face",note:"Includes adult catering. Other tiers not added yet."}]);
+const NAMES={play:"games and play",jump:"trampoline",action:"missions and adventure",art:"art and craft",science:"science",spa:"spa and glam",meal:"kids' meal",host:"party host",decor:"decoration",face:"face painting",show:"entertainer or character",bags:"party bags"};
+const $=i=>document.getElementById(i),aed=n=>"AED "+Math.round(n).toLocaleString("en-US");
 const picked=c=>[...document.querySelectorAll("."+c+":checked")].map(e=>e.value);
 let shown=[],start=Date.now();
 function cost(v,q){
- const day=new Date(q.date+"T12:00").getDay(),we=day===0||day===6||day===5,rate=we?v.we:v.wd,billed=Math.max(q.kids,v.min);
- const rows=[[`${billed} children × ${rate} (${we?"Fri–Sun":"Mon–Thu"}, kids' meal in price)`,billed*rate]];
- if(q.len==="full")rows.push(["Full day supplement",v.full===null?null:v.full*billed]);
- if(q.foodBy==="venue"){if(q.adults)rows.push([`Venue food for ${q.adults} adults`,v.adult===null?null:v.adult*q.adults])}
- else rows.push(["Fee to bring your own food",v.ownFood]);
- rows.push(q.cakeBy==="venue"?["Venue cake",v.cake]:["Fee to bring your own cake",v.ownCake]);
- if(q.ownSpend&&(q.cakeBy==="own"||q.foodBy==="own"))rows.push(["Your own cake or food (your figure)",q.ownSpend]);
- const missing=[];
- q.add.forEach(k=>{const n=v.add[k];if(n===false)missing.push(NAMES[k]);else rows.push([NAMES[k][0].toUpperCase()+NAMES[k].slice(1),n===null?null:k==="bags"?n*q.kids:n])});
- return{v,rows,missing,billed,hit:q.acts.filter(a=>v.acts.includes(a)),unknown:rows.some(r=>r[1]===null),total:rows.reduce((t,r)=>t+(r[1]||0),0)};
+ const day=new Date(q.date+"T12:00").getDay(),we=day===0||day===5||day===6,rows=[];
+ if(v.base){rows.push([`Package for ${v.min} children`,v.base]);if(q.kids>v.min)rows.push([`${q.kids-v.min} extra × ${v.extra}`,(q.kids-v.min)*v.extra])}
+ else{const rate=we?v.we:v.wd;if(rate===null)return null;const n=Math.max(q.kids-(v.free?1:0),v.min);
+  rows.push([`${n} children × ${rate}`,n*rate]);if(v.free)rows.push(["Birthday child",0]);
+  if(v.off&&!we)rows.push(["Mon–Thu discount 10% (not holidays)",-n*rate*v.off])}
+ if(v.socks)rows.push([`Socks ${q.kids} × ${v.socks}`,q.kids*v.socks]);
+ const ask=[];
+ q.add.forEach(k=>{if(v.inc.includes(k))return rows.push([cap(NAMES[k]),0]);const o=v.opt[k];
+  if(o)rows.push([cap(NAMES[k])+(o[2]?" (starting price)":""),o[1]==="child"?o[0]*q.kids:o[0]]);else ask.push(NAMES[k])});
+ let total=rows.reduce((t,r)=>t+r[1],0);
+ if(v.vat==="add"){rows.push(["VAT 5%",total*.05]);total*=1.05}
+ return{v,rows,ask,total,hit:q.acts.filter(a=>v.acts.includes(a))};
 }
+const cap=t=>t[0].toUpperCase()+t.slice(1);
 function render(){
- const q={date:$("date").value,age:+$("age").value,kids:+$("kids").value,adults:+$("adults").value,budget:+$("budget").value,area:$("area").value,len:$("len").value,cakeBy:$("cakeBy").value,foodBy:$("foodBy").value,ownSpend:+$("ownSpend").value,acts:picked("act"),add:picked("add")};
- if(!q.date||!q.kids||!q.age)return;
- const fit=V.filter(v=>q.age>=v.ages[0]&&q.age<=v.ages[1]
-  &&(q.len!=="full"||v.full!==false)&&(q.cakeBy!=="own"||v.ownCake!==false)&&(q.foodBy!=="own"||v.ownFood!==false)
-  &&(!q.acts.length||q.acts.some(a=>v.acts.includes(a)))).map(v=>cost(v,q));
- shown=fit.sort((a,b)=>(b.total<=q.budget)-(a.total<=q.budget)||b.hit.length-a.hit.length||a.missing.length-b.missing.length||(q.area===b.v.area)-(q.area===a.v.area)||a.total-b.total).slice(0,3);
- $("head").textContent=shown.length?`Your options (${shown.length})`:"No sample venue fits all of that";
- $("how").textContent=shown.length?"Ordered by budget, activities, extras, area, then cost. No venue can pay to move up.":"Try removing full day, own food or own cake, or choose more activities.";
- $("results").innerHTML=shown.map((o,i)=>{const list=a=>a.map(k=>NAMES[k]).join(", ");
-  return `<article class="ticket"><h3>Option ${i+1}: ${o.v.name}</h3><div class="small">${o.v.area} · ${q.len==="full"?"Full day":"2–3 hours"}</div>
-  <div class="total">${o.unknown?"At least ":"About "}${aed(o.total)}</div>
+ const q={date:$("date").value,kids:+$("kids").value,budget:+$("budget").value,area:$("area").value,len:$("len").value,cakeBy:$("cakeBy").value,foodBy:$("foodBy").value,acts:picked("act"),add:picked("add")};
+ if(!q.date||!q.kids)return;
+ const all=q.len==="full"?[]:V.filter(v=>(q.area==="any"||v.area===q.area)&&(q.foodBy!=="own"||v.ownFood!==false)&&(!q.acts.length||q.acts.some(a=>v.acts.includes(a)))).map(v=>cost(v,q)).filter(Boolean);
+ all.sort((a,b)=>(b.total<=q.budget)-(a.total<=q.budget)||b.hit.length-a.hit.length||a.ask.length-b.ask.length||a.total-b.total);
+ const seen=new Set();shown=all.filter(o=>!seen.has(o.v.venue)&&seen.add(o.v.venue)).slice(0,3);
+ $("head").textContent=shown.length?`Your options (${shown.length})`:q.len==="full"?"No full-day packages yet":"Nothing matches all of that";
+ $("how").textContent=shown.length?"One package per venue, ordered by budget, activities, must-haves, then cost. No venue can pay to move up.":q.len==="full"?"None of our brochures list a full day. Choose a few hours, or ask venues directly.":"Try fewer choices under Customise.";
+ $("results").innerHTML=shown.map((o,i)=>{const v=o.v,more=all.filter(x=>x.v.venue===v.venue&&x!==o);
+  return `<article class="ticket"><h3>${i+1}. ${v.venue}: ${v.pack}</h3><div class="small">${v.area} · ${v.time}</div>
+  <div class="total">${o.ask.length?"At least ":"About "}${aed(o.total)}</div>
   ${o.total>q.budget?`<div class="over">${aed(o.total-q.budget)} over budget</div>`:""}
-  <table>${o.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]===null?"Not confirmed":r[1]===0?"No extra charge":aed(r[1])}</td></tr>`).join("")}</table>
-  <p class="small">${q.acts.length?`<b>Your activities here:</b> ${list(o.hit)}<br>`:`<b>Activities:</b> ${list(o.v.acts)}<br>`}${o.missing.length?`<b class="over">Not offered:</b> ${o.missing.join(", ")}<br>`:""}<b>Outside cake:</b> ${rule(o.v.ownCake)}<br><b>Outside food:</b> ${rule(o.v.ownFood)}<br>${o.billed>q.kids?`You pay for at least ${o.v.min} children.<br>`:""}Sample prices. VAT not checked.</p></article>`}).join("");
+  ${o.ask.length?`<div class="over">Ask the venue about: ${o.ask.join(", ")}</div>`:""}
+  <details><summary>See cost breakdown</summary><table>${o.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]===0?"Included":r[1]<0?"− "+aed(-r[1]):aed(r[1])}</td></tr>`).join("")}</table>
+  <p class="small">Cake price: not listed. Outside cake: ${v.ownCake?"allowed":"ask the venue"}. Outside food: ${v.ownFood===false?"not allowed":"ask the venue"}.<br>${v.vat==="incl"?"Price includes VAT.":v.vat==="add"?"VAT added.":"Brochure doesn't say if VAT is included."} ${v.note||""}</p></details>
+  ${more.length?`<details><summary>${more.length} more at ${v.venue}</summary><table>${more.map(x=>`<tr><td>${x.v.pack}</td><td>${aed(x.total)}</td></tr>`).join("")}</table></details>`:""}</article>`}).join("");
 }
-const rule=n=>n===false?"not allowed":n===null?"not confirmed":n?"allowed, fee "+aed(n):"allowed, no fee";
 function copy(text,msg){
  const out=$("out");const fallback=()=>{out.hidden=false;out.value=text;out.select();$("msg").textContent="Press and hold the text below to copy it."};
  navigator.clipboard?navigator.clipboard.writeText(text).then(()=>{$("msg").textContent=msg}).catch(fallback):fallback();
 }
 $("brief").addEventListener("submit",e=>{e.preventDefault();render();$("head").scrollIntoView()});
 $("brief").addEventListener("change",render);
-$("share").addEventListener("click",()=>{const send=t=>navigator.share?navigator.share({text:t}).catch(()=>{}):copy(t,"Copied.");send("Birthday options (TEST, made-up prices)\n"+shown.map((o,i)=>`${i+1}. ${o.v.name}: ${o.unknown.length?"at least":"about"} ${aed(o.total)}`).join("\n"));});
+$("share").addEventListener("click",()=>{const send=t=>navigator.share?navigator.share({text:t}).catch(()=>{}):copy(t,"Copied.");send("Birthday options (TEST, unconfirmed prices)\n"+shown.map((o,i)=>`${i+1}. ${o.v.venue+" "+o.v.pack}: ${o.ask.length?"at least":"about"} ${aed(o.total)}`).join("\n"));});
 const KEY="party-feedback";let memory=[];
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||memory}catch(e){return memory}}
 function count(){$("count").textContent=`Parent answers saved on this phone: ${load().length}`}
 $("save").addEventListener("click",()=>{
  const p=$("pick").value,o=p.startsWith("Option")&&shown[+p.slice(7)-1];
  const list=load();list.push(`Parent ${list.length+1}
-Shortlist: ${p}${o?" ("+o.v.name+")":""}
+Shortlist: ${p}${o?" ("+o.v.venue+" "+o.v.pack+")":""}
 Cost clarity: ${$("sure").value}/5
 Missing: ${$("missing").value}
 Last party: ${$("last").value}
 Minutes: ${Math.round((Date.now()-start)/60000)}
-Brief: age ${$("age").value}, ${$("kids").value} children, budget ${$("budget").value}, ${$("len").value} party, cake ${$("cakeBy").value}, food ${$("foodBy").value}
+Brief: ${$("kids").value} children, budget ${$("budget").value}, time ${$("len").value}, cake ${$("cakeBy").value}, food ${$("foodBy").value}
 Activities: ${picked("act").join(", ")||"any"}
 Extras: ${picked("add").join(", ")||"none"}`);
  memory=list;let msg="Saved. The form is ready for the next parent.";
