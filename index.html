@@ -73,13 +73,18 @@ summary{font-weight:600;cursor:pointer;padding:6px 0;color:var(--accent)}details
 <label>Turning<input type="number" id="iage" min="1" max="13" value="6"></label>
 <label>Theme<select id="itheme"><option value="">Confetti</option><option>Dinosaur</option><option>Jungle</option><option>Princess</option><option>Superhero</option><option>Unicorn</option><option>Barbie</option><option>Lego</option><option>Minecraft</option><option>Avengers</option><option>Football</option><option>Secret agent</option><option>Rockstar</option><option>Flower tea</option><option>Spa</option><option>Art</option></select></label>
 <label>Start time<input type="time" id="itime" value="16:00"></label>
+<label>End time<input type="time" id="iend" value="18:00"></label>
 <label class="full">Date<input type="date" id="idate" value="2027-02-06"></label>
 <label class="full">Venue<input id="ivenue" maxlength="50" placeholder="Venue and mall"></label>
-<label class="full">RSVP line<input id="irsvp" maxlength="50" placeholder="RSVP to Mum by 30 Jan"></label>
+<label class="full">RSVP line<input id="irsvp" maxlength="50" placeholder="RSVP: name and number"></label>
+<label class="full">Background picture (optional)<input type="file" id="iphoto" accept="image/*"></label>
 </div>
+<p class="small">For artwork like a 3D poster: copy the prompt, make a picture in an AI image app, then add it above.</p>
+<p><button type="button" id="prompt">Copy artwork prompt</button></p>
+<p class="small" id="pmsg" role="status"></p>
 <p><button type="button" id="make">Make invite</button></p>
 <p class="small">Made on your phone. Nothing is uploaded or saved.</p>
-<canvas id="card" width="1080" height="1350" hidden aria-label="Invite preview"></canvas>
+<canvas id="card" width="1080" height="1520" hidden aria-label="Invite preview"></canvas>
 <button type="button" id="sendcard" hidden>Share invite</button>
 </section>
 
@@ -198,22 +203,50 @@ function copy(text,msg){
  const out=$("out");const fallback=()=>{out.hidden=false;out.value=text;out.select();$("msg").textContent="Press and hold the text below to copy it."};
  navigator.clipboard?navigator.clipboard.writeText(text).then(()=>{$("msg").textContent=msg}).catch(fallback):fallback();
 }
-const ART={Dinosaur:["🦕","#2f7d4f"],Jungle:["🐒","#4d7c0f"],Princess:["👑","#b0306f"],Superhero:["⚡","#1d4ed8"],Unicorn:["🦄","#7c3aed"],Barbie:["🎀","#db2777"],Lego:["🧱","#c2410c"],Minecraft:["⛏️","#3f6212"],Avengers:["🛡️","#991b1b"],Football:["⚽","#166534"],"Secret agent":["🕵️","#111827"],Rockstar:["🎸","#581c87"],"Flower tea":["🌸","#9d4e7c"],Spa:["💅","#be185d"],Art:["🎨","#0f766e"],"":["🎉","#c02672"]};
-function drawCard(){
- const c=$("card"),g=c.getContext("2d"),[icon,col]=ART[$("itheme").value];
- g.fillStyle=col;g.fillRect(0,0,1080,1350);
- ["#ffd23f","#3ec1d3","#ff7eb6","#b5e655"].forEach((k,n)=>{g.fillStyle=k;for(let i=n;i<70;i+=4){g.beginPath();g.arc((i*197)%1080,(i*331)%1350,10+i%14,0,7);g.fill()}});
- g.fillStyle="#fff";g.beginPath();g.roundRect(80,80,920,1190,48);g.fill();g.textAlign="center";
- const line=(t,y,size,color=col,w=700)=>{g.fillStyle=color;g.font=`${w} ${size}px 'Baloo 2',system-ui,sans-serif`;g.fillText(t,540,y,840)};
- const d=$("idate").value,t=$("itime").value;
- line(icon,330,190);line("You're invited!",460,88);
- line(`${$("iname").value.trim()||"Our star"} is turning ${$("iage").value}`,575,70,"#17213a");
- line($("itheme").value?`${$("itheme").value} party`:"Birthday party",660,52);
- line(d?new Date(d+"T12:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"",810,50,"#17213a");
- line(t?new Date("2000-01-01T"+t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}):"",885,50,"#17213a");
- line($("ivenue").value,980,48,"#17213a",600);line($("irsvp").value,1150,40,"#59627a",600);
+const ART={Dinosaur:["🦕","#2f7d4f"],Jungle:["🐒","#4d7c0f"],Princess:["👑","#b0306f"],Superhero:["⚡","#1d4ed8"],Unicorn:["🦄","#7c3aed"],Barbie:["🎀","#db2777"],Lego:["🏎️","#c2410c"],Minecraft:["⛏️","#3f6212"],Avengers:["🛡️","#991b1b"],Football:["⚽","#166534"],"Secret agent":["🕵️","#111827"],Rockstar:["🎸","#581c87"],"Flower tea":["🌸","#9d4e7c"],Spa:["💅","#be185d"],Art:["🎨","#0f766e"],"":["🎉","#c02672"]};
+const F="'Baloo 2',system-ui,sans-serif";
+async function drawCard(){
+ try{await document.fonts.load("700 80px 'Baloo 2'")}catch(e){}
+ const c=$("card"),g=c.getContext("2d"),th=$("itheme").value,[icon,col]=ART[th],W=1080,H=1520;
+ const box=(x,y,w,h,r,fill)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill()};
+ const grad=(y0,y1,a,b)=>{const q=g.createLinearGradient(0,y0,0,y1);q.addColorStop(0,a);q.addColorStop(1,b);return q};
+ const text=(t,x,y,size,fill,max=960)=>{g.font=`700 ${size}px ${F}`;g.textAlign="center";g.fillStyle=fill;g.fillText(t,x,y,max)};
+ const solid=(t,y,size,face,side,depth)=>{g.font=`700 ${size}px ${F}`;g.textAlign="center";g.lineJoin="round";g.lineWidth=22;g.strokeStyle=side;
+  for(let i=depth;i>=0;i-=3)g.strokeText(t,540,y+i,940);g.fillStyle=face;g.fillText(t,540,y,940)};
+ const file=$("iphoto").files[0];let photo=null;
+ if(file)try{photo=await createImageBitmap(file)}catch(e){$("pmsg").textContent="Couldn't read that picture. Try a JPG or PNG."}
+ if(photo){const k=Math.max(W/photo.width,H/photo.height);g.drawImage(photo,(W-photo.width*k)/2,(H-photo.height*k)/2,photo.width*k,photo.height*k);
+  g.fillStyle=grad(250,H,"rgba(8,12,40,0)","rgba(8,12,40,.92)");g.fillRect(0,0,W,H)}
+ else{g.fillStyle=grad(0,H,col,"#0b1030");g.fillRect(0,0,W,H);
+  for(let i=0;i<14;i++){g.save();g.translate(540,520);g.rotate(i*Math.PI/7);g.fillStyle="rgba(255,255,255,.05)";g.beginPath();g.moveTo(0,0);g.lineTo(1300,-110);g.lineTo(1300,110);g.fill();g.restore()}
+  const balloon=(x,y,r,k)=>{g.strokeStyle="rgba(255,255,255,.6)";g.lineWidth=3;g.beginPath();g.moveTo(x,y+r*1.2);g.quadraticCurveTo(x+30,y+r*2,x-10,y+r*2.8);g.stroke();
+   const q=g.createRadialGradient(x-r*.35,y-r*.45,r*.1,x,y,r*1.25);q.addColorStop(0,"#fff");q.addColorStop(.25,k);q.addColorStop(1,"#40104a");g.fillStyle=q;g.beginPath();g.ellipse(x,y,r,r*1.22,0,0,7);g.fill()};
+  balloon(120,170,85,"#ff4f9a");balloon(245,100,60,"#ffd23f");balloon(955,150,88,"#2fd0e6");balloon(840,90,55,"#9ee64a");
+  for(let i=0;i<110;i++){g.fillStyle=["#ffd23f","#3ec1d3","#ff7eb6","#b5e655"][i%4];g.save();g.translate((i*197)%W,(i*331)%H);g.rotate(i);g.fillRect(-9,-4,18,8);g.restore()}
+  text(icon,540,390,250,"#fff")}
+ const brick=(x,y,w,k)=>{for(let i=0;i<Math.floor(w/55);i++)box(x+12+i*55,y-18,34,26,8,k);box(x,y,w,75,12,k);box(x,y+55,w,20,8,"rgba(0,0,0,.2)")};
+ if(th==="Lego"){brick(20,1420,170,"#e53935");brick(890,1420,170,"#1e88e5");brick(75,1335,110,"#fdd835")}
+ g.shadowColor="rgba(0,0,0,.5)";g.shadowBlur=18;
+ text("YOU'RE INVITED TO",540,505,56,"#fff");g.shadowBlur=0;
+ const name=($("iname").value.trim()||"Our star").toUpperCase(),n=+$("iage").value,
+  ord=n+(n%10===1&&n!==11?"ST":n%10===2&&n!==12?"ND":n%10===3&&n!==13?"RD":"TH");
+ solid(name+"'S",660,170,"#fff","#14215c",18);
+ box(105,725,870,175,40,"#c98a00");box(105,710,870,175,40,grad(710,885,"#ffe35c","#ffc21a"));
+ text(ord+" BIRTHDAY",540,835,112,"#14215c",820);
+ box(285,865,510,85,24,grad(865,950,"#ff5a4f","#c41f2b"));text(th?th.toUpperCase()+" PARTY":"CELEBRATION",540,925,48,"#fff",470);
+ g.shadowColor="#c56bff";g.shadowBlur=35;box(55,1000,970,260,40,"rgba(14,22,70,.94)");g.strokeStyle="#8fb4ff";g.lineWidth=5;g.stroke();g.shadowBlur=0;
+ const d=$("idate").value,day=d?new Date(d+"T12:00"):null,time=t=>t?new Date("2000-01-01T"+t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}):"";
+ const [place,...rest]=$("ivenue").value.split(",");
+ const cols=[["📅",day?day.toLocaleDateString("en-GB",{weekday:"long"}).toUpperCase()+",":"",day?day.toLocaleDateString("en-GB",{day:"numeric",month:"long"}).toUpperCase():""],
+  ["🕒",time($("itime").value)+($("iend").value?" –":""),time($("iend").value)],["📍",place.trim().toUpperCase(),rest.join(",").trim()]];
+ cols.forEach((t,i)=>{const x=218+i*322;text(t[0],x,1085,62,"#ffd23f");text(t[1],x,1160,40,"#fff",290);text(t[2],x,1215,i===2?32:40,"#fff",290);
+  if(i){g.fillStyle="rgba(255,255,255,.35)";g.fillRect(x-162,1045,3,175)}});
+ const r=$("irsvp").value.trim();
+ if(r){box(110,1310,860,115,55,grad(1310,1425,"#ffdf4d","#ffb01f"));text(r,540,1383,48,"#14215c",790)}
  c.hidden=false;$("sendcard").hidden=false;
 }
+$("prompt").addEventListener("click",()=>{const t=`Glossy 3D cartoon poster background for a child's ${$("itheme").value||"colourful"} birthday party at an indoor play park. Neon lights, slides, ball pit, balloons, vivid colours. Portrait 2:3. No text, logos, brands or known characters. Put the action in the top third and keep the lower two thirds simple and dark.`;
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$("pmsg").textContent="Prompt copied."}).catch(()=>{$("pmsg").textContent=t})});
 $("make").addEventListener("click",drawCard);
 $("sendcard").addEventListener("click",()=>$("card").toBlob(b=>{const f=new File([b],"invite.png",{type:"image/png"});
  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(()=>{});
@@ -239,7 +272,7 @@ Activities: ${picked("act").join(", ")||"any"}
 Extras: ${picked("add").join(", ")||"none"}`);
  memory=list;let msg="Saved. The form is ready for the next parent.";
  try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){msg="Couldn't save on this phone. Copy all answers before closing."}
- $("brief").reset();["iname","ivenue","irsvp"].forEach(i=>$(i).value="");$("card").hidden=$("sendcard").hidden=true;["pick","sure","missing","last"].forEach(i=>{const e=$(i);e.tagName==="SELECT"?e.selectedIndex=0:e.value=""});
+ $("brief").reset();["iname","ivenue","irsvp","iphoto"].forEach(i=>$(i).value="");$("card").hidden=$("sendcard").hidden=true;["pick","sure","missing","last"].forEach(i=>{const e=$(i);e.tagName==="SELECT"?e.selectedIndex=0:e.value=""});
  start=Date.now();$("out").hidden=true;render();count();$("msg").textContent=msg;
 });
 $("all").addEventListener("click",()=>{const l=load();l.length?copy(l.join("\n\n"),"Copied all answers."):$("msg").textContent="No answers saved yet."});
