@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birthday party cost compare</title>
+<meta name="theme-color" content="#c02672">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+/* one column: brief -> three tickets -> feedback */
+:root{--bg:#f4f6fb;--card:#fff;--ink:#17213a;--muted:#59627a;--line:#d8ddea;--accent:#c02672;--soft:#fff2c9;
+--display:'Baloo 2',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#11162a;--card:#1b2240;--ink:#eef0fa;--muted:#a9b1cc;--line:#333c63;--accent:#ff78b6;--soft:#3d3417}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#11162a;--card:#1b2240;--ink:#eef0fa;--muted:#a9b1cc;--line:#333c63;--accent:#ff78b6;--soft:#3d3417}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body)}
+main{max-width:560px;margin:auto;padding:16px}h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<style>
+.note{background:var(--soft);border-radius:8px;padding:8px 12px;font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:600}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px;margin-top:4px}
+button{font:600 16px var(--body);background:var(--accent);color:var(--card);border:0;border-radius:10px;padding:12px;cursor:pointer;width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+<h1>What will the party really cost?</h1>
+<p class="note"><b>Test version.</b> Venues and prices are made up. Please don't book from them.</p>
+<form id="brief" class="box grid">
+<label class="full">Party date<input type="date" id="date" value="2027-02-06" required></label>
+<label>Child's age<input type="number" id="age" min="1" max="12" value="6" required></label>
+<label>Children coming<input type="number" id="kids" min="1" max="60" value="15" required></label>
+<label>Adults eating<input type="number" id="adults" min="0" max="60" value="10" required></label>
+<label>Budget (AED)<input type="number" id="budget" min="500" step="100" value="3500" required></label>
+<label class="full">Area<select id="area"><option value="any">Anywhere in Dubai</option><option>Al Quoz</option><option>Jumeirah</option><option>Dubai Marina</option></select></label>
+<label class="full">Child enjoys<select id="likes"><option value="any">No preference</option><option value="active">Active play</option><option value="creative">Art and craft</option><option value="soft">Soft play</option></select></label>
+<button class="full">Show my 3 options</button>
+</form>
+
+<style>
+.ticket{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:14px;padding:16px;margin:12px 0}
+.total{font:700 30px var(--display);font-variant-numeric:tabular-nums}
+.ticket table{width:100%;border-collapse:collapse;font-size:14px}.ticket td{padding:5px 0;border-bottom:1px dashed var(--line)}
+.ticket td+td{text-align:right;font-variant-numeric:tabular-nums;padding-left:8px}
+.small{font-size:14px;color:var(--muted)}.over{color:var(--accent);font-weight:600}
+</style>
+<section aria-live="polite"><h2 id="head">Your options</h2><p class="small" id="how"></p><div id="results"></div>
+<button type="button" id="share">Share comparison</button></section>
+
+<section class="box">
+<h2>Tell us what you think</h2>
+<p class="small" id="count"></p>
+<label>Which would you shortlist?<select id="pick"><option>Not sure yet</option><option>Option 1</option><option>Option 2</option><option>Option 3</option><option>None of them</option></select></label>
+<label>Do you know what it would cost? (1 = no, 5 = yes)<select id="sure"><option>-</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>What is still missing?<textarea id="missing" rows="2"></textarea></label>
+<label>How did you plan your last party, and what was hardest?<textarea id="last" rows="2"></textarea></label>
+<p class="small">Please don't include your child's name or contact details.</p>
+<button type="button" id="save">Save answers on this phone</button>
+<p class="small" id="msg" role="status">Answers stay on this phone until you copy or share them.</p>
+<p><button type="button" id="all">Copy all saved answers</button></p>
+<textarea id="out" rows="6" hidden readonly aria-label="Text to copy"></textarea>
+</section>
+</main>
+<script>
+// SAMPLE DATA: replace with checked venue research
+const V=[
+{name:"Sample Jump Park",area:"Al Quoz",likes:"active",ages:[5,12],wd:125,we:150,min:12,adult:45,cake:350,deco:0,extra:"Grip socks AED 15 per child",sock:15,has:"2 hours, host, kids' meal, basic decor",not:"Cake, adult food",checked:"Sample"},
+{name:"Sample Art Studio",area:"Jumeirah",likes:"creative",ages:[4,10],wd:140,we:160,min:10,adult:40,cake:300,deco:250,sock:0,has:"2 hours, craft activity, host, kids' meal",not:"Cake, decor, adult food",checked:"Sample"},
+{name:"Sample Play Town",area:"Jumeirah",likes:"soft",ages:[2,7],wd:110,we:135,min:15,adult:35,cake:null,deco:0,sock:10,has:"2 hours, party room, kids' meal, basic decor",not:"Adult food, cake price not confirmed",checked:"Sample"},
+{name:"Sample Sports Hub",area:"Dubai Marina",likes:"active",ages:[6,12],wd:100,we:120,min:15,adult:null,cake:320,deco:200,sock:0,has:"2 hours, coach-led games, kids' meal",not:"Cake, decor, adult food price not confirmed",checked:"Sample"},
+{name:"Sample Mini Makers",area:"Al Quoz",likes:"creative",ages:[3,9],wd:165,we:185,min:10,adult:0,cake:0,deco:0,sock:0,has:"2 hours, workshop, meals, cake, decor, adult refreshments",not:"Party bags",checked:"Sample"}];
+const $=i=>document.getElementById(i),aed=n=>"AED "+n.toLocaleString("en-US");
+let shown=[],start=Date.now();
+function cost(v,q){
+ const day=new Date(q.date+"T12:00").getDay(),we=day===0||day===6||day===5,rate=we?v.we:v.wd,billed=Math.max(q.kids,v.min);
+ const rows=[[`${billed} children × ${rate} (${we?"Fri–Sun":"Mon–Thu"})`,billed*rate],
+ [`Adult food × ${q.adults}`,v.adult===null?null:v.adult*q.adults],["Cake",v.cake],["Decoration",v.deco]];
+ if(v.sock)rows.push(["Socks",v.sock*q.kids]);
+ const unknown=rows.filter(r=>r[1]===null&&(q.adults>0||!r[0].startsWith("Adult")));
+ return{v,rows,unknown,billed,total:rows.reduce((s,r)=>s+(r[1]||0),0)};
+}
+function render(){
+ const q={date:$("date").value,age:+$("age").value,kids:+$("kids").value,adults:+$("adults").value,budget:+$("budget").value,area:$("area").value,likes:$("likes").value};
+ if(!q.date||!q.kids||!q.age)return;
+ const fit=V.filter(v=>q.age>=v.ages[0]&&q.age<=v.ages[1]).map(v=>cost(v,q));
+ const score=o=>(o.total<=q.budget?4:0)+(q.likes===o.v.likes?2:0)+(q.area===o.v.area?1:0);
+ shown=fit.sort((a,b)=>score(b)-score(a)||a.total-b.total).slice(0,3);
+ $("head").textContent=shown.length?`Your options (${shown.length})`:"No sample venue takes this age";
+ $("how").textContent=shown.length?"Ordered by fit: budget first, then interest, then area, then lower cost. No venue can pay to move up.":"Try an age from 2 to 12.";
+ $("results").innerHTML=shown.map((o,i)=>{const why=[`suits age ${q.age}`];
+  if(o.total<=q.budget)why.push(o.unknown.length?"known costs are within budget":"within budget");
+  if(q.likes===o.v.likes)why.push("matches interest");if(q.area===o.v.area)why.push("in your area");
+  return `<article class="ticket"><h3>Option ${i+1}: ${o.v.name}</h3><div class="small">${o.v.area}</div>
+  <div class="total">${o.unknown.length?"At least ":"About "}${aed(o.total)}</div>
+  ${o.total>q.budget?`<div class="over">${aed(o.total-q.budget)} over budget</div>`:""}
+  <table>${o.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]===null?"Not confirmed":r[1]===0?"No extra charge":aed(r[1])}</td></tr>`).join("")}</table>
+  <p class="small"><b>Includes:</b> ${o.v.has}<br><b>Not included:</b> ${o.v.not}<br>${o.billed>q.kids?`You pay for at least ${o.v.min} children.<br>`:""}<b>Shown because it:</b> ${why.join(", ")}<br>Sample prices. VAT not checked.</p></article>`}).join("");
+}
+function copy(text,msg){
+ const out=$("out");const fallback=()=>{out.hidden=false;out.value=text;out.select();$("msg").textContent="Press and hold the text below to copy it."};
+ navigator.clipboard?navigator.clipboard.writeText(text).then(()=>{$("msg").textContent=msg}).catch(fallback):fallback();
+}
+$("brief").addEventListener("submit",e=>{e.preventDefault();render();$("head").scrollIntoView()});
+$("brief").addEventListener("change",render);
+$("share").addEventListener("click",()=>{const send=t=>navigator.share?navigator.share({text:t}).catch(()=>{}):copy(t,"Copied.");send("Birthday options (TEST, made-up prices)\n"+shown.map((o,i)=>`${i+1}. ${o.v.name}: ${o.unknown.length?"at least":"about"} ${aed(o.total)}`).join("\n"));});
+const KEY="party-feedback";let memory=[];
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||memory}catch(e){return memory}}
+function count(){$("count").textContent=`Parent answers saved on this phone: ${load().length}`}
+$("save").addEventListener("click",()=>{
+ const p=$("pick").value,o=p.startsWith("Option")&&shown[+p.slice(7)-1];
+ const list=load();list.push(`Parent ${list.length+1}
+Shortlist: ${p}${o?" ("+o.v.name+")":""}
+Cost clarity: ${$("sure").value}/5
+Missing: ${$("missing").value}
+Last party: ${$("last").value}
+Minutes: ${Math.round((Date.now()-start)/60000)}
+Brief: age ${$("age").value}, ${$("kids").value} children, budget ${$("budget").value}`);
+ memory=list;let msg="Saved. The form is ready for the next parent.";
+ try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){msg="Couldn't save on this phone. Copy all answers before closing."}
+ $("brief").reset();["pick","sure","missing","last"].forEach(i=>{const e=$(i);e.tagName==="SELECT"?e.selectedIndex=0:e.value=""});
+ start=Date.now();$("out").hidden=true;render();count();$("msg").textContent=msg;
+});
+$("all").addEventListener("click",()=>{const l=load();l.length?copy(l.join("\n\n"),"Copied all answers."):$("msg").textContent="No answers saved yet."});
+count();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+render();
+</script>
+</body>
+</html>
