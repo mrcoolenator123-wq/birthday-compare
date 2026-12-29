@@ -39,13 +39,16 @@ summary{font-weight:600;cursor:pointer;padding:6px 0;color:var(--accent)}details
 <label class="full">Party date<input type="date" id="date" value="2027-02-06" required></label>
 <label>Child's age<input type="number" id="age" min="1" max="13" value="6" required></label>
 <label>Children, incl. birthday child<input type="number" id="kids" min="1" max="60" value="15" required></label>
+<label>Adults coming<input type="number" id="adults" min="0" max="80" value="10"></label>
+<label>Food for adults?<select id="adultFood"><option value="no">Not needed</option><option value="yes">Yes, include it</option></select></label>
 <label class="full">Budget (AED)<input type="number" id="budget" min="500" step="100" value="3500" required></label>
 <fieldset class="full"><legend>What do they enjoy? (optional)</legend><div class="grid"><label class="chk"><input type="checkbox" id="act-play" class="act" value="play">Games and play</label><label class="chk"><input type="checkbox" id="act-jump" class="act" value="jump">Trampoline</label><label class="chk"><input type="checkbox" id="act-action" class="act" value="action">Missions and adventure</label><label class="chk"><input type="checkbox" id="act-art" class="act" value="art">Art and craft</label><label class="chk"><input type="checkbox" id="act-science" class="act" value="science">Science</label><label class="chk"><input type="checkbox" id="act-spa" class="act" value="spa">Spa and glam</label></div></fieldset>
 <details class="full"><summary>Customise: extras, cake, area, time</summary>
 <fieldset><legend>Must have</legend><div class="grid"><label class="chk"><input type="checkbox" id="add-meal" class="add" value="meal">Kids' meal</label><label class="chk"><input type="checkbox" id="add-host" class="add" value="host">Party host</label><label class="chk"><input type="checkbox" id="add-decor" class="add" value="decor">Decoration</label><label class="chk"><input type="checkbox" id="add-face" class="add" value="face">Face painting</label><label class="chk"><input type="checkbox" id="add-show" class="add" value="show">Entertainer or character</label><label class="chk"><input type="checkbox" id="add-bags" class="add" value="bags">Party bags</label></div></fieldset>
 <div class="grid">
 <label>Area<select id="area"><option value="any">Anywhere</option><option>Ibn Battuta Mall</option><option>Festival City</option><option>Motor City</option><option>Al Barsha South</option></select></label>
-<label>How long?<select id="len"><option value="short">A few hours</option><option value="full">Full day</option></select></label>
+<label>Play access<select id="play"><option value="any">Any length</option><option value="full">Full day</option></select></label>
+<label class="full">Theme<select id="theme"><option value="">No preference</option><option>Dinosaur</option><option>Jungle</option><option>Princess</option><option>Superhero</option><option>Unicorn</option><option>Barbie</option><option>Lego</option><option>Minecraft</option><option>Avengers</option><option>Football</option><option>Secret agent</option><option>Rockstar</option><option>Flower tea</option><option>Spa</option><option>Art</option></select></label>
 <label>Cake<select id="cakeBy"><option value="venue">Venue's or undecided</option><option value="own">Our own</option></select></label>
 <label>Food<select id="foodBy"><option value="venue">Venue's</option><option value="own">Our own</option></select></label>
 </div></details>
@@ -61,6 +64,24 @@ summary{font-weight:600;cursor:pointer;padding:6px 0;color:var(--accent)}details
 </style>
 <section aria-live="polite"><h2 id="head">Your options</h2><p class="small" id="how"></p><div id="results"></div>
 <button type="button" id="share">Share comparison</button></section>
+
+<style>canvas{width:100%;height:auto;border-radius:12px;margin-top:12px}</style>
+<section class="box">
+<h2>Make the invite</h2>
+<div class="grid">
+<label>Child's first name<input id="iname" maxlength="20" autocomplete="off"></label>
+<label>Turning<input type="number" id="iage" min="1" max="13" value="6"></label>
+<label>Theme<select id="itheme"><option value="">Confetti</option><option>Dinosaur</option><option>Jungle</option><option>Princess</option><option>Superhero</option><option>Unicorn</option><option>Barbie</option><option>Lego</option><option>Minecraft</option><option>Avengers</option><option>Football</option><option>Secret agent</option><option>Rockstar</option><option>Flower tea</option><option>Spa</option><option>Art</option></select></label>
+<label>Start time<input type="time" id="itime" value="16:00"></label>
+<label class="full">Date<input type="date" id="idate" value="2027-02-06"></label>
+<label class="full">Venue<input id="ivenue" maxlength="50" placeholder="Venue and mall"></label>
+<label class="full">RSVP line<input id="irsvp" maxlength="50" placeholder="RSVP to Mum by 30 Jan"></label>
+</div>
+<p><button type="button" id="make">Make invite</button></p>
+<p class="small">Made on your phone. Nothing is uploaded or saved.</p>
+<canvas id="card" width="1080" height="1350" hidden aria-label="Invite preview"></canvas>
+<button type="button" id="sendcard" hidden>Share invite</button>
+</section>
 
 <section class="box">
 <h2>Tell us what you think</h2>
@@ -110,51 +131,95 @@ const lb={venue:"Like Bricks",area:"Ibn Battuta Mall",ages:[1,13],ownCake:true,v
 venue(lb,[{pack:"Play Party",wd:145,we:165,min:8,time:"2 hours",acts:["play"],inc:"decor"},
 {pack:"Themed Party",wd:195,we:230,min:12,free:true,time:"2.5 hours",acts:["play"],inc:"meal bags"},
 {pack:"VIP Party",wd:265,we:305,min:15,free:true,time:"3 hours",acts:["play"],inc:"meal bags decor face show"}]);
-const zm={venue:"Zamania",area:"Ibn Battuta Mall",full:true,min:1,time:"Full-day access",vat:"incl",src:"Venue website, stored copy from Nov 2026.",inc:"",opt:{},
-note:"The website shows two unlabelled prices and doesn't say how many children they cover. Its home page quotes higher starting prices (AED 2,340 ages 1–4, AED 2,690 ages 5+)."};
-[["Ninja",1,4,["play"],[1190,1490],[2340,2620]],["Master",5,7,["play"],[1780,2190],[2880,3280]],["Zip",8,13,["play","jump","action"],[1810,2210],[3180,3580]]].forEach(([n,a,b,acts,e,h])=>
- venue({...zm,ages:[a,b],acts},[{pack:n+" Explorer",price:e},{pack:n+" Hero",price:h,inc:"decor show"}]));
+const zm={venue:"Zamania",area:"Ibn Battuta Mall",full:true,vat:"incl",src:"Zamania flyer and adult food menu.",time:"Full-day play",party:"not stated on flyer",play:"full day, whole park",
+cake:"2 kg cake or 20 cupcakes included",inc:"meal",opt:{show:[850,"flat","from"]},adultFood:true,adult:{free:"kids",fee:35},adultNote:"1 adult free per child, extra adults AED 35"};
+venue(zm,[{pack:"Ninja",ages:[1,4],base:2340,min:7,extra:null,acts:["play","jump"],inc:"decor show"},
+{pack:"Master (Mon–Thu)",ages:[5,13],base:2690,min:10,extra:null,days:"wd",acts:["play","jump","action"],inc:"decor"},
+{pack:"Zip (Fri–Sun)",ages:[5,13],base:3580,min:10,extra:null,days:"we",acts:["play","jump","action"]}]);
+const more={"Kidzpalooza":{party:"2 hours",play:"play area included, length not stated",adultNote:"parents' lounge; cafe menu paid separately"},
+"X-Strike":{party:"30 min room",play:"6 missions plus 15 min briefing"},
+"DARE":{party:"30 min room",play:"90 min"},
+"woo-hoo!":{party:"30 min room",play:"60–90 min gallery"},
+"Air Maniax":{party:"30 min room",adultNote:"2 non-jumping adults free",adult:{free:2,fee:null}},
+"Like Bricks":{play:"not broken out from party time"},
+"Inflatable Giant":{party:"not stated",play:"not stated",themes:["Princess","Superhero"]}};
+const KT={Themed:["Dinosaur","Jungle","Flower tea","Princess","Superhero","Secret agent","Rockstar"],Spa:["Spa"],"Canvas Painting":["Art"]};
+V.forEach(v=>{Object.assign(v,more[v.venue]);
+ if(!v.party)v.party=v.time;
+ if(v.venue==="Kidzpalooza")v.themes=KT[v.pack];
+ if(v.venue==="Like Bricks"&&v.pack==="Themed Party")v.themes=["Lego","Minecraft","Avengers","Dinosaur","Football","Unicorn","Barbie","Princess"];
+ if(v.venue==="Air Maniax")v.play=v.time.split(",")[0];
+ if(v.venue==="woo-hoo!"){const n={Classic:0,Premium:3,"Ultimate Bash":5}[v.pack];v.play=(n?60:90)+" min gallery";v.adult={free:"kids",plus:n,fee:n?null:29};v.adultNote=n?`1 adult per child, plus ${n} extra free`:"1 adult per child, extra AED 29"}
+ if(v.pack==="Bite the Bullet"||v.pack==="Ultimate Quest"||v.pack==="Premium"||v.pack==="Ultimate Bash")v.adultIncl="1 large pizza for parents";
+ if(v.venue==="Inflatable Giant")v.adultIncl="Adult catering"});
 const NAMES={play:"games and play",jump:"trampoline",action:"missions and adventure",art:"art and craft",science:"science",spa:"spa and glam",meal:"kids' meal",host:"party host",decor:"decoration",face:"face painting",show:"entertainer or character",bags:"party bags"};
 const $=i=>document.getElementById(i),aed=n=>"AED "+Math.round(n).toLocaleString("en-US");
 const picked=c=>[...document.querySelectorAll("."+c+":checked")].map(e=>e.value);
 let shown=[],start=Date.now();
 function cost(v,q){
- const day=new Date(q.date+"T12:00").getDay(),we=day===0||day===5||day===6,rows=[];
- if(v.price){rows.push([`Listed package price (higher of ${v.price.join(" / ")})`,v.price[1]])}
- else if(v.base){rows.push([`Package for ${v.min} children`,v.base]);if(q.kids>v.min)rows.push([`${q.kids-v.min} extra × ${v.extra}`,(q.kids-v.min)*v.extra])}
+ const day=new Date(q.date+"T12:00").getDay(),we=day===0||day===5||day===6,rows=[],unknown=[];
+ if(v.base){if(v.days&&v.days!==(we?"we":"wd"))return null;
+  rows.push([`Package for ${v.min} children`,v.base]);if(q.kids>v.min){if(v.extra)rows.push([`${q.kids-v.min} extra × ${v.extra}`,(q.kids-v.min)*v.extra]);else unknown.push(`price for ${q.kids-v.min} extra children`)}}
  else{const rate=we?v.we:v.wd;if(rate===null)return null;const n=Math.max(q.kids-(v.free?1:0),v.min);
   rows.push([`${n} children × ${rate}`,n*rate]);if(v.free)rows.push(["Birthday child",0]);
   if(v.off&&!we)rows.push(["Mon–Thu discount 10% (not holidays)",-n*rate*v.off])}
  if(v.socks)rows.push([`Socks ${q.kids} × ${v.socks}`,q.kids*v.socks]);
- const ask=v.price?["children covered","meals"]:[];
- q.add.forEach(k=>{if(v.price&&k==="meal")return;if(v.inc.includes(k))return rows.push([cap(NAMES[k]),0]);const o=v.opt[k];
+ const ask=unknown;
+ q.add.forEach(k=>{if(v.inc.includes(k))return rows.push([cap(NAMES[k]),0]);const o=v.opt[k];
   if(o)rows.push([cap(NAMES[k])+(o[2]?" (starting price)":""),o[1]==="child"?o[0]*q.kids:o[0]]);else ask.push(NAMES[k])});
+ if(q.adultFood==="yes"&&q.adults){if(v.adultFood)rows.push(["Adult food: Silver (Gold 1,090 · Platinum 1,750)",590]);else if(v.adultIncl)rows.push([v.adultIncl,0]);else ask.push("adult food")}
+ if(v.adult){const free=v.adult.free==="kids"?q.kids+(v.adult.plus||0):v.adult.free,n=Math.max(q.adults-free,0);
+  if(n){if(v.adult.fee)rows.push([`${n} extra adults × ${v.adult.fee}`,n*v.adult.fee]);else ask.push(`${n} extra adults`)}}
  let total=rows.reduce((t,r)=>t+r[1],0);
  if(v.vat==="add"){rows.push(["VAT 5%",total*.05]);total*=1.05}
  return{v,rows,ask,total,hit:q.acts.filter(a=>v.acts.includes(a))};
 }
 const cap=t=>t[0].toUpperCase()+t.slice(1);
 function render(){
- const q={date:$("date").value,age:+$("age").value,kids:+$("kids").value,budget:+$("budget").value,area:$("area").value,len:$("len").value,cakeBy:$("cakeBy").value,foodBy:$("foodBy").value,acts:picked("act"),add:picked("add")};
+ const q={date:$("date").value,adults:+$("adults").value,adultFood:$("adultFood").value,theme:$("theme").value,age:+$("age").value,kids:+$("kids").value,budget:+$("budget").value,area:$("area").value,play:$("play").value,cakeBy:$("cakeBy").value,foodBy:$("foodBy").value,acts:picked("act"),add:picked("add")};
  if(!q.date||!q.kids||!q.age)return;
- const all=V.filter(v=>!!v.full===(q.len==="full")&&q.age>=v.ages[0]&&q.age<=v.ages[1]&&(q.area==="any"||v.area===q.area)&&(q.foodBy!=="own"||v.ownFood!==false)&&(!q.acts.length||q.acts.some(a=>v.acts.includes(a)))).map(v=>cost(v,q)).filter(Boolean);
- all.sort((a,b)=>(b.total<=q.budget)-(a.total<=q.budget)||b.hit.length-a.hit.length||a.ask.length-b.ask.length||a.total-b.total);
+ const all=V.filter(v=>(q.play!=="full"||v.full)&&q.age>=v.ages[0]&&q.age<=v.ages[1]&&(q.area==="any"||v.area===q.area)&&(q.foodBy!=="own"||v.ownFood!==false)&&(!q.acts.length||q.acts.some(a=>v.acts.includes(a)))).map(v=>cost(v,q)).filter(Boolean);
+ all.sort((a,b)=>(b.total<=q.budget)-(a.total<=q.budget)||(b.v.themes||[]).includes(q.theme)-(a.v.themes||[]).includes(q.theme)||b.hit.length-a.hit.length||a.ask.length-b.ask.length||a.total-b.total);
  const seen=new Set();shown=all.filter(o=>!seen.has(o.v.venue)&&seen.add(o.v.venue)).slice(0,3);
  $("head").textContent=shown.length?`Your options (${shown.length})`:"Nothing matches all of that";
- $("how").textContent=shown.length?"One package per venue, ordered by budget, activities, must-haves, then cost. No venue can pay to move up.":q.len==="full"?"Only Zamania (Ibn Battuta) lists a full day so far. Check area, food and activities.":"Try fewer choices under Customise.";
+ $("how").textContent=shown.length?"One package per venue, ordered by budget, activities, must-haves, then cost. No venue can pay to move up.":q.play==="full"?"Only Zamania (Ibn Battuta) lists full-day play so far. Check date, area and food.":"Try fewer choices under Customise.";
  $("results").innerHTML=shown.map((o,i)=>{const v=o.v,more=all.filter(x=>x.v.venue===v.venue&&x!==o);
-  return `<article class="ticket"><h3>${i+1}. ${v.venue}: ${v.pack}</h3><div class="small">${v.area} · ${v.time}</div>
-  <div class="total">${v.price?"Listed at ":o.ask.length?"At least ":"About "}${aed(o.total)}</div>
+  return `<article class="ticket"><h3>${i+1}. ${v.venue}: ${v.pack}</h3><div class="small">${v.area}</div>
+  <div class="small"><b>Party:</b> ${v.party}<br><b>Play access:</b> ${v.play}<br><b>Themes:</b> ${v.themes?v.themes.join(", "):"not listed, ask"}${q.theme&&!(v.themes||[]).includes(q.theme)?` <span class="over">(${q.theme} not listed)</span>`:""}<br><b>Adults:</b> ${v.adultNote||"entry rules not published"}. Maximum guests: not published.</div>
+  <div class="total">${o.ask.length?"At least ":"About "}${aed(o.total)}</div>
   ${o.total>q.budget?`<div class="over">${aed(o.total-q.budget)} over budget</div>`:""}
   ${o.ask.length?`<div class="over">Ask the venue about: ${o.ask.join(", ")}</div>`:""}
   <details><summary>See cost breakdown</summary><table>${o.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]===0?"Included":r[1]<0?"− "+aed(-r[1]):aed(r[1])}</td></tr>`).join("")}</table>
-  <p class="small">Ages ${v.ages[0]}–${v.ages[1]}. Cake price: not listed. Outside cake: ${v.ownCake?"allowed":"ask the venue"}. Outside food: ${v.ownFood===false?"not allowed":"ask the venue"}.<br>${v.vat==="add"?"VAT added.":"VAT assumed included."} ${v.note||""}<br>Source: ${v.src}</p></details>
+  <p class="small">Ages ${v.ages[0]}–${v.ages[1]}. Cake: ${v.cake||"price not listed"}. Outside cake: ${v.ownCake?"allowed":"ask the venue"}. Outside food: ${v.ownFood===false?"not allowed":"ask the venue"}.<br>${v.vat==="add"?"VAT added.":"VAT assumed included."} ${v.note||""}<br>Source: ${v.src}</p></details>
+  <p><button type="button" class="use" data-v="${v.venue}, ${v.area}">Use for invite</button></p>
   ${more.length?`<details><summary>${more.length} more at ${v.venue}</summary><table>${more.map(x=>`<tr><td>${x.v.pack}</td><td>${aed(x.total)}</td></tr>`).join("")}</table></details>`:""}</article>`}).join("");
 }
 function copy(text,msg){
  const out=$("out");const fallback=()=>{out.hidden=false;out.value=text;out.select();$("msg").textContent="Press and hold the text below to copy it."};
  navigator.clipboard?navigator.clipboard.writeText(text).then(()=>{$("msg").textContent=msg}).catch(fallback):fallback();
 }
+const ART={Dinosaur:["🦕","#2f7d4f"],Jungle:["🐒","#4d7c0f"],Princess:["👑","#b0306f"],Superhero:["⚡","#1d4ed8"],Unicorn:["🦄","#7c3aed"],Barbie:["🎀","#db2777"],Lego:["🧱","#c2410c"],Minecraft:["⛏️","#3f6212"],Avengers:["🛡️","#991b1b"],Football:["⚽","#166534"],"Secret agent":["🕵️","#111827"],Rockstar:["🎸","#581c87"],"Flower tea":["🌸","#9d4e7c"],Spa:["💅","#be185d"],Art:["🎨","#0f766e"],"":["🎉","#c02672"]};
+function drawCard(){
+ const c=$("card"),g=c.getContext("2d"),[icon,col]=ART[$("itheme").value];
+ g.fillStyle=col;g.fillRect(0,0,1080,1350);
+ ["#ffd23f","#3ec1d3","#ff7eb6","#b5e655"].forEach((k,n)=>{g.fillStyle=k;for(let i=n;i<70;i+=4){g.beginPath();g.arc((i*197)%1080,(i*331)%1350,10+i%14,0,7);g.fill()}});
+ g.fillStyle="#fff";g.beginPath();g.roundRect(80,80,920,1190,48);g.fill();g.textAlign="center";
+ const line=(t,y,size,color=col,w=700)=>{g.fillStyle=color;g.font=`${w} ${size}px 'Baloo 2',system-ui,sans-serif`;g.fillText(t,540,y,840)};
+ const d=$("idate").value,t=$("itime").value;
+ line(icon,330,190);line("You're invited!",460,88);
+ line(`${$("iname").value.trim()||"Our star"} is turning ${$("iage").value}`,575,70,"#17213a");
+ line($("itheme").value?`${$("itheme").value} party`:"Birthday party",660,52);
+ line(d?new Date(d+"T12:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"",810,50,"#17213a");
+ line(t?new Date("2000-01-01T"+t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}):"",885,50,"#17213a");
+ line($("ivenue").value,980,48,"#17213a",600);line($("irsvp").value,1150,40,"#59627a",600);
+ c.hidden=false;$("sendcard").hidden=false;
+}
+$("make").addEventListener("click",drawCard);
+$("sendcard").addEventListener("click",()=>$("card").toBlob(b=>{const f=new File([b],"invite.png",{type:"image/png"});
+ if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(()=>{});
+ else{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="invite.png";a.click()}}));
+$("results").addEventListener("click",e=>{const b=e.target.closest(".use");if(!b)return;
+ $("ivenue").value=b.dataset.v;$("idate").value=$("date").value;$("iage").value=$("age").value;$("itheme").value=$("theme").value;$("iname").scrollIntoView({block:"center"})});
 $("brief").addEventListener("submit",e=>{e.preventDefault();render();$("head").scrollIntoView()});
 $("brief").addEventListener("change",render);
 $("share").addEventListener("click",()=>{const send=t=>navigator.share?navigator.share({text:t}).catch(()=>{}):copy(t,"Copied.");send("Birthday options (TEST, unconfirmed prices)\n"+shown.map((o,i)=>`${i+1}. ${o.v.venue+" "+o.v.pack}: ${o.ask.length?"at least":"about"} ${aed(o.total)}`).join("\n"));});
@@ -169,12 +234,12 @@ Cost clarity: ${$("sure").value}/5
 Missing: ${$("missing").value}
 Last party: ${$("last").value}
 Minutes: ${Math.round((Date.now()-start)/60000)}
-Brief: age ${$("age").value}, ${$("kids").value} children, budget ${$("budget").value}, time ${$("len").value}, cake ${$("cakeBy").value}, food ${$("foodBy").value}
+Brief: age ${$("age").value}, ${$("kids").value} children, budget ${$("budget").value}, play ${$("play").value}, adults ${$("adults").value} (food ${$("adultFood").value}), theme ${$("theme").value||"any"}, cake ${$("cakeBy").value}, food ${$("foodBy").value}
 Activities: ${picked("act").join(", ")||"any"}
 Extras: ${picked("add").join(", ")||"none"}`);
  memory=list;let msg="Saved. The form is ready for the next parent.";
  try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){msg="Couldn't save on this phone. Copy all answers before closing."}
- $("brief").reset();["pick","sure","missing","last"].forEach(i=>{const e=$(i);e.tagName==="SELECT"?e.selectedIndex=0:e.value=""});
+ $("brief").reset();["iname","ivenue","irsvp"].forEach(i=>$(i).value="");$("card").hidden=$("sendcard").hidden=true;["pick","sure","missing","last"].forEach(i=>{const e=$(i);e.tagName==="SELECT"?e.selectedIndex=0:e.value=""});
  start=Date.now();$("out").hidden=true;render();count();$("msg").textContent=msg;
 });
 $("all").addEventListener("click",()=>{const l=load();l.length?copy(l.join("\n\n"),"Copied all answers."):$("msg").textContent="No answers saved yet."});
