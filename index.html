@@ -6,38 +6,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@700;800&family=Inter:wght@400;600&family=Chewy&family=Fredoka:wght@700&family=Lilita+One&family=Luckiest+Guy&family=Pacifico&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
 </head><body>
-<div class="demo"><b>Test version 16.</b> Venue details were collected from brochures and websites (Dec 2026) and are not confirmed. Check with the venue before booking.</div>
+<div class="demo"><b>Test version 17.</b> Venue details were collected from brochures and websites (Dec 2026) and are not confirmed. Check with the venue before booking.</div>
 <div class="wrap">
-<header><a class="brand" href="#home"><svg role="img" aria-label="Birthday Platform" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120"><defs><linearGradient id="g"><stop stop-color="#7657E8"/><stop offset="1" stop-color="#B9A9F5"/></linearGradient></defs><rect x="12" y="12" width="96" height="96" rx="28" fill="#F1ECFF"/><path d="M60 27l8 23 23 8-23 8-8 23-8-23-23-8 23-8z" fill="url(#g)"/><circle cx="88" cy="32" r="6" fill="#FF8C83"/><circle cx="34" cy="88" r="5" fill="#9EDBC8"/><text x="128" y="77" font-family="Nunito,Inter,Arial,sans-serif" font-size="43" font-weight="750" fill="#20243A">Birthday Platform</text></svg></a><nav class="topnav" id="topnav"></nav></header>
+<header><a class="brand" href="#home"><svg role="img" aria-label="Birthday Platform" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120"><defs><linearGradient id="g"><stop stop-color="#7657E8"/><stop offset="1" stop-color="#B9A9F5"/></linearGradient></defs><rect x="12" y="12" width="96" height="96" rx="28" fill="#F1ECFF"/><path d="M60 27l8 23 23 8-23 8-8 23-8-23-23-8 23-8z" fill="url(#g)"/><circle cx="88" cy="32" r="6" fill="#FF8C83"/><circle cx="34" cy="88" r="5" fill="#9EDBC8"/><text x="128" y="77" font-family="Nunito,Inter,Arial,sans-serif" font-size="43" font-weight="750" fill="#20243A">Birthday Platform</text></svg></a><nav class="topnav" id="topnav"></nav><a class="invlink" href="#invite">Invitation</a></header>
 <main id="main"><div id="page" aria-live="polite"></div>
-<div id="v-invite" hidden>
-<section class="card">
-<h1>Make the invite</h1>
-<div class="form">
-<label>Child's first name<input id="iname" maxlength="20" autocomplete="off"></label>
-<label>Turning<input type="number" id="iage" min="1" max="13" value="6"></label>
-<label>Theme<select id="itheme"><option value="">Confetti</option><option>Gaming</option><option>Laser tag</option><option>Trampoline</option><option>Dance party</option><option>Art studio</option><option>Dinosaur</option><option>Jungle</option><option>Princess</option><option>Superhero</option><option>Unicorn</option><option>Barbie</option><option>Lego</option><option>Minecraft</option><option>Avengers</option><option>Football</option><option>Space</option><option>Building blocks</option><option>Secret agent</option><option>Rockstar</option><option>Flower tea</option><option>Spa</option><option>Art</option></select></label>
-<label>Start time<input type="time" id="itime" value="16:00"></label>
-<label>End time<input type="time" id="iend" value="18:00"></label>
-<label class="full">Date<input type="date" id="idate" value="2027-02-06"></label>
-<label class="full">Venue<input id="ivenue" maxlength="50" placeholder="Venue and mall"></label>
-<label class="full">RSVP line<input id="irsvp" maxlength="50" placeholder="RSVP: name and number"></label>
-<div class="full" id="artbox" hidden><p class="small">Picture</p><div class="picks" id="designs"></div><p class="small">Background colour</p><div class="picks" id="colours"></div></div>
-<label>Lettering<select id="ifont"><option value="Baloo 2|700">Rounded</option><option value="Fredoka|700">Soft</option><option value="Lilita One|400">Bold</option><option value="Luckiest Guy|400">Comic</option><option value="Chewy|400">Playful</option><option value="Pacifico|400">Handwritten</option></select></label>
-<label>Name position<select id="ipos"><option value="-100">Higher</option><option value="0" selected>Middle</option><option value="35">Lower</option></select></label>
-<div class="full"><p class="small">Letter colour</p><div class="picks" id="inks"></div></div>
-<label class="full">Or your own picture (optional)<input type="file" id="iphoto" accept="image/*"></label>
-</div>
-<p class="small">For artwork like a 3D poster: copy the prompt, make a picture in an AI image app, then add it above.</p>
-<p><button type="button" id="prompt">Copy artwork prompt</button></p>
-<p class="small" id="pmsg" role="status"></p>
-<p><button type="button" id="make">Make invite</button></p>
-<p class="small">Made on your phone. Nothing is uploaded or saved.</p>
-<canvas id="card" width="1080" height="1520" hidden aria-label="Invite preview"></canvas>
-<button type="button" id="sendcard" hidden>Share invite</button>
-</section>
-
-</div>
+<div id="v-invite" hidden></div>
 <div id="v-feedback" hidden>
 <section class="card">
 <h1>Tell us what you think</h1>
@@ -58,5 +31,5 @@
 </div>
 <nav class="bar" id="bar" aria-label="Main"></nav>
 <div id="tray"></div>
-<script src="js/core.js"></script><script src="js/invite.js"></script><script src="js/app.js"></script>
+<script src="js/core.js"></script><script src="js/qr.js"></script><script src="js/invite.js"></script><script src="js/app.js"></script>
 </body></html>

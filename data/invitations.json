@@ -1,0 +1,169 @@
+{
+ "themes": [
+  {
+   "id": "space",
+   "name": "Space",
+   "art": [
+    "art/space-1.jpg",
+    "art/space-2.jpg"
+   ],
+   "band": "#ffc21a",
+   "ink": "#ffffff",
+   "panel": "#0e1646"
+  },
+  {
+   "id": "dinosaur",
+   "name": "Dinosaur",
+   "art": [
+    "art/dinosaur-1.jpg",
+    "art/dinosaur-2.jpg",
+    "art/dinosaur-3.jpg",
+    "art/dinosaur-4.jpg",
+    "art/dinosaur-5.jpg"
+   ],
+   "band": "#ffc21a",
+   "ink": "#ffffff",
+   "panel": "#0e1646"
+  },
+  {
+   "id": "football",
+   "name": "Football",
+   "art": [
+    "art/football-1.jpg",
+    "art/football-2.jpg"
+   ],
+   "band": "#ffd23f",
+   "ink": "#ffffff",
+   "panel": "#0e1646"
+  },
+  {
+   "id": "jungle",
+   "name": "Jungle",
+   "art": [
+    "art/jungle-1.jpg",
+    "art/jungle-2.jpg"
+   ],
+   "band": "#ffc21a",
+   "ink": "#ffffff",
+   "panel": "#0e1646"
+  },
+  {
+   "id": "superhero",
+   "name": "Superhero",
+   "art": [
+    "art/superhero-1.jpg",
+    "art/superhero-2.jpg",
+    "art/superhero-3.jpg"
+   ],
+   "band": "#ffd23f",
+   "ink": "#ffffff",
+   "panel": "#0e1646"
+  },
+  {
+   "id": "minimal",
+   "name": "Minimal modern",
+   "art": [],
+   "gradient": [
+    "#FAF8F4",
+    "#ECE6FF"
+   ],
+   "band": "#7657E8",
+   "bandInk": "#ffffff",
+   "ink": "#20243A",
+   "panel": "#ffffff",
+   "panelInk": "#20243A"
+  },
+  {
+   "id": "princess",
+   "name": "Princess",
+   "art": [
+    "art/princess-1.jpg",
+    "art/princess-2.jpg",
+    "art/princess-3.jpg",
+    "art/princess-4.jpg",
+    "art/princess-5.jpg",
+    "art/princess-6.jpg"
+   ],
+   "band": "#ffc21a",
+   "ink": "#ffffff",
+   "panel": "#0e1646"
+  },
+  {
+   "id": "unicorn",
+   "name": "Unicorn",
+   "art": [
+    "art/unicorn-1.jpg",
+    "art/unicorn-2.jpg"
+   ],
+   "band": "#ffc21a",
+   "ink": "#ffffff",
+   "panel": "#0e1646"
+  },
+  {
+   "id": "gaming",
+   "name": "Gaming",
+   "art": [
+    "art/gaming-1.jpg",
+    "art/gaming-2.jpg",
+    "art/gaming-3.jpg",
+    "art/gaming-4.jpg",
+    "art/gaming-5.jpg",
+    "art/gaming-6.jpg"
+   ],
+   "band": "#ffc21a",
+   "ink": "#ffffff",
+   "panel": "#0e1646"
+  },
+  {
+   "id": "laser-tag",
+   "name": "Laser tag",
+   "art": [
+    "art/laser-tag-1.jpg"
+   ],
+   "band": "#ffc21a",
+   "ink": "#ffffff",
+   "panel": "#0e1646"
+  },
+  {
+   "id": "trampoline",
+   "name": "Trampoline",
+   "art": [
+    "art/trampoline-1.jpg"
+   ],
+   "band": "#ffc21a",
+   "ink": "#ffffff",
+   "panel": "#0e1646"
+  },
+  {
+   "id": "art-studio",
+   "name": "Art studio",
+   "art": [
+    "art/art-studio-1.jpg",
+    "art/art-studio-2.jpg"
+   ],
+   "band": "#ffc21a",
+   "ink": "#ffffff",
+   "panel": "#0e1646"
+  },
+  {
+   "id": "dance-party",
+   "name": "Dance party",
+   "art": [
+    "art/dance-party-1.jpg"
+   ],
+   "band": "#ffc21a",
+   "ink": "#ffffff",
+   "panel": "#0e1646"
+  },
+  {
+   "id": "building-blocks",
+   "name": "Building blocks",
+   "art": [
+    "art/blocks-1.jpg"
+   ],
+   "band": "#ffc21a",
+   "ink": "#ffffff",
+   "panel": "#0e1646"
+  }
+ ]
+}

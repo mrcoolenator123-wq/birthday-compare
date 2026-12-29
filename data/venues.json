@@ -15,7 +15,8 @@
    "source": "Brochure and listing sites. Own cake is based on a parent review.",
    "status": "published_unconfirmed",
    "collected": "2026-12",
-   "lastVerified": null
+   "lastVerified": null,
+   "sourceId": "src-1"
   },
   {
    "id": "x-strike",
@@ -30,7 +31,8 @@
    "source": "Brochure and websites.",
    "status": "published_unconfirmed",
    "collected": "2026-12",
-   "lastVerified": null
+   "lastVerified": null,
+   "sourceId": "src-2"
   },
   {
    "id": "woo-hoo",
@@ -45,7 +47,8 @@
    "source": "Brochure and websites.",
    "status": "published_unconfirmed",
    "collected": "2026-12",
-   "lastVerified": null
+   "lastVerified": null,
+   "sourceId": "src-2"
   },
   {
    "id": "dare",
@@ -60,7 +63,8 @@
    "source": "Brochure and websites.",
    "status": "published_unconfirmed",
    "collected": "2026-12",
-   "lastVerified": null
+   "lastVerified": null,
+   "sourceId": "src-2"
   },
   {
    "id": "air-maniax",
@@ -75,7 +79,8 @@
    "source": "Flyer and venue website.",
    "status": "published_unconfirmed",
    "collected": "2026-12",
-   "lastVerified": null
+   "lastVerified": null,
+   "sourceId": "src-3"
   },
   {
    "id": "inflatable-giant",
@@ -90,7 +95,8 @@
    "source": "Flyer and venue website.",
    "status": "published_unconfirmed",
    "collected": "2026-12",
-   "lastVerified": null
+   "lastVerified": null,
+   "sourceId": "src-3"
   },
   {
    "id": "like-bricks",
@@ -105,7 +111,8 @@
    "source": "Printed leaflet and venue website.",
    "status": "published_unconfirmed",
    "collected": "2026-12",
-   "lastVerified": null
+   "lastVerified": null,
+   "sourceId": "src-4"
   },
   {
    "id": "zamania",
@@ -120,14 +127,15 @@
    "source": "Zamania flyer and adult food menu.",
    "status": "published_unconfirmed",
    "collected": "2026-12",
-   "lastVerified": null
+   "lastVerified": null,
+   "sourceId": "src-5"
   }
  ],
  "packages": [
   {
    "id": "kidzpalooza-purple",
    "venueId": "kidzpalooza",
-   "name": "Purple (Mon–Thu only)",
+   "name": "Purple (Mon\u2013Thu only)",
    "ageMin": 3,
    "ageMax": 9,
    "priceType": "per_child",
@@ -176,7 +184,12 @@
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-1",
+   "durationHours": 2.0,
+   "heightMinCm": null,
+   "partyRoom": null,
+   "parentSeating": true
   },
   {
    "id": "kidzpalooza-gold",
@@ -237,7 +250,12 @@
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-1",
+   "durationHours": 2.0,
+   "heightMinCm": null,
+   "partyRoom": null,
+   "parentSeating": true
   },
   {
    "id": "kidzpalooza-themed",
@@ -306,7 +324,12 @@
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-1",
+   "durationHours": 2.0,
+   "heightMinCm": null,
+   "partyRoom": null,
+   "parentSeating": true
   },
   {
    "id": "kidzpalooza-canvas-painting",
@@ -369,7 +392,12 @@
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-1",
+   "durationHours": 2.0,
+   "heightMinCm": null,
+   "partyRoom": null,
+   "parentSeating": true
   },
   {
    "id": "kidzpalooza-ceramic-brass",
@@ -424,7 +452,12 @@
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-1",
+   "durationHours": 2.0,
+   "heightMinCm": null,
+   "partyRoom": null,
+   "parentSeating": true
   },
   {
    "id": "kidzpalooza-ceramic-bronze",
@@ -485,7 +518,12 @@
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-1",
+   "durationHours": 2.0,
+   "heightMinCm": null,
+   "partyRoom": null,
+   "parentSeating": true
   },
   {
    "id": "kidzpalooza-spa",
@@ -546,7 +584,12 @@
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-1",
+   "durationHours": 2.0,
+   "heightMinCm": null,
+   "partyRoom": null,
+   "parentSeating": true
   },
   {
    "id": "x-strike-boots-on-the-ground",
@@ -606,7 +649,12 @@
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-2",
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
   },
   {
    "id": "x-strike-bite-the-bullet",
@@ -666,7 +714,12 @@
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-2",
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
   },
   {
    "id": "woo-hoo-classic",
@@ -727,13 +780,18 @@
    "outsideCake": null,
    "outsideFood": false,
    "cakeNote": null,
-   "notes": "A listing site offers 10% off Mon–Thu.",
+   "notes": "A listing site offers 10% off Mon\u2013Thu.",
    "source": "Brochure and websites.",
    "status": "published_unconfirmed",
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-2",
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
   },
   {
    "id": "woo-hoo-premium",
@@ -795,13 +853,18 @@
    "outsideCake": null,
    "outsideFood": false,
    "cakeNote": null,
-   "notes": "A listing site offers 10% off Mon–Thu.",
+   "notes": "A listing site offers 10% off Mon\u2013Thu.",
    "source": "Brochure and websites.",
    "status": "published_unconfirmed",
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-2",
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
   },
   {
    "id": "woo-hoo-ultimate-bash",
@@ -860,13 +923,18 @@
    "outsideCake": null,
    "outsideFood": false,
    "cakeNote": null,
-   "notes": "A listing site offers 10% off Mon–Thu.",
+   "notes": "A listing site offers 10% off Mon\u2013Thu.",
    "source": "Brochure and websites.",
    "status": "published_unconfirmed",
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-2",
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
   },
   {
    "id": "dare-mission-party",
@@ -927,7 +995,12 @@
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-2",
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
   },
   {
    "id": "dare-ultimate-quest",
@@ -985,7 +1058,12 @@
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-2",
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
   },
   {
    "id": "air-maniax-silver",
@@ -1045,7 +1123,12 @@
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-3",
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
   },
   {
    "id": "air-maniax-gold",
@@ -1102,7 +1185,12 @@
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-3",
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
   },
   {
    "id": "air-maniax-diamond",
@@ -1156,7 +1244,12 @@
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-3",
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
   },
   {
    "id": "inflatable-giant-tier-3-giant-vip",
@@ -1214,7 +1307,12 @@
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-3",
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": null,
+   "parentSeating": null
   },
   {
    "id": "like-bricks-play-party",
@@ -1262,7 +1360,12 @@
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-4",
+   "durationHours": 2.0,
+   "heightMinCm": null,
+   "partyRoom": null,
+   "parentSeating": null
   },
   {
    "id": "like-bricks-themed-party",
@@ -1322,7 +1425,12 @@
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-4",
+   "durationHours": 2.5,
+   "heightMinCm": null,
+   "partyRoom": null,
+   "parentSeating": null
   },
   {
    "id": "like-bricks-vip-party",
@@ -1382,7 +1490,12 @@
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-4",
+   "durationHours": 3.0,
+   "heightMinCm": null,
+   "partyRoom": null,
+   "parentSeating": null
   },
   {
    "id": "zamania-ninja",
@@ -1437,12 +1550,17 @@
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-5",
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": null,
+   "parentSeating": null
   },
   {
    "id": "zamania-master",
    "venueId": "zamania",
-   "name": "Master (Mon–Thu)",
+   "name": "Master (Mon\u2013Thu)",
    "ageMin": 5,
    "ageMax": null,
    "priceType": "package",
@@ -1496,12 +1614,17 @@
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-5",
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": null,
+   "parentSeating": null
   },
   {
    "id": "zamania-zip",
    "venueId": "zamania",
-   "name": "Zip (Fri–Sun)",
+   "name": "Zip (Fri\u2013Sun)",
    "ageMin": 5,
    "ageMax": null,
    "priceType": "package",
@@ -1552,7 +1675,49 @@
    "collected": "2026-12",
    "lastVerified": null,
    "archived": false,
-   "history": []
+   "history": [],
+   "sourceId": "src-5",
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": null,
+   "parentSeating": null
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-1",
+   "title": "Brochure and listing sites. Own cake is based on a parent review.",
+   "type": "venue_brochure",
+   "url": null,
+   "capturedAt": "2026-12"
+  },
+  {
+   "id": "src-2",
+   "title": "Brochure and websites.",
+   "type": "brochure_and_website",
+   "url": null,
+   "capturedAt": "2026-12"
+  },
+  {
+   "id": "src-3",
+   "title": "Flyer and venue website.",
+   "type": "brochure_and_website",
+   "url": null,
+   "capturedAt": "2026-12"
+  },
+  {
+   "id": "src-4",
+   "title": "Printed leaflet and venue website.",
+   "type": "brochure_and_website",
+   "url": null,
+   "capturedAt": "2026-12"
+  },
+  {
+   "id": "src-5",
+   "title": "Zamania flyer and adult food menu.",
+   "type": "venue_brochure",
+   "url": null,
+   "capturedAt": "2026-12"
   }
  ]
 }

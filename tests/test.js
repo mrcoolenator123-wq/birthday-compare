@@ -10,4 +10,7 @@ assert.deepStrictEqual(C.cost(fake,{...base,add:["cake"]}).unknown,["cake"],"unk
 assert.strictEqual(C.cost({...fake,weekend:null},base),null,"not offered that day");
 for(const p of d.packages)for(const date of ["2027-02-06","2027-02-08"]){const c=C.cost(p,{...base,date,add:Object.keys(C.ITEMS),adultFood:true});if(c)assert(Number.isFinite(c.total)&&c.total>0,p.id)}
 assert(C.validate({venues:[],packages:[{...pk(d.packages[0].id),weekday:0}]}).length>0);
+assert.deepStrictEqual(C.validate(require("../data/demo.json")),[]);
+assert(!d.demo&&!d.packages.some(p=>/demo/i.test(p.name+p.source)),"demo records must stay out of venues.json");
+for(const t of require("../data/invitations.json").themes)for(const a of t.art)assert(require("fs").existsSync(__dirname+"/../"+a),a);
 console.log(`OK: ${d.venues.length} venues, ${d.packages.length} packages`);

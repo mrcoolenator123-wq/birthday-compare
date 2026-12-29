@@ -1,0 +1,278 @@
+{
+ "currency": "AED",
+ "updated": "demo",
+ "demo": true,
+ "sources": [
+  {
+   "id": "demo",
+   "title": "Invented for demonstration",
+   "type": "demo",
+   "url": null,
+   "capturedAt": "demo"
+  }
+ ],
+ "venues": [
+  {
+   "id": "comet",
+   "name": "Demo Venue Comet",
+   "area": "Al Barsha",
+   "address": "Sample address",
+   "website": null,
+   "phone": null,
+   "setting": "Indoor",
+   "facilities": [],
+   "photos": [],
+   "source": "Invented for demonstration",
+   "sourceId": "demo",
+   "status": "requires_confirmation",
+   "collected": "demo",
+   "lastVerified": null
+  },
+  {
+   "id": "kite",
+   "name": "Demo Venue Kite",
+   "area": "Motor City",
+   "address": "Sample address",
+   "website": null,
+   "phone": null,
+   "setting": "Outdoor",
+   "facilities": [],
+   "photos": [],
+   "source": "Invented for demonstration",
+   "sourceId": "demo",
+   "status": "requires_confirmation",
+   "collected": "demo",
+   "lastVerified": null
+  },
+  {
+   "id": "pebble",
+   "name": "Demo Venue Pebble",
+   "area": "Jumeirah",
+   "address": "Sample address",
+   "website": null,
+   "phone": null,
+   "setting": "Indoor",
+   "facilities": [],
+   "photos": [],
+   "source": "Invented for demonstration",
+   "sourceId": "demo",
+   "status": "requires_confirmation",
+   "collected": "demo",
+   "lastVerified": null
+  }
+ ],
+ "packages": [
+  {
+   "id": "comet-orbit",
+   "venueId": "comet",
+   "name": "Demo Orbit",
+   "ageMin": 4,
+   "ageMax": 10,
+   "priceType": "package",
+   "weekday": 2100,
+   "weekend": 2400,
+   "minChildren": 10,
+   "maxChildren": 24,
+   "extraChild": 150,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "assumed_included",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "cake": [
+     "opt",
+     250,
+     "flat",
+     false
+    ],
+    "decor": [
+     "opt",
+     200,
+     "flat",
+     false
+    ],
+    "bags": [
+     "opt",
+     25,
+     "child",
+     false
+    ],
+    "host": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "2.0 hours",
+   "playAccess": "2.0 hours",
+   "fullDay": false,
+   "themes": [
+    "Space",
+    "Jungle"
+   ],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": "Demonstration only.",
+   "source": "Invented for demonstration",
+   "sourceId": "demo",
+   "status": "requires_confirmation",
+   "collected": "demo",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 2.0,
+   "heightMinCm": 95,
+   "partyRoom": true,
+   "parentSeating": true
+  },
+  {
+   "id": "kite-match",
+   "venueId": "kite",
+   "name": "Demo Match Day",
+   "ageMin": 4,
+   "ageMax": 10,
+   "priceType": "package",
+   "weekday": 1800,
+   "weekend": 2000,
+   "minChildren": 10,
+   "maxChildren": 28,
+   "extraChild": 110,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "assumed_included",
+   "items": {
+    "meal": [
+     "opt",
+     40,
+     "child",
+     false
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "cake": [
+     "exc"
+    ],
+    "decor": [
+     "exc"
+    ],
+    "host": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "action"
+   ],
+   "partyTime": "2.0 hours",
+   "playAccess": "2.0 hours",
+   "fullDay": false,
+   "themes": [
+    "Space",
+    "Jungle"
+   ],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": "Demonstration only.",
+   "source": "Invented for demonstration",
+   "sourceId": "demo",
+   "status": "requires_confirmation",
+   "collected": "demo",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 2.0,
+   "heightMinCm": null,
+   "partyRoom": null,
+   "parentSeating": true
+  },
+  {
+   "id": "pebble-make",
+   "venueId": "pebble",
+   "name": "Demo Make and Play",
+   "ageMin": 3,
+   "ageMax": 7,
+   "priceType": "package",
+   "weekday": 2300,
+   "weekend": null,
+   "minChildren": 10,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "assumed_included",
+   "items": {
+    "drinks": [
+     "inc"
+    ],
+    "decor": [
+     "opt",
+     180,
+     "flat",
+     false
+    ],
+    "bags": [
+     "inc"
+    ],
+    "host": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "art",
+    "play"
+   ],
+   "partyTime": "3.0 hours",
+   "playAccess": "3.0 hours",
+   "fullDay": false,
+   "themes": [
+    "Space",
+    "Jungle"
+   ],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": "Demonstration only.",
+   "source": "Invented for demonstration",
+   "sourceId": "demo",
+   "status": "requires_confirmation",
+   "collected": "demo",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 3.0,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": true
+  }
+ ]
+}
