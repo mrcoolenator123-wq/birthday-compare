@@ -1,7 +1,7 @@
 // Invite maker: the original design. Draws on the phone; nothing is uploaded. An optional map link adds a QR code.
 (function(){
 const $=i=>document.getElementById(i);
-const MARKUP="<section class=\"card\">\n<h1>Make the invite</h1>\n<div class=\"full\"><p class=\"small\">Choose a design</p><div class=\"strip\" id=\"templates\"></div></div>\n<div class=\"form\">\n<label>Child's first name<input id=\"iname\" maxlength=\"20\" autocomplete=\"off\"></label>\n<label>Turning<input type=\"number\" id=\"iage\" min=\"1\" max=\"13\" value=\"6\"></label>\n<label>Theme<select id=\"itheme\"><option value=\"\">Confetti</option><option>Gaming</option><option>Laser tag</option><option>Trampoline</option><option>Dance party</option><option>Art studio</option><option>Dinosaur</option><option>Jungle</option><option>Princess</option><option>Superhero</option><option>Unicorn</option><option>Barbie</option><option>Lego</option><option>Minecraft</option><option>Avengers</option><option>Football</option><option>Space</option><option>Building blocks</option><option>Secret agent</option><option>Rockstar</option><option>Flower tea</option><option>Spa</option><option>Art</option></select></label>\n<label>Start time<input type=\"time\" id=\"itime\" value=\"16:00\"></label>\n<label>End time<input type=\"time\" id=\"iend\" value=\"18:00\"></label>\n<label class=\"full\">Date<input type=\"date\" id=\"idate\" value=\"2027-02-06\"></label>\n<label class=\"full\">Venue<input id=\"ivenue\" maxlength=\"50\" placeholder=\"Venue and mall\"></label>\n<label class=\"full\">Line under the venue name (optional)<input id=\"iaddr\" maxlength=\"50\" placeholder=\"Mall, floor or address\"></label>\n<label class=\"full\">RSVP contact<input id=\"irsvp\" maxlength=\"50\" placeholder=\"RSVP: name and number\"></label>\n<div class=\"full\" id=\"artbox\" hidden><p class=\"small\">Picture</p><div class=\"picks\" id=\"designs\"></div><p class=\"small\">Background colour</p><div class=\"picks\" id=\"colours\"></div></div>\n<label>Lettering<select id=\"ifont\"><option value=\"Baloo 2|700\">Rounded</option><option value=\"Fredoka|700\">Soft</option><option value=\"Lilita One|400\">Bold</option><option value=\"Luckiest Guy|400\">Comic</option><option value=\"Chewy|400\">Playful</option><option value=\"Pacifico|400\">Handwritten</option></select></label>\n<label>Name position<select id=\"ipos\"><option value=\"-100\">Higher</option><option value=\"0\" selected>Middle</option><option value=\"35\">Lower</option></select></label>\n<div class=\"full\"><p class=\"small\">Letter colour</p><div class=\"picks\" id=\"inks\"></div></div>\n<label class=\"full\">Map link for a directions QR code (optional)<input type=\"url\" id=\"imap\" placeholder=\"https://\"></label>\n<label class=\"full\">Or your own picture (optional)<input type=\"file\" id=\"iphoto\" accept=\"image/*\"></label>\n</div>\n<p class=\"small\">For artwork like a 3D poster: copy the prompt, make a picture in an AI image app, then add it above.</p>\n<p><button type=\"button\" id=\"prompt\">Copy artwork prompt</button></p>\n<p class=\"small\" id=\"pmsg\" role=\"status\"></p>\n<p><button type=\"button\" id=\"make\">Make invite</button></p>\n<p class=\"small\" id=\"iwarn\" role=\"status\"></p>\n<div class=\"actions\"><button type=\"button\" id=\"ikeep\">Save invite details</button><button type=\"button\" id=\"iforget\">Delete saved</button></div>\n<p class=\"small\" id=\"ikmsg\">Made on your phone. Nothing is uploaded.</p>\n<canvas id=\"card\" width=\"1080\" height=\"1520\" hidden aria-label=\"Invite preview\"></canvas>\n<div class=\"actions\" id=\"iactions\" hidden><button type=\"button\" id=\"sendcard\">Share invite</button><button type=\"button\" id=\"ipng\">Save image</button><button type=\"button\" id=\"ipdf\">Save PDF</button></div>\n</section>";
+const MARKUP="<section class=\"card\">\n<a class=\"back\" href=\"#home\">← Home</a><h1>Make the invite</h1>\n<div class=\"full\"><p class=\"small\">Choose a design</p><div class=\"strip\" id=\"templates\"></div></div>\n<canvas id=\"card\" width=\"1080\" height=\"1520\" aria-label=\"Invite preview\"></canvas><p class=\"small\" id=\"iload\" role=\"status\"></p>\n<div class=\"form\">\n<label class=\"full\">Invitation style<select id=\"istyle\"><option value=\"classic\">Poster (original)</option><option value=\"frame\">Picture frame</option><option value=\"minimal\">Simple and clean</option><option value=\"number\">Big birthday number</option></select></label>\n<label>Child's first name<input id=\"iname\" maxlength=\"20\" autocomplete=\"off\"></label>\n<label>Turning<input type=\"number\" id=\"iage\" min=\"1\" max=\"13\" value=\"6\"></label>\n<label>Theme<select id=\"itheme\"><option value=\"\">Confetti</option><option>Gaming</option><option>Laser tag</option><option>Trampoline</option><option>Dance party</option><option>Art studio</option><option>Dinosaur</option><option>Jungle</option><option>Princess</option><option>Superhero</option><option>Unicorn</option><option>Barbie</option><option>Lego</option><option>Minecraft</option><option>Avengers</option><option>Football</option><option>Space</option><option>Building blocks</option><option>Secret agent</option><option>Rockstar</option><option>Flower tea</option><option>Spa</option><option>Art</option></select></label>\n<label>Start time<input type=\"time\" id=\"itime\" value=\"16:00\"></label>\n<label>End time<input type=\"time\" id=\"iend\" value=\"18:00\"></label>\n<label class=\"full\">Date<input type=\"date\" id=\"idate\" value=\"2027-02-06\"></label>\n<label class=\"full\">Venue<input id=\"ivenue\" maxlength=\"50\" placeholder=\"Venue and mall\"></label>\n<label class=\"full\">Line under the venue name (optional)<input id=\"iaddr\" maxlength=\"50\" placeholder=\"Mall, floor or address\"></label>\n<label class=\"full\">RSVP contact<input id=\"irsvp\" maxlength=\"50\" placeholder=\"RSVP: name and number\"></label>\n<div class=\"full\" id=\"artbox\" hidden><p class=\"small\">Picture</p><div class=\"picks\" id=\"designs\"></div><p class=\"small\">Background colour</p><div class=\"picks\" id=\"colours\"></div></div>\n<label>Lettering<select id=\"ifont\"><option value=\"Baloo 2|700\">Rounded</option><option value=\"Fredoka|700\">Soft</option><option value=\"Lilita One|400\">Bold</option><option value=\"Luckiest Guy|400\">Comic</option><option value=\"Chewy|400\">Playful</option><option value=\"Pacifico|400\">Handwritten</option></select></label>\n<label>Name position<select id=\"ipos\"><option value=\"-100\">Higher</option><option value=\"0\" selected>Middle</option><option value=\"35\">Lower</option></select></label>\n<div class=\"full\"><p class=\"small\">Letter colour</p><div class=\"picks\" id=\"inks\"></div></div>\n<label class=\"full\">Map link for a directions QR code (optional)<input type=\"url\" id=\"imap\" placeholder=\"https://\"></label>\n<label class=\"full\">Or your own picture (optional)<input type=\"file\" id=\"iphoto\" accept=\"image/*\"></label>\n<label class=\"full\">How your picture fits<select id=\"ifit\"><option value=\"fill\">Fill the space (may crop)</option><option value=\"whole\">Show the whole picture</option></select></label>\n</div>\n<p class=\"small\">For artwork like a 3D poster: copy the prompt, make a picture in an AI image app, then add it above.</p>\n<p><button type=\"button\" id=\"prompt\">Copy artwork prompt</button></p>\n<p class=\"small\" id=\"pmsg\" role=\"status\"></p>\n<p><button type=\"button\" id=\"make\">Show my invite</button></p>\n<p class=\"small\" id=\"iwarn\" role=\"status\"></p>\n<div class=\"actions\"><button type=\"button\" id=\"ikeep\">Save invite details</button><button type=\"button\" id=\"iforget\">Delete saved</button></div>\n<p class=\"small\" id=\"ikmsg\">Made on your phone. Nothing is uploaded.</p>\n\n<div class=\"actions\" id=\"iactions\"><button type=\"button\" id=\"sendcard\">Share invite</button><button type=\"button\" id=\"ipng\">Save image</button><button type=\"button\" id=\"ipdf\">Save PDF</button></div>\n</section>";
 let ready=false;
 function start(){$("v-invite").innerHTML=MARKUP;
 const ART={Trampoline:["🤸","#1e1b6b"],"Dance party":["🪩","#4c1d95"],"Art studio":["🎨","#3b0a75"],"Laser tag":["🎯","#2a1670"],Gaming:["🎮","#2a1670"],Dinosaur:["🦕","#2f7d4f"],Jungle:["🐒","#4d7c0f"],Princess:["👑","#b0306f"],Superhero:["⚡","#1d4ed8"],Unicorn:["🦄","#7c3aed"],Barbie:["🎀","#db2777"],Lego:["🏎️","#c2410c"],Minecraft:["⛏️","#3f6212"],Avengers:["🛡️","#991b1b"],Football:["⚽","#166534"],"Secret agent":["🕵️","#111827"],Rockstar:["🎸","#581c87"],"Flower tea":["🌸","#9d4e7c"],Spa:["💅","#be185d"],Art:["🎨","#0f766e"],Space:["🚀","#1e1b6b"],"Building blocks":["🧱","#c2410c"],"":["🎉","#c02672"]};
@@ -10,6 +10,35 @@ const slug=t=>t==="Lego"||t==="Building blocks"?"blocks":t==="Art"?"art-studio":
 const PICS={Trampoline:1,"Dance party":1,"Art studio":2,Art:2,"Laser tag":1,Gaming:6,Dinosaur:5,Jungle:2,Princess:6,Superhero:3,Unicorn:2,Football:2,Space:2,"Building blocks":1,Lego:1},COLOURS=[["Original",null],["Blue","#0b5aa8"],["Green","#1f6b2a"],["Purple","#6a1b9a"],["Pink","#c2306f"],["Red","#9e1b32"],["Teal","#0f7c7c"],["Orange","#b85c00"]];
 let design=1,colour=null,ink="#ffffff";
 const INKS=[["White","#ffffff"],["Gold","#ffd23f"],["Pink","#ff7ac3"],["Sky blue","#6fe3ff"],["Lime","#b8f24a"],["Red","#e8233a"],["Navy","#14215c"]];
+// The other styles share the same details; only the layout differs.
+function altStyle(g,style,o){const W=1080,H=1520,[family,weight]=$("ifont").value.split("|"),F2="Inter,system-ui,sans-serif";
+ const head=s=>`${weight} ${s}px '${family}',system-ui,sans-serif`;
+ const text=(t,x,y,size,fill,max=920,font=head(size))=>{g.font=font;g.textAlign="center";g.fillStyle=fill;g.fillText(t,x,y,max)};
+ const box=(x,y,w,h,r,fill)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill()};
+ const picture=(x,y,w,h,r)=>{g.save();g.beginPath();g.roundRect(x,y,w,h,r);g.clip();
+  const q=g.createLinearGradient(x,y,x,y+h);q.addColorStop(0,o.bg);q.addColorStop(1,"#20243a");g.fillStyle=q;g.fillRect(x,y,w,h);
+  const p=o.photo;if(p){const k=(o.whole?Math.min:Math.max)(w/p.width,h/p.height);g.drawImage(p,x+(w-p.width*k)/2,o.whole?y+(h-p.height*k)/2:y,p.width*k,p.height*k)}else text(o.icon,x+w/2,y+h/2+h*.14,h*.4,"#fff");g.restore()};
+ const n=+$("iage").value||1,ord=n+(n%10===1&&n!==11?"st":n%10===2&&n!==12?"nd":n%10===3&&n!==13?"rd":"th");
+ const name=$("iname").value.trim()||"Our star",theme=o.th?o.th+" party":"Celebration";
+ const d=$("idate").value,time=t=>t?new Date("2000-01-01T"+t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}):"";
+ const [place,...rest]=$("ivenue").value.split(","),line2=$("iaddr").value.trim()||rest.join(",").trim();
+ const lines=[d?new Date(d+"T12:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}):"",[time($("itime").value),time($("iend").value)].filter(Boolean).join(" – "),place.trim(),line2].filter(Boolean);
+ const rsvp=$("irsvp").value.trim(),link=$("imap").value.trim(),qr=/^https?:\/\/\S+$/i.test(link)&&window.makeQR?makeQR(link):null;
+ const details=(y,fill,gap=62)=>lines.forEach((t,i)=>text(t,540,y+i*gap,i<2?44:40,fill,900,`${i===2?700:400} ${i<2?44:40}px ${F2}`));
+ const foot=(y,fill,back)=>{const w=qr?700:880;if(rsvp){box(qr?70:100,y+40,w,100,50,back);text(rsvp,(qr?70:100)+w/2,y+106,42,fill,w-60,`700 42px ${F2}`)}
+  if(qr){const S=200,x0=820,y0=y,cell=S/(qr.length+4);box(x0,y0,S,S,14,"#ffffff");g.fillStyle="#000";qr.forEach((row,i)=>row.forEach((on,j)=>{if(on)g.fillRect(x0+(j+2)*cell,y0+(i+2)*cell,cell+.4,cell+.4)}))}};
+ if(style==="frame"){g.fillStyle=o.bg;g.fillRect(0,0,W,H);box(40,40,1000,1440,50,"#faf8f4");picture(75,75,930,570,34);
+  text("You're invited to",540,725,48,"#6344d6");text(name+"'s",540,845,128,"#20243a");text(ord+" birthday",540,925,72,o.bg);text(theme,540,980,38,"#585d75",900,`400 38px ${F2}`);
+  details(1055,"#20243a",52);foot(1240,"#ffffff","#6344d6")}
+ else if(style==="minimal"){g.fillStyle="#faf8f4";g.fillRect(0,0,W,H);g.strokeStyle="#b9a9f5";g.lineWidth=6;g.beginPath();g.roundRect(40,40,1000,1440,40);g.stroke();
+  [["#ff8c83",150,150,38],["#9edbc8",930,190,26],["#91c9f4",170,1400,24],["#b9a9f5",920,1110,30]].forEach(([c,x,y,r])=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()});
+  g.save();g.beginPath();g.arc(540,340,220,0,7);g.clip();picture(320,120,440,440,0);g.restore();
+  text("PLEASE JOIN US FOR",540,660,32,"#585d75",900,`600 32px ${F2}`);text(name+"'s",540,810,140,"#20243a");text(ord+" birthday",540,900,66,"#6344d6");text(theme,540,965,36,"#585d75",900,`400 36px ${F2}`);
+  g.fillStyle="#e8e4f3";g.fillRect(340,1005,400,4);details(1085,"#20243a");foot(1290,"#20243a","#f1ecff")}
+ else{g.fillStyle=o.bg;g.fillRect(0,0,W,H);g.fillStyle="rgba(255,255,255,.08)";for(let x=-H;x<W;x+=150){g.save();g.translate(x,0);g.transform(1,0,.45,1,0,0);g.fillRect(0,0,70,H);g.restore()}
+  picture(70,60,940,380,40);text(String(n),540,800,420,"#ffd23f");text(name+" is turning "+n+"!",540,910,76,"#ffffff");text(theme,540,970,40,"#ffffff",900,`600 40px ${F2}`);
+  box(70,1000,940,lines.length*60+36,36,"#ffffff");details(1062,"#20243a",60);foot(1295,"#20243a","#ffd23f")}
+}
 function inkPicker(){const box=$("inks");box.textContent="";INKS.forEach(([label,c])=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label",label+" letters");b.setAttribute("aria-pressed",ink===c);b.style.background=c;
  b.addEventListener("click",()=>{ink=c;inkPicker();if(!$("card").hidden)drawCard()});box.append(b)})}
 function pickers(){const th=$("itheme").value,n=PICS[th]||0;$("artbox").hidden=!n;if(!n)return;
@@ -32,7 +61,9 @@ function recolour(g,hex){const W=1080,H=1520,y0=430,h=H-y0,im=g.getImageData(0,y
   const i=p*4,f=Math.min(1.6,Math.max(.45,lum(src,i)/base))*Math.min(1.15,Math.max(.6,base/tl));
   for(let c=0;c<3;c++)d[i+c]=src[i+c]*(1-a)+Math.min(255,t[c]*f)*a}
  g.putImageData(im,0,y0)}
+let seq=0;
 async function drawCard(){
+ const my=++seq,style=$("istyle").value,whole=$("ifit").value==="whole";$("iload").textContent="Loading preview…";
  const [family,weight]=$("ifont").value.split("|"),face=`${weight} 80px '${family}'`;
  try{await Promise.all([document.fonts.load(face),document.fonts.load("700 80px 'Baloo 2'")])}catch(e){}
  const head=(size)=>`${weight} ${size}px '${family}',system-ui,sans-serif`,edge=ink==="#14215c"||ink==="#e8233a"?"#ffffff":"#14215c",shift=+$("ipos").value;
@@ -46,7 +77,11 @@ async function drawCard(){
  const art=!file&&PICS[th];
  if(art)try{photo=await createImageBitmap(await (await fetch(`art/${slug(th)}-${design}.jpg`)).blob())}catch(e){$("pmsg").textContent="Couldn't load that picture. Check your connection."}
  if(file)try{photo=await createImageBitmap(file)}catch(e){$("pmsg").textContent="Couldn't read that picture. Try a JPG or PNG."}
- if(photo){const k=Math.max(W/photo.width,H/photo.height);g.drawImage(photo,(W-photo.width*k)/2,(H-photo.height*k)/2,photo.width*k,photo.height*k);
+ if(my!==seq)return;$("iload").textContent="";
+ g.setTransform(1,0,0,1,0,0);
+ if(style!=="classic"){altStyle(g,style,{photo,whole:whole&&!!file,bg:colour||col,icon,th});c.hidden=false;$("iactions").hidden=false;return}
+ if(photo){if(file&&whole){g.fillStyle="#0b1030";g.fillRect(0,0,W,H);const k=Math.min(W/photo.width,H/photo.height);g.drawImage(photo,(W-photo.width*k)/2,0,photo.width*k,photo.height*k)}
+  else{const k=Math.max(W/photo.width,H/photo.height);g.drawImage(photo,(W-photo.width*k)/2,(H-photo.height*k)/2,photo.width*k,photo.height*k)}
   if(art){if(colour)recolour(g,colour)}else{g.fillStyle=grad(250,H,"rgba(8,12,40,0)","rgba(8,12,40,.92)");g.fillRect(0,0,W,H)}}
  else{g.fillStyle=grad(0,H,col,"#0b1030");g.fillRect(0,0,W,H);
   for(let i=0;i<14;i++){g.save();g.translate(540,520);g.rotate(i*Math.PI/7);g.fillStyle="rgba(255,255,255,.05)";g.beginPath();g.moveTo(0,0);g.lineTo(1300,-110);g.lineTo(1300,110);g.fill();g.restore()}
@@ -78,7 +113,7 @@ async function drawCard(){
  if(qr){g.setTransform(1,0,0,1,0,0);const S=200,x0=850,y0=1290,cell=S/(qr.length+4);box(x0,y0,S,S,14,"#ffffff");g.fillStyle="#000";qr.forEach((row,i)=>row.forEach((on,j)=>{if(on)g.fillRect(x0+(j+2)*cell,y0+(i+2)*cell,cell+.4,cell+.4)}))}
  g.setTransform(1,0,0,1,0,0);c.hidden=false;$("iactions").hidden=false;
 }
-const KEEP="bp-invite-saved",FIELDS=["iname","iage","itime","iend","idate","ivenue","iaddr","irsvp","imap","ifont","ipos"];
+const KEEP="bp-invite-saved",FIELDS=["iname","iage","itime","iend","idate","ivenue","iaddr","irsvp","imap","ifont","ipos","istyle","ifit"];
 function templates(){const box=$("templates"),cur=$("itheme").value;box.textContent="";["",...Object.keys(PICS).filter(t=>t!=="Art"&&t!=="Lego")].forEach(t=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",cur===t);b.textContent=t||"Confetti";
  b.style.backgroundImage=t?`url(art/thumbs/${slug(t)}-1.jpg)`:`linear-gradient(${ART[""][1]},#0b1030)`;
  b.addEventListener("click",()=>{const x=box.scrollLeft;$("itheme").value=t;design=1;colour=null;pickers();templates();box.scrollLeft=x;drawCard()});box.append(b)})}
@@ -88,27 +123,21 @@ $("itheme").addEventListener("change",()=>setTimeout(templates));$("make").addEv
 $("ikeep").addEventListener("click",()=>{const o={theme:$("itheme").value,design,colour,ink};FIELDS.forEach(i=>o[i]=$(i).value);
  try{localStorage.setItem(KEEP,JSON.stringify(o));$("ikmsg").textContent="Saved on this phone. It will be here next time."}catch(e){$("ikmsg").textContent="This phone wouldn't save it."}});
 $("iforget").addEventListener("click",()=>{try{localStorage.removeItem(KEEP)}catch(e){}$("ikmsg").textContent="Saved details deleted."});
-try{const o=JSON.parse(localStorage.getItem(KEEP));if(o){$("itheme").value=o.theme;FIELDS.forEach(i=>{if(o[i]!=null)$(i).value=o[i]});design=o.design||1;colour=o.colour;ink=o.ink||"#ffffff";inkPicker();pickers();$("ikmsg").textContent="Your saved invite is loaded. Tap Make invite."}}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(KEEP));if(o){$("itheme").value=o.theme;FIELDS.forEach(i=>{if(o[i]!=null)$(i).value=o[i]});design=o.design||1;colour=o.colour;ink=o.ink||"#ffffff";inkPicker();pickers();$("ikmsg").textContent="Your saved invite is loaded. "}}catch(e){}
 templates();
 ["ifont","ipos","imap"].forEach(i=>$(i).addEventListener("change",()=>{if(!$("card").hidden)drawCard()}));inkPicker();
 $("itheme").addEventListener("change",()=>{design=1;colour=null;pickers()});
 $("prompt").addEventListener("click",()=>{const t=`Glossy 3D cartoon poster background for a child's ${$("itheme").value||"colourful"} birthday party at an indoor play park. Neon lights, slides, ball pit, balloons, vivid colours. Portrait 2:3. No text, logos, brands or known characters. Put the action in the top third and keep the lower two thirds simple and dark.`;
  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$("pmsg").textContent="Prompt copied."}).catch(()=>{$("pmsg").textContent=t})});
 $("make").addEventListener("click",drawCard);
-const save=(blob,name)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
-const toBlob=type=>new Promise(r=>$("card").toBlob(r,type,.92));
-$("sendcard").addEventListener("click",async()=>{const b=await toBlob("image/png"),f=new File([b],"invite.png",{type:"image/png"});
- if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(()=>{});else save(b,"invite.png")});
-$("ipng").addEventListener("click",async()=>save(await toBlob("image/png"),"invite.png"));
-$("ipdf").addEventListener("click",async()=>{const jpg=new Uint8Array(await (await toBlob("image/jpeg")).arrayBuffer()),w=$("card").width,h=$("card").height,pw=420,ph=Math.round(pw*h/w);
- const parts=[],off=[];let len=0;const add=x=>{const u=typeof x==="string"?new TextEncoder().encode(x):x;parts.push(u);len+=u.length},obj=(n,body)=>{off[n]=len;add(`${n} 0 obj\n${body}\nendobj\n`)};
- add("%PDF-1.4\n");obj(1,"<</Type/Catalog/Pages 2 0 R>>");obj(2,"<</Type/Pages/Kids[3 0 R]/Count 1>>");obj(3,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${pw} ${ph}]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>`);
- off[4]=len;add(`4 0 obj\n<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>\nstream\n`);add(jpg);add("\nendstream\nendobj\n");
- const draw=`q ${pw} 0 0 ${ph} 0 0 cm /I Do Q`;obj(5,`<</Length ${draw.length}>>\nstream\n${draw}\nendstream`);
- const x=len;add("xref\n0 6\n0000000000 65535 f \n"+[1,2,3,4,5].map(n=>String(off[n]).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
- save(new Blob(parts,{type:"application/pdf"}),"invite.pdf")});
+$("sendcard").addEventListener("click",()=>shareCanvas($("card"),"invite.png"));
+$("ipng").addEventListener("click",async()=>saveFile(await canvasBlob($("card"),"image/png"),"invite.png"));
+$("ipdf").addEventListener("click",async()=>saveFile(await canvasPdf($("card")),"invite.pdf"));
+$("make").addEventListener("click",()=>$("card").scrollIntoView({block:"center"}));
+["itheme","istyle","ifit","iphoto"].forEach(i=>$(i).addEventListener("change",()=>setTimeout(drawCard)));
+drawCard();
 window.Invite.open=o=>{if(o.venue)$("ivenue").value=o.venue+(o.address?", "+o.address.replace(/, Dubai$/,""):"");if(o.date)$("idate").value=o.date;if(o.age)$("iage").value=o.age;if(o.theme){$("itheme").value=o.theme;design=1;colour=null;pickers();templates()}};
-window.Invite.reset=()=>{["iname","ivenue","iaddr","irsvp","imap","iphoto"].forEach(i=>$(i).value="");design=1;colour=null;pickers();ink="#ffffff";inkPicker();$("ifont").selectedIndex=0;$("ipos").value="0";$("card").hidden=$("iactions").hidden=true;try{localStorage.removeItem(KEEP)}catch(e){}templates()};
+window.Invite.reset=()=>{["iname","ivenue","iaddr","irsvp","imap","iphoto"].forEach(i=>$(i).value="");design=1;colour=null;pickers();ink="#ffffff";inkPicker();$("ifont").selectedIndex=0;$("ipos").value="0";$("istyle").value="classic";$("ifit").value="fill";try{localStorage.removeItem(KEEP)}catch(e){}templates();drawCard()};
 }
 window.Invite={init(){if(!ready){ready=true;start()}},open(){},reset(){}};
 try{localStorage.removeItem("bp-invite")}catch(e){}

@@ -104,3 +104,38 @@ header{flex-wrap:wrap}.invlink{font-weight:600;text-decoration:none;border:1px s
 #v-feedback label.check{display:flex}#v-feedback label.check input{width:22px;min-height:22px;margin:0}
 .vcard .ill .i{width:34px;height:34px}.act .btn,.actions .btn{white-space:nowrap}.actions .btn .i{width:18px;height:18px}.actions button.btn{color:#fff}.actions button.btn.sec{color:var(--deep)}.actions button.btn.on{color:#14603f}.actions .save{color:var(--muted)}.actions .save[aria-pressed=true]{color:#c2463f}
 #v-invite .strip button{color:#fff;background-size:185%;background-position:top center}
+
+/* polish */
+.wrap{padding-bottom:120px}body.has-tray .wrap{padding-bottom:200px}h2{margin:24px 0 10px}
+.btn,.btn.small,.chip,.link,#v-invite button,#v-feedback button{min-height:44px}
+a.link{display:inline-flex;align-items:center}footer a{display:inline-block;padding:10px 0}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+.hero{grid-template-columns:1fr 96px;align-items:center;padding:18px}.hero h1{font-size:24px}.hero p{margin:0}.hero img{width:96px}
+.arows{display:grid;gap:10px}.arow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 14px 10px 10px;text-decoration:none;color:var(--navy);box-shadow:var(--sh)}
+.arow>span{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none;isolation:isolate;color:var(--deep)}.arow img{height:48px;mix-blend-mode:multiply}.arow span .i{width:28px;height:28px}
+.arow div{flex:1}.arow b{display:block;font:800 16px/1.3 Nunito,system-ui}.arow small{color:var(--muted)}.arow i{font-style:normal;font-size:24px;color:var(--muted)}
+.resume{display:flex;gap:10px;flex-wrap:wrap}
+.fold{margin-top:12px}.fold summary{cursor:pointer;font:800 16px Nunito,system-ui;min-height:32px}
+.todo{display:flex;align-items:center;gap:8px}.todo label{flex:1}.todo a{padding:10px}
+.plainlink{color:inherit;text-decoration:none}.summary{margin-top:12px}.grp+.grp{margin-top:12px}
+.note textarea,.rcard h3{margin-bottom:6px}.note{margin-top:8px}.note textarea{width:100%;margin-top:4px;padding:10px 12px;border:1px solid #cfcade;border-radius:14px;font:400 16px Inter,system-ui}
+.cmp{overflow:auto;max-height:calc(100vh - 190px);border:1px solid var(--line);border-radius:16px;background:#fff;margin-top:10px}
+.cmp table{table-layout:fixed;width:100%;min-width:calc(112px + var(--cols,2)*124px)}
+.cmp th,.cmp td{min-width:0;width:auto;overflow-wrap:break-word}.cmp tr>:first-child{width:112px;min-width:112px}
+.cmp thead th{position:sticky;top:0;background:#f1ecff;z-index:2;color:var(--navy)}.cmp thead th:first-child{z-index:3}.cmp th small{display:block;font-weight:400;color:var(--muted)}.cmp th .link{font-size:12px}
+.cmp .tag{white-space:normal}
+.rcard{margin-top:10px}.rline{display:flex;gap:10px;padding:5px 0;border-top:1px solid var(--line)}.rline .n{background:#e7e0fc}
+#v-invite canvas#card{display:block;width:auto;max-width:100%;max-height:440px;margin:8px auto}
+#v-invite .form>label{align-self:end}
+
+/* illustrations: square art shown whole on its own lavender */
+.ill{height:auto;background:#f0e2fc;padding:0 0 6px;gap:0;overflow:hidden}.ill img{width:100%;height:132px;object-fit:contain}.ill.big img{height:220px}.pkg .ill img{height:124px}
+.hero img{border-radius:18px;mix-blend-mode:normal}
+.ctiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ctile{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:0 0 8px;border:2px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;text-align:center}
+.ctile img,.ctile .noimg{width:100%;aspect-ratio:1;object-fit:contain;background:#f0e2fc;display:flex;align-items:center;justify-content:center}.ctile .noimg .i{width:44px;height:44px}
+.ctile b{font:600 12px/1.25 Inter,system-ui;padding:0 4px}.ctile[aria-pressed=true]{border-color:var(--violet);background:#F1ECFF}.ctile.off{opacity:.7}
+.soon{margin:8px 0}.soon summary{font-size:14px;color:var(--muted);min-height:44px;display:flex;align-items:center}
+.empty{display:block;width:150px;height:150px;margin:0 auto 8px;border-radius:18px}
+@media(min-width:760px){.ctiles{grid-template-columns:repeat(6,1fr)}}
+.ctiles.row{display:flex;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}.ctiles.row .ctile{flex:none;width:96px}
+.ctile img{height:auto}.ill.big{height:auto}
