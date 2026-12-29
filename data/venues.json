@@ -404,17 +404,17 @@
    "id": "dubai-aquarium",
    "name": "Dubai Aquarium",
    "area": "Downtown Dubai",
-   "address": null,
+   "address": "The Dubai Mall",
    "website": "https://www.thedubaiaquarium.com/visit/birthday-parties/",
    "phone": null,
    "setting": null,
    "facilities": [],
    "photos": [],
-   "source": "Venue website, Dec 2026.",
+   "source": "Dubai Aquarium website, checked Dec 2026. Adults beyond 2 parents pay the per-person price. Room holds 20 people and the penguin session 15 children. VAT not stated.",
    "status": "published_unconfirmed",
    "collected": "2026-12",
    "lastVerified": null,
-   "priceNote": "Aqua package AED 169 Mon\u2013Thu, AED 199 Fri\u2013Sun per person, adults included in the count. Minimum 15 children.",
+   "priceNote": null,
    "activities": [
     "science"
    ]
@@ -424,16 +424,16 @@
    "name": "LEGOLAND Dubai",
    "area": "Dubai Parks",
    "address": null,
-   "website": "https://www.dubaiparksandresorts.com/en/birthdays",
-   "phone": null,
+   "website": "https://legoland.com/dubai/birthday",
+   "phone": "+971 4 820 3124",
    "setting": null,
    "facilities": [],
    "photos": [],
-   "source": "Venue website, Dec 2026.",
+   "source": "LEGOLAND website, checked Dec 2026. VAT and ages not stated.",
    "status": "published_unconfirmed",
    "collected": "2026-12",
    "lastVerified": null,
-   "priceNote": "Park birthday AED 375 per child; LEGOLAND Hotel from AED 149 per child.",
+   "priceNote": null,
    "activities": [
     "play"
    ]
@@ -459,38 +459,39 @@
   },
   {
    "id": "trampo-nakheel",
-   "name": "Trampo Extreme Nakheel Mall",
+   "name": "Trampo Palm Jumeirah Mall",
    "area": "Palm Jumeirah",
-   "address": null,
-   "website": "https://dubaisavers.com/guides/birthday-party-venues-in-dubai/",
+   "address": "Palm Jumeirah Mall (formerly Nakheel Mall)",
+   "website": "https://trampo.ae/kids-birthday-party-venues-dubai",
    "phone": null,
    "setting": null,
    "facilities": [],
    "photos": [],
-   "source": "Listing or news site, not the venue's own page, Dec 2026.",
-   "status": "secondary_source_only",
+   "source": "Trampo website, checked Dec 2026. VAT not stated. The venue counts Friday as a weekday; this app uses the weekend price on Fridays, so a Friday estimate may be high.",
+   "status": "published_unconfirmed",
    "collected": "2026-12",
    "lastVerified": null,
-   "priceNote": "Minimum 10 children, ages 2\u201314. Price not published.",
+   "priceNote": null,
    "activities": [
-    "jump"
+    "jump",
+    "softplay"
    ]
   },
   {
    "id": "trampo-dubai-mall",
-   "name": "Trampo Extreme Dubai Mall",
+   "name": "Trampo Dubai Mall",
    "area": "Downtown Dubai",
-   "address": null,
-   "website": "https://www.propertyfinder.ae/blog/trampo-extreme/",
+   "address": "The Dubai Mall, near Cinema Parking P10",
+   "website": "https://trampo.ae/kids-birthday-party-venues-dubai",
    "phone": null,
    "setting": null,
    "facilities": [],
    "photos": [],
-   "source": "Listing or news site, not the venue's own page, Dec 2026.",
-   "status": "secondary_source_only",
+   "source": "Trampo website, checked Dec 2026. VAT not stated. The venue counts Friday as a weekday; this app uses the weekend price on Fridays, so a Friday estimate may be high.",
+   "status": "published_unconfirmed",
    "collected": "2026-12",
    "lastVerified": null,
-   "priceNote": "Branch listed. Party price not found.",
+   "priceNote": null,
    "activities": [
     "jump"
    ]
@@ -499,17 +500,17 @@
    "id": "adventure-parx",
    "name": "Adventure Parx",
    "area": "Al Safa",
-   "address": null,
-   "website": "https://www.parentingplus.me/lifestyle/kids-birthday-party-venues-dubai",
+   "address": "Shop 9, Al Ferdous Building 3, Al Wasl Road, Al Safa",
+   "website": "https://www.parx.ae/birthday",
    "phone": null,
    "setting": null,
    "facilities": [],
    "photos": [],
-   "source": "Listing or news site, not the venue's own page, Dec 2026.",
-   "status": "secondary_source_only",
+   "source": "Adventure Parx website, checked Dec 2026. VAT and ages not stated. 150 cm height limit in the play area. 50% non-refundable deposit.",
+   "status": "published_unconfirmed",
    "collected": "2026-12",
    "lastVerified": null,
-   "priceNote": "Listed from AED 117 per child. 1 hour play and 30 minutes in a party room.",
+   "priceNote": null,
    "activities": [
     "play",
     "action"
@@ -517,19 +518,19 @@
   },
   {
    "id": "splash-n-party",
-   "name": "Splash n Party",
+   "name": "Splash n Party Al Safa",
    "area": "Al Safa",
    "address": null,
-   "website": "https://mydubailist.com/affordable-kids-birthday-party-venues-dubai/",
+   "website": "https://kidzapp.com/kids-activities/dubai/birthdays/birthdays-at-splash-n-party-112604",
    "phone": null,
    "setting": null,
    "facilities": [],
    "photos": [],
-   "source": "Listing or news site, not the venue's own page, Dec 2026.",
+   "source": "Listing site, not the venue's own page, Dec 2026.",
    "status": "secondary_source_only",
    "collected": "2026-12",
    "lastVerified": null,
-   "priceNote": "Water play parties listed from AED 99 per child.",
+   "priceNote": "Listed from AED 89 per child Mon\u2013Thu, minimum 10. Water play, 1 hour 45 minutes.",
    "activities": [
     "sport"
    ]
@@ -557,17 +558,17 @@
    "id": "x-park-jr",
    "name": "X Park Jr",
    "area": "Umm Suqeim",
-   "address": null,
-   "website": "https://moneysaverworld.com/kids-birthday-parties-dubai/",
+   "address": "Next to Kite Beach, Umm Suqeim",
+   "website": "https://www.xline.xdubai.com/xparkjr",
    "phone": null,
    "setting": null,
    "facilities": [],
    "photos": [],
-   "source": "Listing or news site, not the venue's own page, Dec 2026.",
-   "status": "secondary_source_only",
+   "source": "Venue website, Dec 2026.",
+   "status": "published_unconfirmed",
    "collected": "2026-12",
    "lastVerified": null,
-   "priceNote": "Listed at AED 100 per child for two hours. Ages 1\u201312.",
+   "priceNote": "AED 100 per child (ages 1\u201312). Food is charged separately.",
    "activities": [
     "play"
    ]
@@ -576,17 +577,17 @@
    "id": "kidzania",
    "name": "KidZania",
    "area": "Downtown Dubai",
-   "address": null,
-   "website": "https://www.propertyfinder.ae/blog/?p=203812",
+   "address": "The Dubai Mall",
+   "website": "https://entertainment.emaar.com/group-bookings/birthday-parties-2",
    "phone": null,
    "setting": null,
    "facilities": [],
    "photos": [],
-   "source": "Listing or news site, not the venue's own page, Dec 2026.",
-   "status": "secondary_source_only",
+   "source": "Emaar website, Dec 2026.",
+   "status": "published_unconfirmed",
    "collected": "2026-12",
    "lastVerified": null,
-   "priceNote": "Listed from about AED 185\u2013195 per child.",
+   "priceNote": "Listed from AED 195. Package details not on the page we checked.",
    "activities": [
     "play"
    ]
@@ -595,17 +596,17 @@
    "id": "dubai-ice-rink",
    "name": "Dubai Ice Rink",
    "area": "Downtown Dubai",
-   "address": null,
-   "website": "https://www.parentingplus.me/lifestyle/kids-birthday-party-venues-dubai",
+   "address": "The Dubai Mall",
+   "website": "https://entertainment.emaar.com/group-bookings/birthday-parties-2",
    "phone": null,
    "setting": null,
    "facilities": [],
    "photos": [],
-   "source": "Listing or news site, not the venue's own page, Dec 2026.",
-   "status": "secondary_source_only",
+   "source": "Emaar website, Dec 2026.",
+   "status": "published_unconfirmed",
    "collected": "2026-12",
    "lastVerified": null,
-   "priceNote": "Listed at AED 130 per child; birthday child free with 10 guests.",
+   "priceNote": "Listed from AED 130.",
    "activities": [
     "sport"
    ]
@@ -625,6 +626,197 @@
    "collected": "2026-12",
    "lastVerified": null,
    "priceNote": "Listed from AED 2,000 per party, at least 15 children.",
+   "activities": [
+    "sport"
+   ]
+  },
+  {
+   "id": "mcd-bur-dubai",
+   "name": "McDonald's Spinneys Bur Dubai",
+   "area": "Bur Dubai",
+   "address": null,
+   "website": "https://www.mcdonalds.com/ae/en-ae/birthday-party.html",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "McDonald's UAE website, checked Dec 2026. Book in person with an AED 100 deposit. The page both includes face painting and bans outside face painters, so confirm.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": null,
+   "activities": [
+    "play"
+   ]
+  },
+  {
+   "id": "mcd-jumeirah",
+   "name": "McDonald's Jumeirah Beach",
+   "area": "Jumeirah",
+   "address": null,
+   "website": "https://www.mcdonalds.com/ae/en-ae/birthday-party.html",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "McDonald's UAE website, checked Dec 2026. Book in person with an AED 100 deposit. The page both includes face painting and bans outside face painters, so confirm.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": null,
+   "activities": [
+    "play"
+   ]
+  },
+  {
+   "id": "mcd-muhaisnah",
+   "name": "McDonald's Lulu Village",
+   "area": "Muhaisnah",
+   "address": null,
+   "website": "https://www.mcdonalds.com/ae/en-ae/birthday-party.html",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "McDonald's UAE website, checked Dec 2026. Book in person with an AED 100 deposit. The page both includes face painting and bans outside face painters, so confirm.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": null,
+   "activities": [
+    "play"
+   ]
+  },
+  {
+   "id": "mcd-al-bustan",
+   "name": "McDonald's Al Bustan Center",
+   "area": "Al Qusais",
+   "address": null,
+   "website": "https://www.mcdonalds.com/ae/en-ae/birthday-party.html",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "McDonald's UAE website, checked Dec 2026. Book in person with an AED 100 deposit. The page both includes face painting and bans outside face painters, so confirm.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": null,
+   "activities": [
+    "play"
+   ]
+  },
+  {
+   "id": "la-folie",
+   "name": "La Folie (at your home)",
+   "area": "At your home",
+   "address": null,
+   "website": "https://www.lafolie.me/guides/kids-birthday-party-cost-dubai.html",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "La Folie website, checked Dec 2026. Comes to your home or venue. Venue, food, cake and decoration are not included.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": null,
+   "activities": [
+    "character"
+   ],
+   "home": true
+  },
+  {
+   "id": "swissotel-al-ghurair",
+   "name": "Swissotel Al Ghurair",
+   "area": "Deira",
+   "address": null,
+   "website": "https://www.swissotel.com/hotels/dubai-al-ghurair/meeting-events/meeting-offers/kids-birthday-package",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Hotel website, Dec 2026.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "Hotel party from AED 150 per child: room for 3 hours and a kids' meal.",
+   "activities": [
+    "play"
+   ]
+  },
+  {
+   "id": "al-barari",
+   "name": "Al Barari Playground",
+   "area": "Al Barari",
+   "address": null,
+   "website": "https://dubai.platinumlist.net/event-tickets/al-barari-playground-birthday-package",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Ticket and listing sites, Dec 2026.",
+   "status": "secondary_source_only",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "Listed from AED 149 per child Mon\u2013Thu (minimum 10); weekend packages differ.",
+   "activities": [
+    "play"
+   ]
+  },
+  {
+   "id": "fiafia-difc",
+   "name": "FiaFia Kids Play and Cafe",
+   "area": "DIFC",
+   "address": null,
+   "website": "https://kidzapp.com/kids-activities/dubai/birthdays/birthdays-at-fiafia-kids-play-and-cafe-difc-116677",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Listing site, Dec 2026.",
+   "status": "secondary_source_only",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "Listed at AED 150 per child, minimum 15, Mon\u2013Wed only. Ages 0\u20138.",
+   "activities": [
+    "play"
+   ]
+  },
+  {
+   "id": "splash-al-warqa",
+   "name": "Splash n Party Al Warqa",
+   "area": "Al Warqa",
+   "address": null,
+   "website": "https://dubai.platinumlist.net/event-tickets/splash-n-party",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Ticket sites, Dec 2026.",
+   "status": "secondary_source_only",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "Branch listed. Ask for its party price.",
+   "activities": [
+    "sport"
+   ]
+  },
+  {
+   "id": "splash-dubai-hills",
+   "name": "Splash n Party Dubai Hills",
+   "area": "Dubai Hills",
+   "address": null,
+   "website": "https://dubai.platinumlist.net/event-tickets/splash-n-party",
+   "phone": null,
+   "setting": null,
+   "facilities": [],
+   "photos": [],
+   "source": "Ticket sites, Dec 2026.",
+   "status": "secondary_source_only",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "priceNote": "Branch listed. Ask for its party price.",
    "activities": [
     "sport"
    ]
@@ -3764,6 +3956,1114 @@
    "durationHours": 2,
    "heightMinCm": null,
    "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "trampo-dubai-mall-jump",
+   "venueId": "trampo-dubai-mall",
+   "name": "Jump",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 130,
+   "weekend": 155,
+   "minChildren": 10,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": true,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "30 min party room",
+   "playAccess": "60 min trampolines",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Trampo website, checked Dec 2026. VAT not stated. The venue counts Friday as a weekday; this app uses the weekend price on Fridays, so a Friday estimate may be high.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 1.5,
+   "heightMinCm": 105,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "trampo-dubai-mall-jump-and-climb",
+   "venueId": "trampo-dubai-mall",
+   "name": "Jump and Climb",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 150,
+   "weekend": 180,
+   "minChildren": 10,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": true,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "30 min party room",
+   "playAccess": "90 min",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Trampo website, checked Dec 2026. VAT not stated. The venue counts Friday as a weekday; this app uses the weekend price on Fridays, so a Friday estimate may be high.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 2,
+   "heightMinCm": 110,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "trampo-nakheel-play-soft-play",
+   "venueId": "trampo-nakheel",
+   "name": "Play (soft play)",
+   "ageMin": 2,
+   "ageMax": 8,
+   "priceType": "per_child",
+   "weekday": 145,
+   "weekend": 145,
+   "minChildren": null,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": true,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "softplay"
+   ],
+   "partyTime": "not stated",
+   "playAccess": "90 min",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Trampo website, checked Dec 2026. VAT not stated. The venue counts Friday as a weekday; this app uses the weekend price on Fridays, so a Friday estimate may be high.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 2,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "trampo-nakheel-jump",
+   "venueId": "trampo-nakheel",
+   "name": "Jump",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 150,
+   "weekend": 180,
+   "minChildren": null,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": true,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "not stated",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Trampo website, checked Dec 2026. VAT not stated. The venue counts Friday as a weekday; this app uses the weekend price on Fridays, so a Friday estimate may be high.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 2,
+   "heightMinCm": 105,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "trampo-nakheel-jump-and-play",
+   "venueId": "trampo-nakheel",
+   "name": "Jump and Play",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 165,
+   "weekend": 195,
+   "minChildren": null,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": true,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "jump"
+   ],
+   "partyTime": "not stated",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Trampo website, checked Dec 2026. VAT not stated. The venue counts Friday as a weekday; this app uses the weekend price on Fridays, so a Friday estimate may be high.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 2,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "adventure-parx-urban",
+   "venueId": "adventure-parx",
+   "name": "Urban",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 129,
+   "weekend": 149,
+   "minChildren": 12,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "action"
+   ],
+   "partyTime": "30 min party",
+   "playAccess": "1 hour play",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Adventure Parx website, checked Dec 2026. VAT and ages not stated. 150 cm height limit in the play area. 50% non-refundable deposit.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 1.5,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "adventure-parx-adventure",
+   "venueId": "adventure-parx",
+   "name": "Adventure",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 159,
+   "weekend": 179,
+   "minChildren": 12,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "action"
+   ],
+   "partyTime": "30 min party",
+   "playAccess": "1 hour play",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Adventure Parx website, checked Dec 2026. VAT and ages not stated. 150 cm height limit in the play area. 50% non-refundable deposit.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 1.5,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "adventure-parx-explorer",
+   "venueId": "adventure-parx",
+   "name": "Explorer",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 279,
+   "weekend": 299,
+   "minChildren": 12,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play",
+    "action"
+   ],
+   "partyTime": "30 min party",
+   "playAccess": "1.5 hours play",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Adventure Parx website, checked Dec 2026. VAT and ages not stated. 150 cm height limit in the play area. 50% non-refundable deposit.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 2,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "dubai-aquarium-aqua",
+   "venueId": "dubai-aquarium",
+   "name": "Aqua",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 169,
+   "weekend": 199,
+   "minChildren": 15,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": true,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "decor": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ],
+    "cake": [
+     "exc"
+    ],
+    "meal": [
+     "exc"
+    ]
+   },
+   "activities": [
+    "science"
+   ],
+   "partyTime": "11:00 to 14:00, confirm",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": 2,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "2 parents free; other adults pay per person",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Dubai Aquarium website, checked Dec 2026. Adults beyond 2 parents pay the per-person price. Room holds 20 people and the penguin session 15 children. VAT not stated.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "dubai-aquarium-aqua-venture",
+   "venueId": "dubai-aquarium",
+   "name": "Aqua Venture",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 199,
+   "weekend": 229,
+   "minChildren": 15,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": true,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "decor": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ],
+    "cake": [
+     "exc"
+    ],
+    "meal": [
+     "exc"
+    ]
+   },
+   "activities": [
+    "science"
+   ],
+   "partyTime": "11:00 to 14:00, confirm",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": 2,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "2 parents free; other adults pay per person",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "Dubai Aquarium website, checked Dec 2026. Adults beyond 2 parents pay the per-person price. Room holds 20 people and the penguin session 15 children. VAT not stated.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "legoland-silver-party-only",
+   "venueId": "legoland",
+   "name": "Silver (party only)",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 149,
+   "weekend": 179,
+   "minChildren": 10,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "cake": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ],
+    "show": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play"
+   ],
+   "partyTime": "2 hour room",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": "kids",
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": "1 adult free per child; no park access",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "LEGOLAND website, checked Dec 2026. VAT and ages not stated.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 2,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "legoland-gold-with-park",
+   "venueId": "legoland",
+   "name": "Gold (with park)",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 375,
+   "weekend": 375,
+   "minChildren": 10,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "cake": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ],
+    "show": [
+     "inc"
+    ],
+    "meal": [
+     "inc"
+    ],
+    "drinks": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play"
+   ],
+   "partyTime": "not stated",
+   "playAccess": "theme park or water park, whole day",
+   "fullDay": true,
+   "themes": [],
+   "adultFree": 0,
+   "adultFreeExtra": 0,
+   "adultFee": 150,
+   "adultNote": "adults AED 150",
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "LEGOLAND website, checked Dec 2026. VAT and ages not stated.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": null,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "mcd-bur-dubai-party-package",
+   "venueId": "mcd-bur-dubai",
+   "name": "Party package",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 40,
+   "weekend": 40,
+   "minChildren": 10,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ],
+    "face": [
+     "inc"
+    ],
+    "show": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play"
+   ],
+   "partyTime": "2 hours",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "McDonald's UAE website, checked Dec 2026. Book in person with an AED 100 deposit. The page both includes face painting and bans outside face painters, so confirm.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 2,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "mcd-jumeirah-party-package",
+   "venueId": "mcd-jumeirah",
+   "name": "Party package",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 40,
+   "weekend": 40,
+   "minChildren": 10,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ],
+    "face": [
+     "inc"
+    ],
+    "show": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play"
+   ],
+   "partyTime": "2 hours",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "McDonald's UAE website, checked Dec 2026. Book in person with an AED 100 deposit. The page both includes face painting and bans outside face painters, so confirm.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 2,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "mcd-muhaisnah-party-package",
+   "venueId": "mcd-muhaisnah",
+   "name": "Party package",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 40,
+   "weekend": 40,
+   "minChildren": 10,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ],
+    "face": [
+     "inc"
+    ],
+    "show": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play"
+   ],
+   "partyTime": "2 hours",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "McDonald's UAE website, checked Dec 2026. Book in person with an AED 100 deposit. The page both includes face painting and bans outside face painters, so confirm.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 2,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "mcd-al-bustan-party-package",
+   "venueId": "mcd-al-bustan",
+   "name": "Party package",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "per_child",
+   "weekday": 40,
+   "weekend": 40,
+   "minChildren": 10,
+   "maxChildren": null,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "not_stated",
+   "items": {
+    "meal": [
+     "inc"
+    ],
+    "decor": [
+     "inc"
+    ],
+    "bags": [
+     "inc"
+    ],
+    "face": [
+     "inc"
+    ],
+    "show": [
+     "inc"
+    ]
+   },
+   "activities": [
+    "play"
+   ],
+   "partyTime": "2 hours",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": true,
+   "outsideFood": false,
+   "cakeNote": null,
+   "notes": null,
+   "source": "McDonald's UAE website, checked Dec 2026. Book in person with an AED 100 deposit. The page both includes face painting and bans outside face painters, so confirm.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 2,
+   "heightMinCm": null,
+   "partyRoom": true,
+   "parentSeating": null
+  },
+  {
+   "id": "la-folie-birthday-essential",
+   "venueId": "la-folie",
+   "name": "Birthday Essential",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "package",
+   "weekday": 1850,
+   "weekend": 1850,
+   "minChildren": 12,
+   "maxChildren": 12,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "add_5",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "show": [
+     "inc"
+    ],
+    "meal": [
+     "exc"
+    ],
+    "cake": [
+     "exc"
+    ],
+    "decor": [
+     "exc"
+    ]
+   },
+   "activities": [
+    "character"
+   ],
+   "partyTime": "1 hours",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "La Folie website, checked Dec 2026. Comes to your home or venue. Venue, food, cake and decoration are not included.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 1,
+   "heightMinCm": null,
+   "partyRoom": null,
+   "parentSeating": null
+  },
+  {
+   "id": "la-folie-birthday-plus",
+   "venueId": "la-folie",
+   "name": "Birthday Plus",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "package",
+   "weekday": 3800,
+   "weekend": 3800,
+   "minChildren": 25,
+   "maxChildren": 25,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "add_5",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "show": [
+     "inc"
+    ],
+    "meal": [
+     "exc"
+    ],
+    "cake": [
+     "exc"
+    ],
+    "decor": [
+     "exc"
+    ]
+   },
+   "activities": [
+    "character"
+   ],
+   "partyTime": "1.5 hours",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "La Folie website, checked Dec 2026. Comes to your home or venue. Venue, food, cake and decoration are not included.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 1.5,
+   "heightMinCm": null,
+   "partyRoom": null,
+   "parentSeating": null
+  },
+  {
+   "id": "la-folie-birthday-signature",
+   "venueId": "la-folie",
+   "name": "Birthday Signature",
+   "ageMin": null,
+   "ageMax": null,
+   "priceType": "package",
+   "weekday": 4600,
+   "weekend": 4600,
+   "minChildren": 35,
+   "maxChildren": 35,
+   "extraChild": null,
+   "birthdayChildFree": false,
+   "weekdayDiscount": 0,
+   "socksPerChild": 0,
+   "vat": "add_5",
+   "items": {
+    "host": [
+     "inc"
+    ],
+    "show": [
+     "inc"
+    ],
+    "meal": [
+     "exc"
+    ],
+    "cake": [
+     "exc"
+    ],
+    "decor": [
+     "exc"
+    ]
+   },
+   "activities": [
+    "character"
+   ],
+   "partyTime": "1.5 hours",
+   "playAccess": "not stated",
+   "fullDay": false,
+   "themes": [],
+   "adultFree": null,
+   "adultFreeExtra": 0,
+   "adultFee": null,
+   "adultNote": null,
+   "adultIncluded": null,
+   "adultFoodPrice": null,
+   "outsideCake": null,
+   "outsideFood": null,
+   "cakeNote": null,
+   "notes": null,
+   "source": "La Folie website, checked Dec 2026. Comes to your home or venue. Venue, food, cake and decoration are not included.",
+   "status": "published_unconfirmed",
+   "collected": "2026-12",
+   "lastVerified": null,
+   "archived": false,
+   "history": [],
+   "durationHours": 1.5,
+   "heightMinCm": null,
+   "partyRoom": null,
    "parentSeating": null
   }
  ],
