@@ -35,7 +35,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-size:14px;font-weight:600;paddi
 summary{font-weight:600;cursor:pointer;padding:6px 0;color:var(--accent)}details>*+*{margin-top:12px}.chk{font-size:14px}
 </style>
 <h1>What will the party really cost?</h1>
-<p class="note"><b>Test version 6.</b> Prices come from venue brochures and websites (Dec 2026) and aren't confirmed with venues. Check before booking.</p>
+<p class="note"><b>Test version 7.</b> Prices come from venue brochures and websites (Dec 2026) and aren't confirmed with venues. Check before booking.</p>
 <form id="brief" class="box grid">
 <label class="full">Party date<input type="date" id="date" value="2027-02-06" required></label>
 <label>Child's age<input type="number" id="age" min="1" max="13" value="6" required></label>
@@ -72,7 +72,7 @@ summary{font-weight:600;cursor:pointer;padding:6px 0;color:var(--accent)}details
 <div class="grid">
 <label>Child's first name<input id="iname" maxlength="20" autocomplete="off"></label>
 <label>Turning<input type="number" id="iage" min="1" max="13" value="6"></label>
-<label>Theme<select id="itheme"><option value="">Confetti</option><option>Dinosaur</option><option>Jungle</option><option>Princess</option><option>Superhero</option><option>Unicorn</option><option>Barbie</option><option>Lego</option><option>Minecraft</option><option>Avengers</option><option>Football</option><option>Secret agent</option><option>Rockstar</option><option>Flower tea</option><option>Spa</option><option>Art</option></select></label>
+<label>Theme<select id="itheme"><option value="">Confetti</option><option>Dinosaur</option><option>Jungle</option><option>Princess</option><option>Superhero</option><option>Unicorn</option><option>Barbie</option><option>Lego</option><option>Minecraft</option><option>Avengers</option><option>Football</option><option>Space</option><option>Building blocks</option><option>Secret agent</option><option>Rockstar</option><option>Flower tea</option><option>Spa</option><option>Art</option></select></label>
 <label>Start time<input type="time" id="itime" value="16:00"></label>
 <label>End time<input type="time" id="iend" value="18:00"></label>
 <label class="full">Date<input type="date" id="idate" value="2027-02-06"></label>
@@ -205,14 +205,15 @@ function copy(text,msg){
  const out=$("out");const fallback=()=>{out.hidden=false;out.value=text;out.select();$("msg").textContent="Press and hold the text below to copy it."};
  navigator.clipboard?navigator.clipboard.writeText(text).then(()=>{$("msg").textContent=msg}).catch(fallback):fallback();
 }
-const ART={Dinosaur:["🦕","#2f7d4f"],Jungle:["🐒","#4d7c0f"],Princess:["👑","#b0306f"],Superhero:["⚡","#1d4ed8"],Unicorn:["🦄","#7c3aed"],Barbie:["🎀","#db2777"],Lego:["🏎️","#c2410c"],Minecraft:["⛏️","#3f6212"],Avengers:["🛡️","#991b1b"],Football:["⚽","#166534"],"Secret agent":["🕵️","#111827"],Rockstar:["🎸","#581c87"],"Flower tea":["🌸","#9d4e7c"],Spa:["💅","#be185d"],Art:["🎨","#0f766e"],"":["🎉","#c02672"]};
+const ART={Dinosaur:["🦕","#2f7d4f"],Jungle:["🐒","#4d7c0f"],Princess:["👑","#b0306f"],Superhero:["⚡","#1d4ed8"],Unicorn:["🦄","#7c3aed"],Barbie:["🎀","#db2777"],Lego:["🏎️","#c2410c"],Minecraft:["⛏️","#3f6212"],Avengers:["🛡️","#991b1b"],Football:["⚽","#166534"],"Secret agent":["🕵️","#111827"],Rockstar:["🎸","#581c87"],"Flower tea":["🌸","#9d4e7c"],Spa:["💅","#be185d"],Art:["🎨","#0f766e"],Space:["🚀","#1e1b6b"],"Building blocks":["🧱","#c2410c"],"":["🎉","#c02672"]};
 const F="'Baloo 2',system-ui,sans-serif";
-const PICS={Dinosaur:3,Jungle:2},COLOURS=[["Original",null],["Blue","#0b5aa8"],["Green","#1f6b2a"],["Purple","#6a1b9a"],["Red","#9e1b32"],["Teal","#0f7c7c"],["Orange","#b85c00"]];
+const slug=t=>t==="Lego"||t==="Building blocks"?"blocks":t.toLowerCase();
+const PICS={Dinosaur:3,Jungle:2,Princess:4,Superhero:2,Unicorn:2,Football:2,Space:2,"Building blocks":1,Lego:1},COLOURS=[["Original",null],["Blue","#0b5aa8"],["Green","#1f6b2a"],["Purple","#6a1b9a"],["Pink","#c2306f"],["Red","#9e1b32"],["Teal","#0f7c7c"],["Orange","#b85c00"]];
 let design=1,colour=null;
 function pickers(){const th=$("itheme").value,n=PICS[th]||0;$("artbox").hidden=!n;if(!n)return;
  const make=(box,list)=>{box.textContent="";list.forEach(([label,on,set,style,cls])=>{const b=document.createElement("button");b.type="button";b.className=cls;b.setAttribute("aria-label",label);b.setAttribute("aria-pressed",on);Object.assign(b.style,style);
   b.addEventListener("click",()=>{set();pickers();if(!$("card").hidden)drawCard()});box.append(b)})};
- make($("designs"),Array.from({length:n},(_,i)=>["Picture "+(i+1),design===i+1,()=>{design=i+1},{backgroundImage:`url(art/${th.toLowerCase()}-${i+1}.jpg)`},"d"]));
+ make($("designs"),Array.from({length:n},(_,i)=>["Picture "+(i+1),design===i+1,()=>{design=i+1},{backgroundImage:`url(art/${slug(th)}-${i+1}.jpg)`},"d"]));
  make($("colours"),COLOURS.map(([label,c])=>[label,colour===c,()=>{colour=c},{background:c||"linear-gradient(135deg,#1f6b2a,#0b5aa8,#6a1b9a)"},""]))}
 // Repaints only the plain backdrop: spreads out from the middle while colours change smoothly, so artwork edges stop it.
 function recolour(g,hex){const W=1080,H=1520,y0=430,h=H-y0,im=g.getImageData(0,y0,W,h),d=im.data,src=new Uint8ClampedArray(d),t=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
@@ -239,7 +240,7 @@ async function drawCard(){
   for(let i=depth;i>=0;i-=3)g.strokeText(t,540,y+i,940);g.fillStyle=face;g.fillText(t,540,y,940)};
  const file=$("iphoto").files[0];let photo=null;
  const art=!file&&PICS[th];
- if(art)try{photo=await createImageBitmap(await (await fetch(`art/${th.toLowerCase()}-${design}.jpg`)).blob())}catch(e){$("pmsg").textContent="Couldn't load that picture. Check your connection."}
+ if(art)try{photo=await createImageBitmap(await (await fetch(`art/${slug(th)}-${design}.jpg`)).blob())}catch(e){$("pmsg").textContent="Couldn't load that picture. Check your connection."}
  if(file)try{photo=await createImageBitmap(file)}catch(e){$("pmsg").textContent="Couldn't read that picture. Try a JPG or PNG."}
  if(photo){const k=Math.max(W/photo.width,H/photo.height);g.drawImage(photo,(W-photo.width*k)/2,(H-photo.height*k)/2,photo.width*k,photo.height*k);
   if(art){if(colour)recolour(g,colour)}else{g.fillStyle=grad(250,H,"rgba(8,12,40,0)","rgba(8,12,40,.92)");g.fillRect(0,0,W,H)}}
